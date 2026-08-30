@@ -32,6 +32,11 @@ import {
   ArrowUp,
   Laptop,
   CheckCheck,
+  LogIn,
+  UserPlus,
+  Users,
+  ShoppingCart,
+  Star,
 } from "lucide-react";
 
 const SAMPLE_DISHES = [
@@ -143,18 +148,20 @@ export default function WelcomeIntroPage() {
           <span className="font-serif tracking-widest text-lg font-bold text-foreground">DINOVA</span>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/admin/signup"
-            className="text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors hidden sm:block"
+            href="/login"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-card/60 backdrop-blur-sm px-3 sm:px-4 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted hover:border-primary/40 transition-all"
           >
-            Skip to Signup →
+            <LogIn className="size-3.5" />
+            <span>Sign In</span>
           </Link>
           <Link
             href="/admin/signup"
-            className="inline-flex h-10 items-center justify-center rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary via-primary to-purple-600 px-3 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
-            Start Free Trial
+            <UserPlus className="size-3.5" />
+            <span>Sign Up Free</span>
           </Link>
         </div>
       </header>
@@ -198,12 +205,45 @@ export default function WelcomeIntroPage() {
             </Link>
           </div>
 
+          {/* Already have account link */}
+          <p className="text-sm text-muted-foreground pt-1">
+            Already have an account?{" "}
+            <Link href="/login" className="text-primary font-semibold hover:underline underline-offset-4">
+              Sign In →
+            </Link>
+          </p>
+
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-2 text-xs font-semibold text-muted-foreground">
             <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-emerald-500" /> 14-Day Unlimited Free Trial</span>
             <span className="hidden sm:inline text-border">•</span>
             <span className="flex items-center gap-1.5"><Zap className="size-4 text-amber-500" /> Live in 4 Minutes</span>
             <span className="hidden sm:inline text-border">•</span>
             <span className="flex items-center gap-1.5"><Percent className="size-4 text-purple-500" /> 0% Transaction Commission</span>
+          </div>
+
+          {/* Animated Counter Stats */}
+          <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-4 max-w-lg mx-auto">
+            <div className="text-center space-y-1 animate-fade-in-up-delay-1">
+              <div className="flex items-center justify-center gap-1">
+                <Users className="size-4 text-primary" />
+                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">500+</span>
+              </div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Restaurants Live</p>
+            </div>
+            <div className="text-center space-y-1 animate-fade-in-up-delay-2">
+              <div className="flex items-center justify-center gap-1">
+                <ShoppingCart className="size-4 text-emerald-500" />
+                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">50K+</span>
+              </div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Orders Processed</p>
+            </div>
+            <div className="text-center space-y-1 animate-fade-in-up-delay-3">
+              <div className="flex items-center justify-center gap-1">
+                <Star className="size-4 text-amber-500" />
+                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">4.9★</span>
+              </div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Merchant Rating</p>
+            </div>
           </div>
 
           {/* Feature Chapters 8-Card Quick Grid */}
@@ -1173,39 +1213,74 @@ export default function WelcomeIntroPage() {
         {/* ========================================================================= */}
         {/* BOTTOM CONVERSION HERO BANNER */}
         {/* ========================================================================= */}
-        <section className="rounded-[36px] border border-primary/40 bg-gradient-to-r from-primary/15 via-purple-600/15 to-primary/15 p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
-          <div className="space-y-3 max-w-xl mx-auto">
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-              Ready to Upgrade Your Restaurant?
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Launch your digital menu today with zero upfront hardware costs and a 14-day free trial.
-            </p>
-          </div>
+        <section className="relative rounded-[32px] overflow-hidden shadow-2xl">
+          {/* Animated gradient border */}
+          <div className="absolute inset-0 animated-gradient-border rounded-[32px]" />
+          <div className="relative m-[2px] rounded-[30px] bg-gradient-to-r from-primary/10 via-purple-600/10 to-primary/10 backdrop-blur-xl p-8 sm:p-14 text-center space-y-6">
+            {/* Decorative glows */}
+            <div className="absolute top-0 left-1/4 w-60 h-40 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-48 h-32 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/admin/signup"
-              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-xl shadow-primary/30 hover:scale-105 transition-all"
-            >
-              <span>Start Your Free 14-Day Trial</span>
-              <ArrowRight className="size-5" />
-            </Link>
-            <Link
-              href="/login"
-              className="w-full sm:w-auto inline-flex h-13 items-center justify-center rounded-2xl border border-border/80 bg-card/80 px-7 text-sm font-semibold hover:bg-muted transition-colors"
-            >
-              Merchant Login
-            </Link>
+            <div className="relative space-y-3 max-w-xl mx-auto">
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+                Ready to Upgrade Your Restaurant?
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Launch your digital menu today with zero upfront hardware costs and a 14-day free trial.
+              </p>
+            </div>
+
+            <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/admin/signup"
+                className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-xl shadow-primary/30 hover:scale-[1.03] active:scale-[0.98] transition-all"
+              >
+                <UserPlus className="size-4" />
+                <span>Create Your Free Account</span>
+                <ArrowRight className="size-5" />
+              </Link>
+              <Link
+                href="/login"
+                className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card/80 backdrop-blur-sm px-7 text-sm font-semibold hover:bg-muted hover:border-primary/40 transition-all"
+              >
+                <LogIn className="size-4 text-primary" />
+                Sign In to Dashboard
+              </Link>
+            </div>
+
+            <p className="relative text-xs text-muted-foreground">
+              Already a member?{" "}
+              <Link href="/login" className="text-primary font-semibold hover:underline underline-offset-4">
+                Sign In here →
+              </Link>
+            </p>
           </div>
         </section>
 
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 py-8 px-4 text-center text-xs text-muted-foreground space-y-2">
-        <p>© {new Date().getFullYear()} DINOVA. All rights reserved.</p>
-        <p>Built for modern cafes, restaurants, bakeries, bars, and cloud kitchens.</p>
+      <footer className="border-t border-border/50 py-8 px-6">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Logo className="w-5 h-5 opacity-60" />
+            <span>© {new Date().getFullYear()} DINOVA. All rights reserved.</span>
+          </div>
+          <div className="flex items-center gap-6 text-xs font-medium text-muted-foreground">
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              Terms
+            </Link>
+            <Link href="/login" className="hover:text-primary transition-colors">
+              Sign In
+            </Link>
+            <Link href="/admin/signup" className="hover:text-primary transition-colors">
+              Sign Up
+            </Link>
+          </div>
+        </div>
       </footer>
 
     </div>
