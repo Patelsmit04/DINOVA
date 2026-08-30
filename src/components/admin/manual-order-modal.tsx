@@ -395,7 +395,7 @@ export function ManualOrderModal({ isOpen, onClose, onSuccess }: ManualOrderModa
             <button
               onClick={handleSubmit}
               disabled={submitting || cart.length === 0}
-              className="flex-[2] py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center min-h-[48px]"
+              className="flex-[2] py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-sm hover:shadow hover:bg-primary/90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center min-h-[48px]"
             >
               {submitting ? <Loader2 className="size-5 animate-spin" /> : "Create Order"}
             </button>

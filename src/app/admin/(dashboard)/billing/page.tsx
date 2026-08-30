@@ -263,7 +263,7 @@ export default function BillingPage() {
                     isCurrentPlan
                       ? "bg-muted text-muted-foreground border border-border/60"
                       : plan.popular
-                      ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/20"
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm"
                       : "bg-foreground text-background hover:bg-foreground/90"
                   } disabled:opacity-50`}
                 >

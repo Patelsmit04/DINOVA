@@ -160,7 +160,7 @@ export function EmailOtpModal({
               <button
                 type="submit"
                 disabled={sending || !email}
-                className="flex-1 h-11 rounded-2xl bg-primary text-primary-foreground font-bold text-xs shadow-md shadow-primary/20 hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 h-11 rounded-2xl bg-primary text-primary-foreground font-bold text-xs shadow-sm hover:shadow hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {sending ? <Loader2 className="size-4 animate-spin" /> : "Send OTP Code"}
               </button>

@@ -262,7 +262,7 @@ export default function OrdersPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setManualModalOpen(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-md shadow-emerald-500/25 hover:bg-emerald-700 hover:shadow-emerald-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all"
+            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
             <PlusCircle className="size-4" />
             <span>Create Manual Order</span>
@@ -271,7 +271,7 @@ export default function OrdersPage() {
             onClick={() => setKdsMode((v) => !v)}
             className={`inline-flex h-11 items-center gap-2 rounded-2xl border border-border/60 px-4 text-sm font-bold transition-all ${
               kdsMode
-                ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/25"
+                ? "bg-primary text-primary-foreground border-primary shadow-sm"
                 : "bg-card hover:bg-muted text-foreground"
             }`}
           >

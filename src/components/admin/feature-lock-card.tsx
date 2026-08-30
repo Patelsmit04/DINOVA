@@ -47,7 +47,7 @@ export function FeatureLockCard({
 
           <Link
             href="/admin/billing"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary via-violet-600 to-indigo-600 text-white font-extrabold text-xs shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.02] active:scale-[0.98] transition-all shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary via-violet-600 to-indigo-600 text-white font-extrabold text-xs shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all shrink-0"
           >
             <span>Upgrade Plan Now</span>
             <ArrowRight className="size-4" />

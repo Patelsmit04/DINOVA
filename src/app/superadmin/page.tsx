@@ -307,7 +307,7 @@ export default function SuperAdminPage() {
             <button
               type="submit"
               disabled={authenticating}
-              className="w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-sm hover:shadow hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {authenticating ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
               <span>Unlock Command Center</span>

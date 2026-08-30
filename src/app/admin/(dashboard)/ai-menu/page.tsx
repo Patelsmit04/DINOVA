@@ -213,7 +213,7 @@ export default function AIMenuPage() {
           <button
             onClick={handleImport}
             disabled={isImporting || categories.length === 0}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary via-primary/95 to-purple-600 text-primary-foreground font-bold text-sm shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-50 shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary via-primary/95 to-purple-600 text-primary-foreground font-bold text-sm shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-50 shrink-0"
           >
             {isImporting ? (
               <>

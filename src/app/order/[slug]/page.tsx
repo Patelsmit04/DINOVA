@@ -911,7 +911,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       {totalItems > 0 && !showCheckout && (
         <div className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-gradient-to-t from-background via-background/95 to-transparent pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <div className="max-w-lg mx-auto">
-            <div className="w-full flex items-center justify-between rounded-2xl bg-primary text-primary-foreground p-2 pl-4 shadow-2xl shadow-primary/30 border border-primary/20 min-h-[56px]">
+            <div className="w-full flex items-center justify-between rounded-2xl bg-primary text-primary-foreground p-2 pl-4 shadow-xl border border-primary/20 min-h-[56px]">
               <button
                 onClick={() => setShowCart(!showCart)}
                 className="flex items-center gap-3 text-left hover:opacity-90 transition-opacity min-h-[44px] flex-1 py-1"

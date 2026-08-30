@@ -247,7 +247,7 @@ export default function ProductsPage() {
           <button
             onClick={openAddForm}
             disabled={categories.length === 0}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-5 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
             <Plus className="size-4" />
             <span>Add product</span>
@@ -579,7 +579,7 @@ export default function ProductsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-11 flex-1 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-sm font-bold shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 transition-all disabled:opacity-50"
+                  className="h-11 flex-1 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-sm font-bold shadow-sm hover:shadow transition-all disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="size-4 animate-spin mx-auto" />

@@ -158,7 +158,7 @@ export default function WelcomeIntroPage() {
           </Link>
           <Link
             href="/admin/signup"
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary via-primary to-purple-600 px-3 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary via-primary to-purple-600 px-3 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
             <UserPlus className="size-3.5" />
             <span>Sign Up Free</span>
@@ -189,7 +189,7 @@ export default function WelcomeIntroPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/admin/signup"
-              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:scale-[1.03] active:scale-[0.98] transition-all"
+              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-[0.98] transition-all"
             >
               <span>Launch Your Restaurant Free</span>
               <ArrowRight className="size-5" />
@@ -433,7 +433,7 @@ export default function WelcomeIntroPage() {
                         onClick={() => setSelectedCategory(cat)}
                         className={`px-3 py-1 rounded-xl font-bold capitalize transition-all shrink-0 ${
                           selectedCategory === cat
-                            ? "bg-primary text-white shadow-md shadow-primary/30"
+                            ? "bg-primary text-white shadow-sm"
                             : "bg-slate-900 text-slate-400 hover:text-slate-200"
                         }`}
                       >
@@ -704,7 +704,7 @@ export default function WelcomeIntroPage() {
 
                   {/* UPI Apps Strip */}
                   <div className="space-y-2 pt-2">
-                    <div className="p-3 rounded-2xl bg-primary text-primary-foreground font-bold text-xs text-center shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+                    <div className="p-3 rounded-2xl bg-primary text-primary-foreground font-bold text-xs text-center shadow-md flex items-center justify-center gap-2">
                       <CreditCard className="size-4" />
                       <span>Pay ₹1,858.50 via UPI (GPay / PhonePe / Paytm)</span>
                     </div>
@@ -890,7 +890,7 @@ export default function WelcomeIntroPage() {
                   </div>
                   <Link
                     href="/admin/signup"
-                    className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground font-bold text-sm shadow-lg shadow-primary/25 hover:scale-[1.02] transition-all"
+                    className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground font-bold text-sm shadow-md hover:scale-[1.02] transition-all"
                   >
                     <span>Create Your Free Account</span>
                     <ArrowRight className="size-4" />
@@ -1148,7 +1148,7 @@ export default function WelcomeIntroPage() {
 
                 <Link
                   href="/admin/signup"
-                  className="w-full h-11 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-bold text-xs flex items-center justify-center shadow-lg shadow-primary/25 hover:scale-[1.02] transition-all"
+                  className="w-full h-11 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-bold text-xs flex items-center justify-center shadow-md hover:scale-[1.02] transition-all"
                 >
                   Start Free Trial
                 </Link>
@@ -1213,21 +1213,17 @@ export default function WelcomeIntroPage() {
         {/* ========================================================================= */}
         {/* BOTTOM CONVERSION HERO BANNER */}
         {/* ========================================================================= */}
-        <section className="relative rounded-[32px] overflow-hidden shadow-2xl border border-violet-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950 text-white p-8 sm:p-14 text-center space-y-7">
-          {/* Subtle ambient light glows */}
-          <div className="absolute top-0 left-1/3 -translate-x-1/2 w-96 h-96 bg-violet-600/20 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-[100px] pointer-events-none" />
-
+        <section className="relative rounded-[32px] overflow-hidden border border-border/80 bg-card p-8 sm:p-14 text-center space-y-7 shadow-lg">
           <div className="relative space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold text-violet-300 backdrop-blur-md">
-              <Sparkles className="size-3.5 text-amber-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+              <Sparkles className="size-3.5 text-amber-500 animate-pulse" />
               <span>Join 500+ Restaurants Modernizing Their Service</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
               Ready to Upgrade Your Restaurant?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
               Launch your digital menu today with zero upfront hardware costs, 0% commission, and a 14-day free trial.
             </p>
           </div>
@@ -1235,24 +1231,24 @@ export default function WelcomeIntroPage() {
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/admin/signup"
-              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-violet-600 via-primary to-indigo-600 px-9 text-base font-bold text-white shadow-xl shadow-violet-600/40 hover:shadow-2xl hover:shadow-violet-600/50 hover:scale-[1.03] active:scale-[0.98] transition-all"
+              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
-              <UserPlus className="size-5 text-white" />
+              <UserPlus className="size-5" />
               <span>Create Your Free Account</span>
-              <ArrowRight className="size-5 text-white" />
+              <ArrowRight className="size-5" />
             </Link>
             <Link
               href="/login"
-              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 backdrop-blur-md px-8 text-base font-semibold text-white shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl border border-border/80 bg-background/80 hover:bg-muted px-8 text-base font-semibold text-foreground shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
-              <LogIn className="size-5 text-violet-300" />
+              <LogIn className="size-5 text-primary" />
               <span>Sign In to Dashboard</span>
             </Link>
           </div>
 
-          <p className="relative text-xs text-slate-400 pt-1">
+          <p className="relative text-xs text-muted-foreground pt-1">
             Already have an account?{" "}
-            <Link href="/login" className="text-violet-300 hover:text-white font-semibold underline underline-offset-4 transition-colors">
+            <Link href="/login" className="text-primary hover:underline font-semibold underline-offset-4 transition-colors">
               Sign In here →
             </Link>
           </p>

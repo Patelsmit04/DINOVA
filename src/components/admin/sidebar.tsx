@@ -185,7 +185,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                     className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                   />
                 ) : (
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-md shadow-primary/20">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
                     {shopName.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -203,7 +203,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                       className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                     />
                   ) : (
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-md shadow-primary/20">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
                       {shopName.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -253,7 +253,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                           title={item.label}
                           className={`group relative flex items-center justify-center size-10 rounded-2xl transition-all duration-200 shrink-0 ${
                             isActive
-                              ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground shadow-md shadow-primary/25"
+                              ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground shadow-sm"
                               : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:scale-105"
                           }`}
                         >
@@ -280,7 +280,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                         onClick={() => isMobile && setMobileOpen(false)}
                         className={`group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-all duration-200 min-h-[44px] ${
                           isActive
-                            ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground font-semibold shadow-md shadow-primary/20"
+                            ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground font-semibold shadow-sm"
                             : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:translate-x-1"
                         }`}
                       >

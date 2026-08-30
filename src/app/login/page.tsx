@@ -125,7 +125,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-semibold text-sm shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+              className="h-11 w-full rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-semibold text-sm shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? (
                 <>
