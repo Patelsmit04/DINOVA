@@ -17,32 +17,50 @@ export async function POST(request: Request) {
 
     // Validate MIME type & file extension
     const allowedMimeTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
-    const originalName = file.name;
+    const originalName = file.name || "upload.png";
     const extension = (originalName.split(".").pop() || "").toLowerCase();
     const allowedExtensions = ["jpg", "jpeg", "png", "webp", "gif", "svg"];
 
-    if (!allowedMimeTypes.includes(file.type) || !allowedExtensions.includes(extension)) {
-      return NextResponse.json({ error: "Invalid file type. Only JPG, PNG, WEBP, GIF, and SVG images are allowed." }, { status: 400 });
+    if (!allowedMimeTypes.includes(file.type) && !allowedExtensions.includes(extension)) {
+      return NextResponse.json(
+        { error: "Invalid file type. Only JPG, PNG, WEBP, GIF, and SVG images are allowed." },
+        { status: 400 }
+      );
     }
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Save to the public/uploads directory
-    const uploadDir = join(process.cwd(), "public", "uploads");
-    await mkdir(uploadDir, { recursive: true });
+    // Limit buffer size on server (5MB hard cap)
+    if (buffer.length > 5 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: "File size exceeds 5MB limit. Please compress or resize your image." },
+        { status: 400 }
+      );
+    }
 
-    // Create a unique filename
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    const filename = `${uniqueSuffix}.${extension || "png"}`;
-    const filePath = join(uploadDir, filename);
+    // Try saving to disk (local dev/self-hosted environment)
+    try {
+      const uploadDir = join(process.cwd(), "public", "uploads");
+      await mkdir(uploadDir, { recursive: true });
 
-    await writeFile(filePath, buffer);
+      const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+      const filename = `${uniqueSuffix}.${extension || "png"}`;
+      const filePath = join(uploadDir, filename);
 
-    const fileUrl = `/uploads/${filename}`;
-    return NextResponse.json({ url: fileUrl });
+      await writeFile(filePath, buffer);
+      return NextResponse.json({ url: `/uploads/${filename}` });
+    } catch {
+      // In serverless / read-only environments (e.g. Vercel), fall back to base64 Data URI
+      const mimeType = file.type || "image/png";
+      const base64Url = `data:${mimeType};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({ url: base64Url });
+    }
   } catch (error) {
     console.error("Upload error:", error);
-    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to process image. Please try a smaller image under 2MB." },
+      { status: 500 }
+    );
   }
 }
