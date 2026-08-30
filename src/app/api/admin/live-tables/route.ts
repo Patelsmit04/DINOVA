@@ -38,9 +38,19 @@ export async function GET() {
       },
     });
 
+    // Deduplicate by normalized table number (keep the latest active bill per table)
+    const tableMap = new Map<string, typeof activeBills[0]>();
+    for (const bill of activeBills) {
+      const raw = (bill.tableNumber || "").replace(/[^0-9]/g, "") || bill.tableNumber || "";
+      if (!tableMap.has(raw)) {
+        tableMap.set(raw, bill);
+      }
+    }
+    const uniqueBills = Array.from(tableMap.values());
+
     return NextResponse.json({
       numberOfTables: shop.numberOfTables,
-      activeBills: activeBills.map(bill => ({
+      activeBills: uniqueBills.map((bill) => ({
         id: bill.id,
         token: bill.token,
         tableNumber: bill.tableNumber,

@@ -12,29 +12,24 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Missing shopId" }, { status: 400 });
     }
 
-    // Only consider bills within the active dining window (2.5 hours)
-    const activeWindowStart = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
-
     let activeBill = null;
 
-    // If specific billToken provided from client session, look up that exact bill
+    // 1. If exact billToken provided from client session, fetch that bill directly
     if (billToken) {
       activeBill = await prisma.bill.findFirst({
         where: {
           shopId,
           token: billToken,
-          paymentStatus: { not: "PAID" },
-          createdAt: { gte: activeWindowStart },
         },
         include: { orders: true },
       });
     } else if (tableNumber) {
-      const rawDigits = tableNumber.replace(/[^0-9]/g, "");
+      // 2. Otherwise look up the latest open bill for this table
+      const rawDigits = String(tableNumber).replace(/[^0-9]/g, "");
       activeBill = await prisma.bill.findFirst({
         where: {
           shopId,
           paymentStatus: { not: "PAID" },
-          createdAt: { gte: activeWindowStart },
           OR: [
             { tableNumber: tableNumber },
             ...(rawDigits ? [{ tableNumber: rawDigits }, { tableNumber: `Table ${rawDigits}` }, { tableNumber: `table ${rawDigits}` }] : []),
@@ -46,15 +41,19 @@ export async function GET(request: Request) {
     }
 
     if (!activeBill) {
-      return NextResponse.json({ billToken: null, grandTotal: 0 });
+      return NextResponse.json({ billToken: null, grandTotal: 0, isPaid: false });
     }
 
-    // Calculate the running grand total of the active bill
+    const isPaid = activeBill.paymentStatus === "PAID";
     const grandTotal = activeBill.orders.reduce((sum, order) => sum + order.grandTotal, 0);
 
     return NextResponse.json({
       billToken: activeBill.token,
+      billNumber: activeBill.billNumber,
       grandTotal,
+      paymentStatus: activeBill.paymentStatus,
+      isPaid,
+      orderCount: activeBill.orders.length,
     });
   } catch (error) {
     console.error("Fetch session error:", error);

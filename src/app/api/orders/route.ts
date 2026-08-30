@@ -173,20 +173,20 @@ export async function POST(request: Request) {
         select: { orderNumber: true },
       });
 
-      // 1. Determine the Bill to attach to (within 2.5 hours active dining session)
-      const activeWindowStart = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
+      // 1. Determine the Bill to attach to (consolidate table orders under same active bill)
       let activeBill = null;
       if (tableNumber) {
+        const rawDigits = String(tableNumber).replace(/[^0-9]/g, "");
         activeBill = await tx.bill.findFirst({
           where: {
             shopId: shop.id,
-            tableNumber: tableNumber,
             paymentStatus: {
               not: "PAID",
             },
-            createdAt: {
-              gte: activeWindowStart,
-            },
+            OR: [
+              { tableNumber: tableNumber },
+              ...(rawDigits ? [{ tableNumber: rawDigits }, { tableNumber: `Table ${rawDigits}` }, { tableNumber: `table ${rawDigits}` }] : []),
+            ],
           },
           orderBy: {
             createdAt: "desc",

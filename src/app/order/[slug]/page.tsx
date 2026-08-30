@@ -185,55 +185,45 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     }
   }, [historyKey]);
 
+  const activeBillToken = placedOrders[0]?.billToken;
+
   // Fetch active session from server for device's placed order & reconcile status
   useEffect(() => {
-    if (!shop?.id || placedOrders.length === 0) {
+    if (!shop?.id || !activeBillToken) {
       setActiveSession(null);
       return;
     }
 
-    const currentBillToken = placedOrders[0]?.billToken;
-    const tableToFetch = activeTableNumber || customerForm.tableNumber;
-
     async function fetchSession() {
       try {
-        const queryParams = currentBillToken
-          ? `shopId=${shop!.id}&billToken=${currentBillToken}`
-          : `shopId=${shop!.id}&tableNumber=${tableToFetch}`;
-
-        const res = await fetch(`/api/orders/session?${queryParams}`);
+        const res = await fetch(`/api/orders/session?shopId=${shop!.id}&billToken=${activeBillToken}`);
+        if (!res.ok) return;
         const data = await res.json();
         if (data.billToken) {
-          setActiveSession(data);
-          // Only show orders belonging to the current open bill
-          setPlacedOrders((prev) => {
-            const currentBillOrders = prev.filter((o) => o.billToken === data.billToken);
+          if (data.isPaid) {
+            // Bill was settled as PAID by cashier
+            setActiveSession(null);
+            setPlacedOrders([]);
             try {
-              localStorage.setItem(historyKey, JSON.stringify(currentBillOrders));
+              localStorage.removeItem(historyKey);
             } catch {}
-            return currentBillOrders;
-          });
-        } else {
-          // Bill has been settled as PAID or session has expired
-          setActiveSession(null);
-          setPlacedOrders([]);
-          try {
-            localStorage.removeItem(historyKey);
-          } catch {}
+          } else {
+            setActiveSession(data);
+          }
         }
       } catch {
-        // ignore network errors
+        // preserve existing state on network error
       }
     }
 
     fetchSession();
     const interval = setInterval(fetchSession, 5000);
     return () => clearInterval(interval);
-  }, [slug, activeTableNumber, customerForm.tableNumber, shop?.id, historyKey, placedOrders]);
+  }, [shop?.id, activeBillToken, historyKey]);
 
   const runningBillTotal = useMemo(() => {
-    if (activeSession) return activeSession.grandTotal;
-    return placedOrders.reduce((sum, o) => sum + o.grandTotal, 0);
+    if (activeSession && activeSession.grandTotal > 0) return activeSession.grandTotal;
+    return placedOrders.reduce((sum, o) => sum + (o.grandTotal || 0), 0);
   }, [placedOrders, activeSession]);
 
   function handleRepeatOrder(pastOrder: any) {
@@ -491,9 +481,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       };
       try {
         const existing = JSON.parse(localStorage.getItem(historyKey) || "[]");
-        // Keep only orders from this dining session
-        const sessionOrders = existing.filter((o: any) => !billToken || o.billToken === billToken);
-        sessionOrders.unshift(newPastOrder);
+        // Keep unique orders from this dining session
+        const sessionOrders = [
+          newPastOrder,
+          ...existing.filter((o: any) => o.token !== trackingToken && (!billToken || o.billToken === billToken)),
+        ];
         localStorage.setItem(historyKey, JSON.stringify(sessionOrders));
         setPlacedOrders(sessionOrders);
       } catch {
@@ -888,8 +880,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         )}
       </main>
 
-      {/* Running Session Bill floating bar (only visible if diner has active placed orders) */}
-      {placedOrders.length > 0 && activeSession && !showCheckout && (
+      {/* Running Session Bill floating bar (only visible if diner has active placed orders on this device) */}
+      {placedOrders.length > 0 && !showCheckout && (
         <div className={`fixed left-0 right-0 z-40 p-3 transition-all duration-300 ${
           totalItems > 0 
             ? "bottom-[calc(5rem+env(safe-area-inset-bottom))]" 
