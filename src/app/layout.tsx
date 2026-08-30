@@ -57,7 +57,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <Toaster position="top-center" richColors />
+          <Toaster position="top-right" duration={3000} closeButton richColors />
         </ThemeProvider>
       </body>
     </html>

@@ -72,7 +72,7 @@ export function NotificationsBell() {
           newUnread.forEach((n) => {
             toast.info(n.message, {
               description: new Date(n.createdAt).toLocaleTimeString(),
-              duration: 8000,
+              duration: 3500,
             });
           });
         }

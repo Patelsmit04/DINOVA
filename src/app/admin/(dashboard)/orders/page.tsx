@@ -118,8 +118,8 @@ export default function OrdersPage() {
           fetchOrders();
           const location = payload.tableNumber ? `Table ${payload.tableNumber}` : "A direct order";
           toast.success(`💳 ${location} is ready to pay via ${payload.method}`, {
-            duration: 10000,
-            style: { border: '1px solid #10b981', padding: '16px', color: '#047857', fontWeight: 600 },
+            duration: 4000,
+            style: { border: '1px solid #10b981', padding: '12px', color: '#047857', fontWeight: 600 },
           });
         }
       } catch {

@@ -129,7 +129,7 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
         if (prevStatusRef.current && prevStatusRef.current !== data.status) {
           playStatusSound();
           const stepLabel = STEP_DETAILS[data.status]?.label || data.status;
-          toast.success(`🔔 Order updated to "${stepLabel}"!`, { duration: 5000 });
+          toast.success(`🔔 Order updated to "${stepLabel}"!`, { duration: 3000 });
         }
         prevStatusRef.current = data.status;
 
