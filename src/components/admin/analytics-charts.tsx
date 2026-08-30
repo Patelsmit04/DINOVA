@@ -145,7 +145,7 @@ export function ChartCard({ orders, metric }: { orders: OrderItem[], metric: Met
   }, [svgPoints, pathD]);
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm space-y-6">
+    <div className="rounded-2xl border bg-card p-3.5 sm:p-5 shadow-sm space-y-4 sm:space-y-6">
       {/* Chart controls */}
       <div className="flex flex-col gap-4 border-b pb-4 items-start">
         <div>

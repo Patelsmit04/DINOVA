@@ -158,7 +158,7 @@ export default function BillingPage() {
         </div>
 
       {/* Current Plan Overview Card */}
-      <section className="rounded-2xl border border-border/80 bg-gradient-to-r from-card via-card to-primary/5 p-6 shadow-sm">
+      <section className="rounded-2xl border border-border/80 bg-gradient-to-r from-card via-card to-primary/5 p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 shrink-0">
@@ -192,7 +192,7 @@ export default function BillingPage() {
       </section>
 
       {/* Subscription Pricing Grid */}
-      <section className="grid gap-6 md:grid-cols-3">
+      <section className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {Object.values(SUBSCRIPTION_PLANS).map((plan) => {
           const currentPlanKey = (subscription?.plan || subInfo?.plan || "").toUpperCase();
           const isCurrentPlan = currentPlanKey.includes(plan.key) && !subInfo?.isTrial;
@@ -276,7 +276,7 @@ export default function BillingPage() {
       </section>
 
       {/* Custom Plan Contact Banner */}
-      <section className="rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-card to-purple-500/10 p-6 shadow-sm">
+      <section className="rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-card to-purple-500/10 p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md shrink-0">

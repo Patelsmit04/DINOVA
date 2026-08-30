@@ -39,7 +39,7 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
       
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Product & Sales Analytics</h1>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Product & Sales Analytics</h1>
         <p className="text-muted-foreground mt-1">
           Detailed breakdown of your highest selling products and revenue insights.
         </p>
@@ -50,7 +50,7 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
           {/* #2 Runner Up */}
           {top2 && (
-            <div className="order-2 md:order-1 rounded-3xl border bg-card/60 backdrop-blur p-6 flex flex-col items-center justify-center text-center mt-0 md:mt-6 relative overflow-hidden group shadow-sm hover:shadow-md transition-all">
+            <div className="order-2 md:order-1 rounded-3xl border bg-card/60 backdrop-blur p-4 sm:p-6 flex flex-col items-center justify-center text-center mt-0 md:mt-6 relative overflow-hidden group shadow-sm hover:shadow-md transition-all">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-500/10 to-transparent opacity-50" />
               
               {/* Food Image with #2 Badge */}
@@ -79,7 +79,7 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
 
           {/* #1 Top Seller */}
           {top1 && (
-            <div className="order-1 md:order-2 rounded-3xl border-2 border-amber-500/40 bg-gradient-to-b from-amber-500/10 via-card to-card p-6 flex flex-col items-center justify-center text-center relative shadow-xl shadow-amber-500/10 transform transition-all hover:scale-[1.02] duration-300">
+            <div className="order-1 md:order-2 rounded-3xl border-2 border-amber-500/40 bg-gradient-to-b from-amber-500/10 via-card to-card p-4 sm:p-6 flex flex-col items-center justify-center text-center relative shadow-xl shadow-amber-500/10 transform transition-all hover:scale-[1.02] duration-300">
               <div className="absolute -top-3.5 bg-amber-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md flex items-center gap-1.5 z-10">
                 <Trophy className="size-3.5" /> TOP SELLER
               </div>
@@ -110,7 +110,7 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
 
           {/* #3 Bronze Podium */}
           {top3 && (
-            <div className="order-3 md:order-3 rounded-3xl border bg-card/60 backdrop-blur p-6 flex flex-col items-center justify-center text-center mt-0 md:mt-10 relative overflow-hidden group shadow-sm hover:shadow-md transition-all">
+            <div className="order-3 md:order-3 rounded-3xl border bg-card/60 backdrop-blur p-4 sm:p-6 flex flex-col items-center justify-center text-center mt-0 md:mt-10 relative overflow-hidden group shadow-sm hover:shadow-md transition-all">
               <div className="absolute inset-0 bg-gradient-to-br from-amber-900/10 to-transparent opacity-50" />
               
               {/* Food Image with #3 Badge */}
@@ -141,7 +141,7 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
 
       {/* Pillar Charts */}
       <div className="rounded-3xl border bg-card overflow-hidden">
-        <div className="border-b px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-b px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <BarChart3 className="size-5 text-primary" />
             <h2 className="font-semibold">Performance Pillars (Top 10)</h2>
@@ -206,45 +206,45 @@ export function ProductAnalyticsClient({ stats }: ProductAnalyticsClientProps) {
 
       {/* Detailed Data Table */}
       <div className="rounded-3xl border bg-card overflow-hidden">
-        <div className="border-b px-6 py-4">
+        <div className="border-b px-4 sm:px-6 py-4">
           <h2 className="font-semibold">Complete Product Analysis</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-muted/50 text-muted-foreground text-xs uppercase font-semibold">
               <tr>
-                <th className="px-6 py-4">Product</th>
-                <th className="px-6 py-4 text-right">Orders Included In</th>
-                <th className="px-6 py-4 text-right">Total Units Sold</th>
-                <th className="px-6 py-4 text-right">Total Revenue</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4">Product</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-right">Orders Included In</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-right">Total Units Sold</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 text-right">Total Revenue</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {sortedByRevenue.map((stat) => (
                 <tr key={stat.id} className="hover:bg-muted/30 transition-colors">
-                  <td className="px-6 py-4 font-medium flex items-center gap-3">
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 font-medium flex items-center gap-2.5 sm:gap-3">
                     {stat.imageUrl ? (
                       <img
                         src={stat.imageUrl}
                         alt={stat.name}
-                        className="size-9 rounded-xl object-cover border shrink-0 shadow-sm"
+                        className="size-8 sm:size-9 rounded-xl object-cover border shrink-0 shadow-sm"
                       />
                     ) : (
-                      <div className="size-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                      <div className="size-8 sm:size-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                         <Package className="size-4" />
                       </div>
                     )}
-                    <span className="truncate max-w-[200px] md:max-w-none">{stat.name}</span>
+                    <span className="truncate max-w-[140px] sm:max-w-[200px] md:max-w-none">{stat.name}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-right">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted font-mono text-xs">
                       <Receipt className="size-3" /> {stat.orderCount}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-right font-mono text-muted-foreground">
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-right font-mono text-muted-foreground">
                     {stat.quantitySold}
                   </td>
-                  <td className="px-6 py-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                     {formatCurrency(stat.revenue)}
                   </td>
                 </tr>

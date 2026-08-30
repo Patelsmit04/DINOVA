@@ -74,7 +74,7 @@ export default function TutorialPage() {
       </section>
 
       {/* 2. AI Menu Generator */}
-      <section className="space-y-6 bg-gradient-to-br from-purple-500/5 via-muted/30 to-primary/5 p-8 rounded-3xl border border-primary/20">
+      <section className="space-y-6 bg-gradient-to-br from-purple-500/5 via-muted/30 to-primary/5 p-4 sm:p-8 rounded-3xl border border-primary/20">
         <div className="flex items-center gap-4">
           <div className="size-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
             <Sparkles className="size-6 animate-pulse" />
@@ -155,7 +155,7 @@ export default function TutorialPage() {
       </section>
 
       {/* 4. Orders & KDS */}
-      <section className="space-y-6 bg-muted/30 p-8 rounded-3xl border">
+      <section className="space-y-6 bg-muted/30 p-4 sm:p-8 rounded-3xl border">
         <div className="flex items-center gap-4">
           <div className="size-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
             <ClipboardList className="size-6" />

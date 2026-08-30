@@ -236,20 +236,20 @@ export default function ProductsPage() {
             {products.length} {products.length === 1 ? "product" : "products"} in your menu
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             onClick={() => setShowMagicModal(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-indigo-600 px-4 text-sm font-bold text-white shadow-md shadow-indigo-500/25 hover:bg-indigo-700 hover:shadow-indigo-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-indigo-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
-            <Sparkles className="size-4" />
+            <Sparkles className="size-3.5 sm:size-4" />
             <span>Magic Import</span>
           </button>
           <button
             onClick={openAddForm}
             disabled={categories.length === 0}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-5 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
-            <Plus className="size-4" />
+            <Plus className="size-3.5 sm:size-4" />
             <span>Add product</span>
           </button>
         </div>
@@ -628,7 +628,7 @@ export default function ProductsPage() {
               return (
                 <div
                   key={product.id}
-                  className="flex flex-col sm:grid sm:grid-cols-[1fr_120px_140px_120px] gap-2 sm:gap-4 px-6 py-4 group hover:bg-muted/30 transition-colors"
+                  className="flex flex-col sm:grid sm:grid-cols-[1fr_120px_140px_120px] gap-2 sm:gap-4 px-3.5 sm:px-6 py-3 sm:py-4 group hover:bg-muted/30 transition-colors"
                 >
                   {/* Product info */}
                   <div className="flex items-start gap-3.5 min-w-0">

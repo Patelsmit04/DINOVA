@@ -125,7 +125,7 @@ export default function CategoriesPage() {
     <div className="w-full space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Categories</h1>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Categories</h1>
           <p className="text-muted-foreground text-sm mt-1">
             Organize your menu items into structured categories.
           </p>
@@ -173,7 +173,7 @@ export default function CategoriesPage() {
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="flex items-center gap-3.5 px-5 py-4 group hover:bg-muted/40 transition-colors"
+                className="flex items-center gap-2 sm:gap-3.5 px-3.5 sm:px-5 py-3 sm:py-4 group hover:bg-muted/40 transition-colors"
               >
                 <GripVertical className="size-4 text-muted-foreground/30 shrink-0 cursor-grab" />
 

@@ -185,9 +185,9 @@ export default function TaxesPage() {
         </div>
         <button
           onClick={openAddForm}
-          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-5 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
+          className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
         >
-          <Plus className="size-4" />
+          <Plus className="size-3.5 sm:size-4" />
           <span>Add tax</span>
         </button>
       </div>
@@ -321,7 +321,7 @@ export default function TaxesPage() {
           {taxes.map((tax) => (
             <div
               key={tax.id}
-              className="flex items-center gap-4 px-6 py-4 group hover:bg-muted/30 transition-colors"
+              className="flex items-center gap-3 sm:gap-4 px-3.5 sm:px-6 py-3 sm:py-4 group hover:bg-muted/30 transition-colors"
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2.5">

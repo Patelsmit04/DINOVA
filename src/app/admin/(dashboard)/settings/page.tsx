@@ -320,7 +320,7 @@ export default function SettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-6 pb-12">
         {/* Business Info */}
-        <section className="rounded-3xl border border-border/60 bg-card p-6 space-y-5 shadow-sm">
+        <section className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 space-y-5 shadow-sm">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-primary/10 text-primary">
               <Store className="size-5" />
@@ -387,7 +387,7 @@ export default function SettingsPage() {
         </section>
 
         {/* WhatsApp */}
-        <section className="rounded-3xl border border-border/60 bg-card p-6 space-y-5 shadow-sm">
+        <section className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 space-y-5 shadow-sm">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600">
               <Phone className="size-5" />
@@ -426,7 +426,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Subscription */}
-        <section className="rounded-3xl border border-border/60 bg-card p-6 space-y-3 shadow-sm">
+        <section className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 space-y-3 shadow-sm">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-purple-500/10 text-purple-600">
               <CreditCard className="size-5" />
@@ -564,7 +564,7 @@ export default function SettingsPage() {
         <ChangePasswordSection />
 
         {/* System */}
-        <section className="rounded-3xl border border-border/60 bg-card p-6 space-y-3 shadow-sm">
+        <section className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 space-y-3 shadow-sm">
           <div className="flex items-center gap-2.5 mb-2">
             <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600">
               <Cpu className="size-5" />
@@ -591,7 +591,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-7 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full sm:w-auto inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-7 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
             {saving ? (
               <Loader2 className="size-4 animate-spin" />

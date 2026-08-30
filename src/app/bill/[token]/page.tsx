@@ -191,8 +191,8 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
   const taxes = bill.consolidated.taxBreakdown || [];
 
   return (
-    <div className="min-h-screen bg-muted/30 py-6 sm:py-8 px-3 sm:px-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-      <div className="mx-auto max-w-xl rounded-3xl border bg-card p-5 sm:p-6 space-y-5 shadow-sm">
+    <div className="min-h-screen bg-muted/30 py-4 sm:py-6 md:py-8 px-2.5 sm:px-3 md:px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-x-hidden">
+      <div className="mx-auto max-w-xl rounded-3xl border bg-card p-3.5 sm:p-5 md:p-6 space-y-4 sm:space-y-5 shadow-sm">
         {/* Header */}
         <div className="flex flex-col items-center text-center space-y-3 border-b pb-5">
           {bill.shop.logoUrl && (
@@ -203,7 +203,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
             />
           )}
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{bill.shop.businessName}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">{bill.shop.businessName}</h1>
             {bill.shop.address && <p className="text-xs text-muted-foreground mt-1">{bill.shop.address}</p>}
             {bill.shop.gstNumber && <p className="text-xs text-muted-foreground mt-0.5 font-mono">GSTIN: {bill.shop.gstNumber}</p>}
           </div>
@@ -240,7 +240,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
         </div>
 
         {/* Item Table */}
-        <div className="rounded-2xl border overflow-hidden">
+        <div className="rounded-2xl border overflow-hidden overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-xs text-muted-foreground uppercase font-semibold">
               <tr>
@@ -252,9 +252,9 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
             <tbody className="divide-y divide-border/60">
               {items.map((item, i) => (
                 <tr key={i} className="hover:bg-muted/20 transition-colors">
-                  <td className="px-3.5 py-2.5 font-medium">{item.name}</td>
-                  <td className="px-3.5 py-2.5 text-right font-mono">{item.quantity}</td>
-                  <td className="px-3.5 py-2.5 text-right font-mono font-semibold">₹{(item.quantity * item.price).toFixed(2)}</td>
+                  <td className="px-3 sm:px-3.5 py-2.5 font-medium max-w-[140px] sm:max-w-none truncate">{item.name}</td>
+                  <td className="px-3 sm:px-3.5 py-2.5 text-right font-mono">{item.quantity}</td>
+                  <td className="px-3 sm:px-3.5 py-2.5 text-right font-mono font-semibold whitespace-nowrap">₹{(item.quantity * item.price).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -375,7 +375,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
                 <Smartphone className="size-5 text-primary" />
                 <h3 className="font-bold text-base">Pay with UPI</h3>
               </div>
-              <p className="text-3xl font-bold tracking-tight text-foreground font-mono">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-mono">
                 ₹{bill.consolidated.grandTotal.toFixed(2)}
               </p>
               <p className="text-xs text-muted-foreground mt-1 font-mono">Bill #{bill.billNumber}</p>
@@ -389,7 +389,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
                     <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider text-center">
                       Select Your UPI App
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => handleUpiPayment("gpay://upi/pay")}
                         className="flex items-center justify-center gap-2 rounded-2xl border border-border/60 bg-muted/30 hover:bg-muted p-3 text-xs font-bold text-foreground transition-all min-h-[44px] active:scale-95"
@@ -448,7 +448,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
                         <img
                           src={bill.shop.paymentQrImageUrl}
                           alt="Payment QR"
-                          className="size-52 object-contain rounded-2xl"
+                          className="size-44 sm:size-52 object-contain rounded-2xl"
                         />
                       </div>
                     </div>

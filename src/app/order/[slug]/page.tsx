@@ -597,7 +597,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   }
 
   return (
-    <div className="min-h-screen bg-background pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
+    <div className="min-h-screen bg-background pb-[calc(7.5rem+env(safe-area-inset-bottom))] overflow-x-hidden">
       {/* Shop Header */}
       <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b">
         <div className="max-w-lg mx-auto px-4 py-3">
@@ -817,7 +817,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                           <img
                             src={product.imageUrl}
                             alt={product.name}
-                            className="size-16 rounded-xl object-cover border border-border/40 shadow-xs"
+                            className="size-14 sm:size-16 rounded-xl object-cover border border-border/40 shadow-xs"
                           />
                         )}
                         <div className="mt-2">
@@ -828,7 +828,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                           ) : qty === 0 ? (
                             <button
                               onClick={() => addToCart(product, cat.id)}
-                              className="inline-flex h-9 min-w-[76px] items-center justify-center gap-1 rounded-xl border border-primary/30 bg-primary/10 px-3.5 text-xs font-bold text-primary hover:bg-primary/20 active:scale-95 transition-all shadow-xs"
+                              className="inline-flex h-10 min-w-[72px] items-center justify-center gap-1 rounded-xl border border-primary/30 bg-primary/10 px-3 text-xs font-bold text-primary hover:bg-primary/20 active:scale-95 transition-all shadow-xs"
                             >
                               <Plus className="size-3.5" />
                               ADD
@@ -839,7 +839,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                                 onClick={() => updateQuantity(product.id, -1)}
                                 aria-label={`Decrease ${product.name} quantity`}
                                 title={`Decrease ${product.name} quantity`}
-                                className="inline-flex size-9 items-center justify-center text-primary hover:bg-primary/20 active:scale-95 transition-colors rounded-l-xl"
+                                className="inline-flex size-10 items-center justify-center text-primary hover:bg-primary/20 active:scale-95 transition-colors rounded-l-xl"
                               >
                                 <Minus className="size-4" />
                               </button>
@@ -850,7 +850,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                                 onClick={() => updateQuantity(product.id, 1)}
                                 aria-label={`Increase ${product.name} quantity`}
                                 title={`Increase ${product.name} quantity`}
-                                className="inline-flex size-9 items-center justify-center text-primary hover:bg-primary/20 active:scale-95 transition-colors rounded-r-xl"
+                                className="inline-flex size-10 items-center justify-center text-primary hover:bg-primary/20 active:scale-95 transition-colors rounded-r-xl"
                               >
                                 <Plus className="size-4" />
                               </button>
@@ -911,7 +911,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       {totalItems > 0 && !showCheckout && (
         <div className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-gradient-to-t from-background via-background/95 to-transparent pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <div className="max-w-lg mx-auto">
-            <div className="w-full flex items-center justify-between rounded-2xl bg-primary text-primary-foreground p-2 pl-4 shadow-xl border border-primary/20 min-h-[56px]">
+            <div className="w-full flex items-center justify-between rounded-2xl bg-primary text-primary-foreground p-2 pl-3 sm:pl-4 shadow-xl border border-primary/20 min-h-[56px] gap-1">
               <button
                 onClick={() => setShowCart(!showCart)}
                 className="flex items-center gap-3 text-left hover:opacity-90 transition-opacity min-h-[44px] flex-1 py-1"
@@ -948,7 +948,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                     setShowCart(false);
                     setShowCheckout(true);
                   }}
-                  className="h-11 px-5 rounded-xl bg-primary-foreground text-primary font-bold text-xs sm:text-sm shadow-md hover:bg-primary-foreground/90 transition-all flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] shrink-0"
+                  className="h-11 px-3 sm:px-5 rounded-xl bg-primary-foreground text-primary font-bold text-xs sm:text-sm shadow-md hover:bg-primary-foreground/90 transition-all flex items-center gap-1 sm:gap-1.5 hover:scale-[1.02] active:scale-[0.98] shrink-0"
                 >
                   <span>Place Order</span>
                   <ArrowRight className="size-4" />
@@ -967,7 +967,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             className="absolute bottom-0 left-0 right-0 max-h-[85vh] sm:max-h-[80vh] overflow-y-auto rounded-t-3xl bg-background border-t shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="max-w-lg mx-auto p-4 sm:p-5 space-y-4">
+            <div className="max-w-lg mx-auto p-3.5 sm:p-5 space-y-4">
               {/* Handle */}
               <div className="flex justify-center">
                 <div className="w-12 h-1.5 rounded-full bg-muted-foreground/30" />
@@ -1004,7 +1004,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                         onClick={() => updateQuantity(item.productId, -1)}
                         aria-label={`Decrease ${item.name} quantity`}
                         title={`Decrease ${item.name} quantity`}
-                        className="inline-flex size-8 items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-colors"
+                        className="inline-flex size-10 sm:size-8 items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-colors"
                       >
                         <Minus className="size-3.5" />
                       </button>
@@ -1015,13 +1015,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                         onClick={() => updateQuantity(item.productId, 1)}
                         aria-label={`Increase ${item.name} quantity`}
                         title={`Increase ${item.name} quantity`}
-                        className="inline-flex size-8 items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-colors"
+                        className="inline-flex size-10 sm:size-8 items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-colors"
                       >
                         <Plus className="size-3.5" />
                       </button>
                     </div>
 
-                    <span className="text-sm font-bold font-mono tabular-nums w-18 text-right">
+                    <span className="text-sm font-bold font-mono tabular-nums min-w-fit shrink-0 text-right">
                       ₹{(item.price * item.quantity).toFixed(2)}
                     </span>
 
@@ -1080,7 +1080,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" onClick={() => setShowCheckout(false)}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
-            className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-background border-t sm:border shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+            className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-background border-t sm:border shadow-2xl p-3.5 sm:p-5 md:p-6 space-y-4 max-h-[90vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3">
@@ -1294,16 +1294,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         }}
       />
 
-      {/* Hide scrollbar for category tabs */}
-      <style jsx>{`
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .no-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
+      {/* no-scrollbar styles moved to globals.css */}
     </div>
   );
 }

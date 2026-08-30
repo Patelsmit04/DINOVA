@@ -281,20 +281,21 @@ export default function QRPage() {
             <div
               id={`table-qr-${table}`}
               key={table}
-              className="rounded-3xl border border-border/60 bg-card p-6 text-center print:shadow-none print:border print:break-inside-avoid space-y-4 shadow-sm"
+              className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 text-center print:shadow-none print:border print:break-inside-avoid space-y-3.5 sm:space-y-4 shadow-sm"
             >
               <p className="text-xl font-bold font-qr-serif text-foreground tracking-tight">
                 Scan for order & menu
               </p>
 
-              <div className="inline-flex rounded-2xl bg-white p-3.5 shadow-sm border border-border/40">
+              <div className="inline-flex rounded-2xl bg-white p-3 sm:p-3.5 shadow-sm border border-border/40 max-w-full overflow-hidden">
                 <QRCodeSVG
                   value={url}
-                  size={190}
+                  size={170}
                   level="H"
                   includeMargin={false}
                   bgColor="#ffffff"
                   fgColor="#0f172a"
+                  className="size-36 sm:size-44 md:size-48"
                 />
               </div>
 

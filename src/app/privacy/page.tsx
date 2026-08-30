@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
           Back to Home
         </Link>
 
-        <div className="bg-card border rounded-2xl p-6 sm:p-10 shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+        <div className="bg-card border rounded-3xl p-4 sm:p-6 md:p-10 shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
           <h1 className="text-3xl font-bold tracking-tight mb-2">Privacy Policy</h1>
           <p className="text-muted-foreground mb-8 text-sm">Effective Date: July 20, 2026</p>
 

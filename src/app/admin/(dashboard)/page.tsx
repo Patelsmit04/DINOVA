@@ -67,9 +67,9 @@ export default async function AdminDashboard() {
   return (
     <div className="w-full space-y-8">
       {/* Welcome & Stats Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-card/60 backdrop-blur-md border border-border/50 rounded-3xl p-6 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-card/60 backdrop-blur-md border border-border/50 rounded-3xl p-4 sm:p-6 shadow-sm">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Welcome back, {shop.businessName}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -83,18 +83,18 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Overview Cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-3xl border border-border/60 bg-card p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3">
+        <div className="rounded-3xl border border-border/60 bg-card p-4 sm:p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
           <div className="space-y-1">
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Total Sales</span>
-            <p className="text-2xl font-bold font-mono text-foreground">₹{totalRevenue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</p>
+            <p className="text-xl sm:text-2xl font-bold font-mono text-foreground">₹{totalRevenue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</p>
           </div>
           <div className="p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
             <TrendingUp className="size-6" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border/60 bg-card p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
+        <div className="rounded-3xl border border-border/60 bg-card p-4 sm:p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
           <div className="space-y-1">
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Total Orders</span>
             <p className="text-2xl font-bold font-mono text-foreground">{orders.length}</p>
@@ -104,7 +104,7 @@ export default async function AdminDashboard() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border/60 bg-card p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
+        <div className="rounded-3xl border border-border/60 bg-card p-4 sm:p-5 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
           <div className="space-y-1">
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Order Method</span>
             <p className="text-base font-bold uppercase text-foreground mt-1">{shop.orderDeliveryMethod}</p>
@@ -121,7 +121,7 @@ export default async function AdminDashboard() {
       {/* Setup Checklist & Ready to Go Live Grid (Matching User Attached Image) */}
       <div className="grid gap-6 md:grid-cols-2">
         {/* Setup checklist Card */}
-        <div className="rounded-3xl border border-border/60 bg-card p-6 flex flex-col justify-between space-y-5 shadow-sm">
+        <div className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 flex flex-col justify-between space-y-5 shadow-sm">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
@@ -172,7 +172,7 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Ready to Go Live Card */}
-        <div className="rounded-3xl border border-border/60 bg-card p-6 flex flex-col justify-between space-y-6 shadow-sm">
+        <div className="rounded-3xl border border-border/60 bg-card p-4 sm:p-6 flex flex-col justify-between space-y-6 shadow-sm">
           <div className="space-y-3">
             <h2 className="font-bold text-lg text-foreground">Ready to Go Live</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">

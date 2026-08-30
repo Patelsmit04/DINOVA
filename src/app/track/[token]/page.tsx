@@ -198,11 +198,11 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
   const CurrentIcon = currentConfig.icon;
 
   return (
-    <div className="min-h-screen bg-muted/20 py-6 sm:py-8 px-3 sm:px-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-      <div className="mx-auto max-w-lg rounded-3xl border bg-card p-4 sm:p-6 space-y-6 shadow-sm">
+    <div className="min-h-screen bg-muted/20 py-4 sm:py-6 md:py-8 px-3 sm:px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-x-hidden">
+      <div className="mx-auto max-w-lg rounded-3xl border bg-card p-3.5 sm:p-4 md:p-6 space-y-5 sm:space-y-6 shadow-sm">
         
         {/* Restaurant Header */}
-        <div className="flex items-center justify-between border-b pb-4 gap-2">
+        <div className="flex items-center justify-between border-b pb-3 sm:pb-4 gap-2 flex-wrap gap-y-2">
           <div className="flex items-center gap-3 min-w-0">
             {order.shop.logoUrl ? (
               <img
@@ -256,7 +256,7 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
                 return (
                   <div
                     key={step}
-                    className={`flex items-center gap-3.5 p-3 rounded-2xl border transition-all min-h-[48px] ${
+                    className={`flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all min-h-[48px] ${
                       isCurrent
                         ? "bg-primary/5 border-primary/30 font-semibold text-foreground shadow-xs"
                         : isPassed
@@ -276,7 +276,7 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
                       {isPassed ? <CheckCircle2 className="size-4.5" /> : <Icon className="size-4" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium">{config.label}</p>
+                      <p className="text-xs font-medium truncate">{config.label}</p>
                     </div>
                     {isCurrent && (
                       <span className="text-[10px] uppercase font-bold text-primary px-2.5 py-1 rounded-lg bg-primary/10 shrink-0">

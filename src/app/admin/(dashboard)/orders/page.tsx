@@ -254,15 +254,15 @@ export default function OrdersPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Orders</h1>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Orders</h1>
           <p className="text-muted-foreground text-sm mt-1">
             {orders.length} total orders · Real-time live synchronization
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             onClick={() => setManualModalOpen(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-emerald-600 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-emerald-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
             <PlusCircle className="size-4" />
             <span>Create Manual Order</span>
@@ -282,7 +282,7 @@ export default function OrdersPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap gap-2 p-1.5 bg-card/80 border border-border/60 rounded-3xl shadow-sm">
+      <div className="flex gap-2 p-1.5 bg-card/80 border border-border/60 rounded-3xl shadow-sm overflow-x-auto no-scrollbar">
         {["all", "PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED", "COMPLETED", "CANCELLED"].map((status) => {
           const config = status === "all" ? null : STATUS_CONFIG[status];
           const count = status === "all" ? orders.length : (statusCounts[status] || 0);
@@ -292,7 +292,7 @@ export default function OrdersPage() {
             <button
               key={status}
               onClick={() => setFilterStatus(status)}
-              className={`inline-flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl px-3 sm:px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isActive
                   ? config
                     ? `${config.color} border shadow-sm`
@@ -323,7 +323,7 @@ export default function OrdersPage() {
           </p>
         </div>
       ) : (
-        <div className={`space-y-3.5 ${kdsMode ? "grid md:grid-cols-2 xl:grid-cols-3 gap-4 space-y-0" : ""}`}>
+        <div className={`space-y-3.5 ${kdsMode ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 space-y-0" : ""}`}>
           {filteredOrders.map((order) => {
             const config = STATUS_CONFIG[order.status];
             const StatusIcon = config.icon;
@@ -338,7 +338,7 @@ export default function OrdersPage() {
               >
                 <button
                   onClick={() => setExpandedId(isExpanded ? null : order.id)}
-                  className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-muted/30 transition-colors"
+                  className="w-full flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-muted/30 transition-colors"
                 >
                   <div className={`flex size-10 shrink-0 items-center justify-center rounded-2xl border ${config.color}`}>
                     <StatusIcon className="size-5" />
@@ -361,7 +361,7 @@ export default function OrdersPage() {
                     </div>
                   </div>
 
-                  <span className="text-base font-bold font-mono text-foreground">₹{order.grandTotal.toFixed(2)}</span>
+                  <span className="text-sm sm:text-base font-bold font-mono text-foreground shrink-0">₹{order.grandTotal.toFixed(2)}</span>
 
                   {isExpanded ? (
                     <ChevronUp className="size-5 text-muted-foreground shrink-0" />
@@ -371,8 +371,8 @@ export default function OrdersPage() {
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-border/60 px-5 py-5 space-y-4 bg-muted/20 animate-in fade-in duration-200">
-                    <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="border-t border-border/60 px-3.5 sm:px-5 py-4 sm:py-5 space-y-4 bg-muted/20 animate-in fade-in duration-200">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                       {order.customerName && (
                         <div>
                           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Name</span>

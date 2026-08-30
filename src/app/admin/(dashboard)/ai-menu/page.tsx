@@ -193,7 +193,7 @@ export default function AIMenuPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-20 animate-in fade-in duration-300">
       {/* Top Banner Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-purple-500/10 to-indigo-500/10 p-6 sm:p-8 backdrop-blur-xl shadow-lg">
+      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-purple-500/10 to-indigo-500/10 p-4 sm:p-6 md:p-8 backdrop-blur-xl shadow-lg">
         <div className="absolute top-0 right-0 -mt-8 -mr-8 size-48 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
@@ -202,7 +202,7 @@ export default function AIMenuPage() {
               <Sparkles className="size-3.5 animate-pulse" />
               <span>AI Magic Generator</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-foreground">
               AI Menu Importer & Creator
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
@@ -231,7 +231,7 @@ export default function AIMenuPage() {
       </div>
 
       {/* Input Mode Selector Tabs */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-1.5 rounded-2xl bg-muted/50 border border-border/60 max-w-2xl">
+      <div className="flex gap-2 p-1.5 rounded-2xl bg-muted/50 border border-border/60 max-w-2xl overflow-x-auto no-scrollbar">
         <button
           onClick={() => setActiveTab("presets")}
           className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap ${
@@ -421,7 +421,7 @@ export default function AIMenuPage() {
             {categories.map((cat, cIdx) => (
               <div
                 key={cIdx}
-                className="bg-card border border-border/80 rounded-3xl p-6 shadow-sm space-y-4"
+                className="bg-card border border-border/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4"
               >
                 <div className="flex items-center justify-between border-b pb-3">
                   <input

@@ -71,8 +71,8 @@ export default function SignupPage() {
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-muted/20 to-background px-4 py-12 overflow-hidden">
       {/* Decorative ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(30rem,90vw)] h-[30rem] bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[min(24rem,80vw)] h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative w-full max-w-md space-y-6">
         {/* Logo & Branding Header */}
@@ -96,7 +96,7 @@ export default function SignupPage() {
         </div>
 
         {/* Signup Card */}
-        <div className="rounded-[32px] border border-border/60 bg-card/90 backdrop-blur-xl shadow-xl p-8 space-y-6">
+        <div className="rounded-[32px] border border-border/60 bg-card/90 backdrop-blur-xl shadow-xl p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div className="space-y-1 text-center sm:text-left">
             <h2 className="text-xl font-bold tracking-tight text-foreground">Create your shop</h2>
             <p className="text-sm text-muted-foreground">Start receiving orders directly on WhatsApp.</p>

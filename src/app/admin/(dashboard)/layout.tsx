@@ -40,7 +40,7 @@ export default async function AdminLayout({
       <div className="transition-all duration-300 ease-in-out lg:pl-[var(--sidebar-width,288px)]">
         {/* Trial Status Banner */}
         {subInfo.isTrial && (
-          <div className="bg-gradient-to-r from-violet-600 via-primary to-indigo-600 text-white text-xs font-medium px-4 py-2 flex items-center justify-between shadow-sm border-b border-primary/20">
+          <div className="bg-gradient-to-r from-violet-600 via-primary to-indigo-600 text-white text-xs font-medium px-3 sm:px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 shadow-sm border-b border-primary/20">
             <div className="flex items-center gap-2">
               <Sparkles className="size-3.5 shrink-0 animate-pulse text-amber-300" />
               <span>
@@ -54,7 +54,7 @@ export default async function AdminLayout({
         )}
 
         {subInfo.isExpired && (
-          <div className="bg-destructive text-destructive-foreground text-xs font-medium px-4 py-2 flex items-center justify-between shadow-sm">
+          <div className="bg-destructive text-destructive-foreground text-xs font-medium px-3 sm:px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 shadow-sm">
             <div className="flex items-center gap-2">
               <AlertTriangle className="size-3.5 shrink-0 animate-bounce" />
               <span>
@@ -78,7 +78,7 @@ export default async function AdminLayout({
             ) : (
               <Logo className="size-8 shrink-0" />
             )}
-            <span className="text-sm font-bold text-foreground truncate max-w-[160px] sm:max-w-xs">
+            <span className="text-sm font-bold text-foreground truncate max-w-[120px] sm:max-w-[160px] md:max-w-xs">
               {shop.businessName}
             </span>
           </div>

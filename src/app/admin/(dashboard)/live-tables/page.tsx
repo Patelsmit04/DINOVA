@@ -110,16 +110,16 @@ export default function LiveTablesPage() {
     <div className="space-y-6 relative pb-20 lg:pb-0 min-h-[90vh]">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Live Tables</h1>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Live Tables</h1>
           <p className="text-muted-foreground text-sm">Real-time floor tracking. Yellow indicates a customer payment to verify.</p>
         </div>
       </div>
 
-      <div className="bg-card border rounded-3xl p-8 shadow-sm relative overflow-hidden">
+      <div className="bg-card border rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden">
         {/* Subtle background grid pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:24px_24px] opacity-20"></div>
 
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 md:gap-8 justify-items-center">
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-6 md:gap-8 justify-items-center">
           {tablesArray.map((tableNum) => {
             const activeBill = data.activeBills.find((b) => 
               normalizeTableNum(b.tableNumber) === normalizeTableNum(tableNum)
@@ -133,7 +133,7 @@ export default function LiveTablesPage() {
                 key={tableNum}
                 onClick={() => activeBill && setSelectedBill(activeBill)}
                 disabled={!activeBill}
-                className={`group relative flex flex-col items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-2xl transition-all duration-500 ease-out border shadow-sm ${
+                className={`group relative flex flex-col items-center justify-center w-full aspect-square max-w-32 rounded-2xl transition-all duration-500 ease-out border shadow-sm ${
                   isPendingVerification
                     ? "bg-amber-500/10 border-amber-500/80 shadow-amber-500/20 hover:border-amber-400 cursor-pointer scale-105 animate-pulse"
                     : activeBill

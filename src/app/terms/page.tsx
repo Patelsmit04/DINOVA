@@ -23,7 +23,7 @@ export default function TermsAndConditionsPage() {
           </div>
         </div>
 
-        <div className="bg-card border rounded-3xl p-6 sm:p-10 shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+        <div className="bg-card border rounded-3xl p-4 sm:p-6 md:p-10 shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2.5 rounded-2xl bg-primary/10 border border-primary/20 text-primary">
               <FileText className="size-6" />

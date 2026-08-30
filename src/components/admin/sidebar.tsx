@@ -362,7 +362,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-md animate-in fade-in duration-200" />
           <aside
-            className="absolute left-2 top-2 bottom-2 w-72 flex flex-col bg-background/95 border border-border/80 shadow-2xl rounded-3xl backdrop-blur-2xl p-3.5 animate-in slide-in-from-left duration-300"
+            className="absolute left-2 top-2 bottom-2 w-[calc(100vw-3rem)] max-w-72 flex flex-col bg-background/95 border border-border/80 shadow-2xl rounded-3xl backdrop-blur-2xl p-3.5 animate-in slide-in-from-left duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             <button
