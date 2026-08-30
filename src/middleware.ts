@@ -48,9 +48,9 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Redirect root to login
-  if (pathname === "/") {
-    return NextResponse.redirect(new URL("/login", request.url));
+  // Redirect logged-in users away from login page to dashboard
+  if (pathname === "/login" && session) {
+    return NextResponse.redirect(new URL("/admin", request.url));
   }
 
   return NextResponse.next();
