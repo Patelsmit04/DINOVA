@@ -136,21 +136,48 @@ export default function OrdersPage() {
     try {
       if (typeof window === "undefined") return;
 
+      // 1. Play crystal-clear two-tone kitchen bell chime
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc1 = ctx.createOscillator();
+          const gain1 = ctx.createGain();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(659.25, ctx.currentTime); // E5
+          gain1.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc1.connect(gain1);
+          gain1.connect(ctx.destination);
+          osc1.start(ctx.currentTime);
+          osc1.stop(ctx.currentTime + 0.3);
+
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(987.77, ctx.currentTime + 0.15); // B5
+          gain2.gain.setValueAtTime(0.35, ctx.currentTime + 0.15);
+          gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc2.connect(gain2);
+          gain2.connect(ctx.destination);
+          osc2.start(ctx.currentTime + 0.15);
+          osc2.stop(ctx.currentTime + 0.6);
+        }
+      } catch {
+        // Fallback or muted browser policies
+      }
+
+      // 2. Desktop/OS level notification
       if ("Notification" in window) {
         if (Notification.permission === "default") {
           await Notification.requestPermission();
         }
         if (Notification.permission === "granted") {
-          new Notification(`New Order #${orderNumber}`, {
-            body: "A new order just arrived.",
+          new Notification(`🔔 New Order #${orderNumber}`, {
+            body: "A new live order has been received on your KDS.",
           });
         }
       }
-
-      const audio = new Audio(
-        "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
-      );
-      void audio.play();
     } catch {
       // Notifications are best-effort only
     }

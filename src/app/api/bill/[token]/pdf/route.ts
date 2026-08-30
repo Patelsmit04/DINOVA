@@ -38,7 +38,14 @@ export async function GET(
     // Top Logo
     if (bill.shop.logoUrl) {
       try {
-        if (bill.shop.logoUrl.startsWith("/uploads/")) {
+        if (bill.shop.logoUrl.startsWith("data:")) {
+          const base64Data = bill.shop.logoUrl.split(",")[1];
+          if (base64Data) {
+            const logoBuffer = Buffer.from(base64Data, "base64");
+            doc.image(logoBuffer, (595 - 60) / 2, 40, { width: 60 });
+            doc.y = 110;
+          }
+        } else if (bill.shop.logoUrl.startsWith("/uploads/")) {
           const logoPath = join(process.cwd(), "public", bill.shop.logoUrl);
           if (existsSync(logoPath)) {
             doc.image(logoPath, (595 - 60) / 2, 40, { width: 60 });

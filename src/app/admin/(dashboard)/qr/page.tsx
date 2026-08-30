@@ -329,17 +329,24 @@ export default function QRPage() {
 
       <style jsx global>{`
         @media print {
+          @page {
+            margin: 10mm;
+            size: A4 portrait;
+          }
           body {
             background: white !important;
+            color: black !important;
           }
           header,
           nav,
           aside,
+          button[aria-label="Open navigation menu"],
           .print\\:hidden {
             display: none !important;
           }
           main {
             padding: 0 !important;
+            margin: 0 !important;
           }
         }
       `}</style>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Receipt, Clock, X, CheckCircle2, AlertCircle } from "lucide-react";
+import { Loader2, Receipt, Clock, X, CheckCircle2, AlertCircle, Printer } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 
@@ -271,18 +271,30 @@ export default function LiveTablesPage() {
                 <span className="text-emerald-500">₹{selectedBill.grandTotal.toFixed(2)}</span>
               </div>
               
-              <div className="flex gap-2">
-                <Link
-                  href={`/bill/${selectedBill.token}`}
-                  target="_blank"
-                  className="flex-1 inline-flex items-center justify-center h-12 rounded-xl border bg-background font-medium hover:bg-muted transition-colors text-sm"
-                >
-                  View Bill
-                </Link>
+              <div className="flex flex-col gap-2">
+                <div className="flex gap-2">
+                  <Link
+                    href={`/bill/${selectedBill.token}`}
+                    target="_blank"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl border bg-background font-semibold hover:bg-muted transition-colors text-xs"
+                  >
+                    <Receipt className="size-3.5" />
+                    View Bill
+                  </Link>
+                  <button
+                    onClick={() => window.open(`/bill/${selectedBill.token}/print`, "_blank")}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl border bg-background font-semibold hover:bg-muted transition-colors text-xs text-foreground"
+                    title="Print 80mm/58mm Receipt"
+                  >
+                    <Printer className="size-3.5" />
+                    Print Receipt
+                  </button>
+                </div>
+                
                 <button
                   onClick={handleMarkPaid}
                   disabled={isMarkingPaid}
-                  className="flex-[2] inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-[0.99] transition-all disabled:opacity-50"
                 >
                   {isMarkingPaid ? (
                     <Loader2 className="size-5 animate-spin" />

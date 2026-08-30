@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { use } from "react";
-import { Download, Loader2, BellRing, Smartphone, Copy, Check, ExternalLink, Clock, RefreshCw, XCircle, CheckCircle2 } from "lucide-react";
+import { Download, Loader2, BellRing, Smartphone, Copy, Check, ExternalLink, Clock, RefreshCw, XCircle, CheckCircle2, Printer } from "lucide-react";
 import { toast } from "sonner";
 
 interface BillData {
@@ -228,15 +228,25 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
             <p className="text-muted-foreground font-medium">{bill.tableNumber ? `Table ${bill.tableNumber}` : "Direct Order"}</p>
             <p className="text-muted-foreground text-xs">Date: {new Date(bill.createdAt).toLocaleString("en-IN")}</p>
           </div>
-          <a
-            href={`/api/bill/${token}/pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground px-4 text-sm font-bold shadow-md hover:bg-primary/90 active:scale-95 transition-all min-h-[44px]"
-          >
-            <Download className="size-4" />
-            Download PDF
-          </a>
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+            <button
+              onClick={() => window.open(`/bill/${token}/print`, "_blank")}
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border bg-card px-3.5 text-xs font-bold text-foreground shadow-xs hover:bg-muted active:scale-95 transition-all min-h-[44px]"
+              title="Print Thermal 80mm/58mm Receipt"
+            >
+              <Printer className="size-3.5" />
+              <span>Print Receipt</span>
+            </button>
+            <a
+              href={`/api/bill/${token}/pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-primary text-primary-foreground px-3.5 text-xs font-bold shadow-md hover:bg-primary/90 active:scale-95 transition-all min-h-[44px]"
+            >
+              <Download className="size-3.5" />
+              <span>PDF</span>
+            </a>
+          </div>
         </div>
 
         {/* Item Table */}
@@ -285,6 +295,16 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
                 Paid via: <span className="font-semibold uppercase font-mono">{bill.paymentMethod}</span>
               </p>
             )}
+
+            <div className="pt-2 flex items-center justify-center gap-2 flex-wrap">
+              <button
+                onClick={() => window.open(`/bill/${token}/print`, "_blank")}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 active:scale-95 transition-all min-h-[40px]"
+              >
+                <Printer className="size-3.5" />
+                <span>Print Official Receipt</span>
+              </button>
+            </div>
           </div>
         )}
 
