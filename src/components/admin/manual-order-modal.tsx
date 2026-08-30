@@ -31,8 +31,9 @@ export function ManualOrderModal({ isOpen, onClose, onSuccess }: ManualOrderModa
   const [customerName, setCustomerName] = useState("Walk-in");
   const [customerPhone, setCustomerPhone] = useState("");
   const [tableNumber, setTableNumber] = useState("");
+  const [orderType, setOrderType] = useState("DINE_IN");
   const [paymentMethod, setPaymentMethod] = useState("Cash");
-  const [discountType, setDiscountType] = useState<"NONE" | "%" | "₹">("NONE");
+  const [discountType, setDiscountType] = useState<"NONE" | "PERCENTAGE" | "FLAT">("NONE");
   const [discountValue, setDiscountValue] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -46,6 +47,7 @@ export function ManualOrderModal({ isOpen, onClose, onSuccess }: ManualOrderModa
       setCustomerName("Walk-in");
       setCustomerPhone("");
       setTableNumber("");
+      setOrderType("DINE_IN");
       setPaymentMethod("Cash");
       setDiscountType("NONE");
       setDiscountValue("");
@@ -100,9 +102,9 @@ export function ManualOrderModal({ isOpen, onClose, onSuccess }: ManualOrderModa
   let discountAmount = 0;
   const parsedDiscount = parseFloat(discountValue);
   if (!isNaN(parsedDiscount) && parsedDiscount > 0) {
-    if (discountType === "%") {
+    if (discountType === "PERCENTAGE") {
       discountAmount = subtotal * (parsedDiscount / 100);
-    } else if (discountType === "₹") {
+    } else if (discountType === "FLAT") {
       discountAmount = parsedDiscount;
     }
   }

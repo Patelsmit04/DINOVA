@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   } as any,
   serverExternalPackages: ["pdfkit"],
   outputFileTracingIncludes: {
-    "/api/**/*": ["./prisma/dev.db"],
+    "/**": ["./prisma/dev.db"],
   },
 };
 
