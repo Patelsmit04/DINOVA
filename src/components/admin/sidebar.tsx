@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   LayoutDashboard,
   Settings,
@@ -81,6 +81,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const mobileNavRef = useRef<HTMLElement>(null);
 
   // Sync collapsed state with root CSS variable for responsive layout adjustment
   useEffect(() => {
@@ -93,11 +94,17 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
     }
   }, []);
 
-  // Lock body scroll when mobile sidebar is open
+  // Lock body scroll and ensure scroll position resets to top when mobile sidebar opens
   useEffect(() => {
     if (mobileOpen) {
       const original = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+
+      // Reset mobile navigation scroll to top immediately
+      if (mobileNavRef.current) {
+        mobileNavRef.current.scrollTop = 0;
+      }
+
       return () => {
         document.body.style.overflow = original;
       };
@@ -129,9 +136,9 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
     const collapsed = isMobile ? false : isCollapsed;
 
     return (
-      <div className="flex h-full flex-col justify-between select-none">
-        {/* Top Header & Branding */}
-        <div className="space-y-4">
+      <div className="flex h-full flex-col select-none min-h-0 overflow-hidden">
+        {/* Fixed Top Header & Branding */}
+        <div className="shrink-0 space-y-3 pb-3">
           {/* Brand Row */}
           {collapsed ? (
             <div className="flex flex-col items-center gap-2 py-1">
@@ -148,9 +155,9 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
               )}
             </div>
           ) : (
-            <div className="flex items-center justify-between px-1 py-1">
+            <div className={`flex items-center justify-between px-1 py-1 ${isMobile ? "pr-9" : ""}`}>
               <div className="flex items-center gap-3 min-w-0">
-                <Logo className="size-11 rounded-2xl shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105" />
+                <Logo className="size-10 rounded-2xl shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105" />
                 <span className="text-xl font-black font-serif tracking-[0.16em] text-foreground drop-shadow-sm truncate">
                   DINOVA
                 </span>
@@ -220,107 +227,110 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
               </div>
             )}
           </div>
+        </div>
 
-          {/* Navigation Sections */}
-          <nav className="space-y-4 scrollbar-none overflow-y-auto max-h-[calc(100vh-270px)] pr-0.5">
-            {navSections.map((section) => (
-              <div key={section.title} className="space-y-1">
-                {/* Section Header */}
-                {!collapsed ? (
-                  <div className="px-3 pt-1 pb-1">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground/60 uppercase">
-                      {section.title}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="my-2 border-t border-border/40" />
-                )}
+        {/* Scrollable Navigation Sections (Takes flex-1 remaining height cleanly) */}
+        <nav
+          ref={isMobile ? mobileNavRef : undefined}
+          className="flex-1 min-h-0 overflow-y-auto space-y-4 pr-1 scrollbar-none overscroll-contain"
+        >
+          {navSections.map((section) => (
+            <div key={section.title} className="space-y-1">
+              {/* Section Header */}
+              {!collapsed ? (
+                <div className="px-3 pt-1 pb-1">
+                  <span className="text-[10px] font-black tracking-widest text-muted-foreground/60 uppercase">
+                    {section.title}
+                  </span>
+                </div>
+              ) : (
+                <div className="my-2 border-t border-border/40" />
+              )}
 
-                {/* Section Nav Items */}
-                <div className={`space-y-1.5 ${collapsed ? "flex flex-col items-center w-full" : ""}`}>
-                  {section.items.map((item) => {
-                    const isActive =
-                      item.href === "/admin"
-                        ? pathname === "/admin"
-                        : pathname.startsWith(item.href);
+              {/* Section Nav Items */}
+              <div className={`space-y-1.5 ${collapsed ? "flex flex-col items-center w-full" : ""}`}>
+                {section.items.map((item) => {
+                  const isActive =
+                    item.href === "/admin"
+                      ? pathname === "/admin"
+                      : pathname.startsWith(item.href);
 
-                    if (collapsed) {
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => isMobile && setMobileOpen(false)}
-                          title={item.label}
-                          className={`group relative flex items-center justify-center size-10 rounded-2xl transition-all duration-200 shrink-0 ${
-                            isActive
-                              ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground shadow-sm"
-                              : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:scale-105"
-                          }`}
-                        >
-                          <item.icon
-                            className={`size-5 shrink-0 transition-transform duration-200 ${
-                              isActive
-                                ? "scale-110 text-primary-foreground"
-                                : "text-muted-foreground group-hover:text-primary group-hover:scale-110"
-                            }`}
-                          />
-                          {item.badge && (
-                            <span className="absolute -top-1 -right-1 px-1 py-0.2 text-[8px] font-black rounded-full uppercase bg-amber-400 text-black shrink-0 shadow-xs border border-background">
-                              {item.badge}
-                            </span>
-                          )}
-                        </Link>
-                      );
-                    }
-
+                  if (collapsed) {
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => isMobile && setMobileOpen(false)}
-                        className={`group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-all duration-200 min-h-[44px] ${
+                        title={item.label}
+                        className={`group relative flex items-center justify-center size-10 rounded-2xl transition-all duration-200 shrink-0 ${
                           isActive
-                            ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground font-semibold shadow-sm"
-                            : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:translate-x-1"
+                            ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground shadow-sm"
+                            : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:scale-105"
                         }`}
                       >
-                        {/* Active glow accent bar */}
-                        {isActive && (
-                          <span className="absolute left-1.5 top-1/2 -translate-y-1/2 h-5 w-1 rounded-full bg-primary-foreground/90 shadow-sm" />
-                        )}
-
                         <item.icon
-                          className={`size-4.5 shrink-0 transition-transform duration-200 ${
+                          className={`size-5 shrink-0 transition-transform duration-200 ${
                             isActive
                               ? "scale-110 text-primary-foreground"
                               : "text-muted-foreground group-hover:text-primary group-hover:scale-110"
                           }`}
                         />
-
-                        <span className="truncate flex-1 font-medium text-sm">{item.label}</span>
-
                         {item.badge && (
-                          <span
-                            className={`ml-auto px-2 py-0.5 text-[10px] font-bold rounded-full transition-colors ${
-                              isActive
-                                ? "bg-primary-foreground/20 text-primary-foreground"
-                                : "bg-primary/10 text-primary"
-                            }`}
-                          >
+                          <span className="absolute -top-1 -right-1 px-1 py-0.2 text-[8px] font-black rounded-full uppercase bg-amber-400 text-black shrink-0 shadow-xs border border-background">
                             {item.badge}
                           </span>
                         )}
                       </Link>
                     );
-                  })}
-                </div>
-              </div>
-            ))}
-          </nav>
-        </div>
+                  }
 
-        {/* Bottom Actions & Logout */}
-        <div className="pt-2 border-t border-border/50">
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => isMobile && setMobileOpen(false)}
+                      className={`group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-all duration-200 min-h-[44px] ${
+                        isActive
+                          ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground font-semibold shadow-sm"
+                          : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:translate-x-1"
+                      }`}
+                    >
+                      {/* Active glow accent bar */}
+                      {isActive && (
+                        <span className="absolute left-1.5 top-1/2 -translate-y-1/2 h-5 w-1 rounded-full bg-primary-foreground/90 shadow-sm" />
+                      )}
+
+                      <item.icon
+                        className={`size-4.5 shrink-0 transition-transform duration-200 ${
+                          isActive
+                            ? "scale-110 text-primary-foreground"
+                            : "text-muted-foreground group-hover:text-primary group-hover:scale-110"
+                        }`}
+                      />
+
+                      <span className="truncate flex-1 font-medium text-sm">{item.label}</span>
+
+                      {item.badge && (
+                        <span
+                          className={`ml-auto px-2 py-0.5 text-[10px] font-bold rounded-full transition-colors ${
+                            isActive
+                              ? "bg-primary-foreground/20 text-primary-foreground"
+                              : "bg-primary/10 text-primary"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+
+        {/* Fixed Bottom Actions & Logout */}
+        <div className="shrink-0 pt-3 mt-auto border-t border-border/50">
           {collapsed ? (
             <button
               onClick={handleLogout}
@@ -368,7 +378,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
             <button
               onClick={() => setMobileOpen(false)}
               aria-label="Close sidebar"
-              className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-border/40 active:scale-95"
+              className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-border/40 active:scale-95 z-20"
             >
               <X className="size-4" />
             </button>
