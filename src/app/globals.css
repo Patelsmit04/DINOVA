@@ -188,7 +188,7 @@ nextjs-portal {
   opacity: 0;
 }
 
-/* Animated gradient border */
+/* Animated gradient border container */
 @keyframes border-gradient-rotate {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -196,9 +196,9 @@ nextjs-portal {
 }
 
 .animated-gradient-border {
-  background: linear-gradient(90deg, var(--primary), #a855f7, #6366f1, var(--primary));
-  background-size: 300% 100%;
-  animation: border-gradient-rotate 4s ease infinite;
+  background: linear-gradient(90deg, #6d28d9, #9333ea, #3b82f6, #6d28d9);
+  background-size: 200% 200%;
+  animation: border-gradient-rotate 5s ease infinite;
 }
 
 /* Hover lift effect */
@@ -208,7 +208,7 @@ nextjs-portal {
 
 .hover-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px -8px rgba(109, 40, 217, 0.15);
+  box-shadow: 0 12px 40px -8px rgba(109, 40, 217, 0.2);
 }
 
 /* Subtle scale on hover */
@@ -218,4 +218,11 @@ nextjs-portal {
 
 .hover-scale:hover {
   transform: scale(1.02);
+}
+
+/* Luxury card glow */
+.luxury-glow-card {
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, rgba(109, 40, 217, 0.15), transparent 70%), var(--card);
+  border: 1px solid var(--border);
 }

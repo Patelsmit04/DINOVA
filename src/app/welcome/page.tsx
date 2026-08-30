@@ -1213,48 +1213,49 @@ export default function WelcomeIntroPage() {
         {/* ========================================================================= */}
         {/* BOTTOM CONVERSION HERO BANNER */}
         {/* ========================================================================= */}
-        <section className="relative rounded-[32px] overflow-hidden shadow-2xl">
-          {/* Animated gradient border */}
-          <div className="absolute inset-0 animated-gradient-border rounded-[32px]" />
-          <div className="relative m-[2px] rounded-[30px] bg-gradient-to-r from-primary/10 via-purple-600/10 to-primary/10 backdrop-blur-xl p-8 sm:p-14 text-center space-y-6">
-            {/* Decorative glows */}
-            <div className="absolute top-0 left-1/4 w-60 h-40 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-48 h-32 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="relative rounded-[32px] overflow-hidden shadow-2xl border border-violet-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950 text-white p-8 sm:p-14 text-center space-y-7">
+          {/* Subtle ambient light glows */}
+          <div className="absolute top-0 left-1/3 -translate-x-1/2 w-96 h-96 bg-violet-600/20 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-[100px] pointer-events-none" />
 
-            <div className="relative space-y-3 max-w-xl mx-auto">
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-                Ready to Upgrade Your Restaurant?
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                Launch your digital menu today with zero upfront hardware costs and a 14-day free trial.
-              </p>
+          <div className="relative space-y-3 max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold text-violet-300 backdrop-blur-md">
+              <Sparkles className="size-3.5 text-amber-400 animate-pulse" />
+              <span>Join 500+ Restaurants Modernizing Their Service</span>
             </div>
 
-            <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/admin/signup"
-                className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-9 text-base font-bold text-primary-foreground shadow-xl shadow-primary/30 hover:scale-[1.03] active:scale-[0.98] transition-all"
-              >
-                <UserPlus className="size-4" />
-                <span>Create Your Free Account</span>
-                <ArrowRight className="size-5" />
-              </Link>
-              <Link
-                href="/login"
-                className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card/80 backdrop-blur-sm px-7 text-sm font-semibold hover:bg-muted hover:border-primary/40 transition-all"
-              >
-                <LogIn className="size-4 text-primary" />
-                Sign In to Dashboard
-              </Link>
-            </div>
-
-            <p className="relative text-xs text-muted-foreground">
-              Already a member?{" "}
-              <Link href="/login" className="text-primary font-semibold hover:underline underline-offset-4">
-                Sign In here →
-              </Link>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              Ready to Upgrade Your Restaurant?
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+              Launch your digital menu today with zero upfront hardware costs, 0% commission, and a 14-day free trial.
             </p>
           </div>
+
+          <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <Link
+              href="/admin/signup"
+              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-violet-600 via-primary to-indigo-600 px-9 text-base font-bold text-white shadow-xl shadow-violet-600/40 hover:shadow-2xl hover:shadow-violet-600/50 hover:scale-[1.03] active:scale-[0.98] transition-all"
+            >
+              <UserPlus className="size-5 text-white" />
+              <span>Create Your Free Account</span>
+              <ArrowRight className="size-5 text-white" />
+            </Link>
+            <Link
+              href="/login"
+              className="w-full sm:w-auto inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 backdrop-blur-md px-8 text-base font-semibold text-white shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+            >
+              <LogIn className="size-5 text-violet-300" />
+              <span>Sign In to Dashboard</span>
+            </Link>
+          </div>
+
+          <p className="relative text-xs text-slate-400 pt-1">
+            Already have an account?{" "}
+            <Link href="/login" className="text-violet-300 hover:text-white font-semibold underline underline-offset-4 transition-colors">
+              Sign In here →
+            </Link>
+          </p>
         </section>
 
       </main>
