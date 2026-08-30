@@ -185,14 +185,23 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     }
   }, [historyKey]);
 
-  // Fetch active session from server for table & reconcile order history
+  // Fetch active session from server for device's placed order & reconcile status
   useEffect(() => {
+    if (!shop?.id || placedOrders.length === 0) {
+      setActiveSession(null);
+      return;
+    }
+
+    const currentBillToken = placedOrders[0]?.billToken;
     const tableToFetch = activeTableNumber || customerForm.tableNumber;
-    if (!tableToFetch || !shop?.id) return;
 
     async function fetchSession() {
       try {
-        const res = await fetch(`/api/orders/session?shopId=${shop!.id}&tableNumber=${tableToFetch}`);
+        const queryParams = currentBillToken
+          ? `shopId=${shop!.id}&billToken=${currentBillToken}`
+          : `shopId=${shop!.id}&tableNumber=${tableToFetch}`;
+
+        const res = await fetch(`/api/orders/session?${queryParams}`);
         const data = await res.json();
         if (data.billToken) {
           setActiveSession(data);
@@ -205,15 +214,12 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             return currentBillOrders;
           });
         } else {
-          // Bill has been settled as PAID or no open bill exists for this table
+          // Bill has been settled as PAID or session has expired
           setActiveSession(null);
-          if (activeTableNumber) {
-            // Purge table history so next diner at this table starts with clean slate
-            setPlacedOrders([]);
-            try {
-              localStorage.removeItem(historyKey);
-            } catch {}
-          }
+          setPlacedOrders([]);
+          try {
+            localStorage.removeItem(historyKey);
+          } catch {}
         }
       } catch {
         // ignore network errors
@@ -223,7 +229,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     fetchSession();
     const interval = setInterval(fetchSession, 5000);
     return () => clearInterval(interval);
-  }, [slug, activeTableNumber, customerForm.tableNumber, shop?.id, historyKey]);
+  }, [slug, activeTableNumber, customerForm.tableNumber, shop?.id, historyKey, placedOrders]);
 
   const runningBillTotal = useMemo(() => {
     if (activeSession) return activeSession.grandTotal;
@@ -882,8 +888,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         )}
       </main>
 
-      {/* Running Session Bill floating bar */}
-      {(activeSession || placedOrders.length > 0) && !showCheckout && (
+      {/* Running Session Bill floating bar (only visible if diner has active placed orders) */}
+      {placedOrders.length > 0 && activeSession && !showCheckout && (
         <div className={`fixed left-0 right-0 z-40 p-3 transition-all duration-300 ${
           totalItems > 0 
             ? "bottom-[calc(5rem+env(safe-area-inset-bottom))]" 

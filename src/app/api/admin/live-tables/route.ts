@@ -16,6 +16,7 @@ export async function GET() {
       return NextResponse.json({ error: "Shop not found" }, { status: 404 });
     }
 
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
     const activeBills = await prisma.bill.findMany({
       where: {
         shopId: session.shopId,
@@ -24,7 +25,13 @@ export async function GET() {
         },
         tableNumber: {
           not: null,
-        }
+        },
+        createdAt: {
+          gte: oneDayAgo,
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
       },
       include: {
         orders: true,

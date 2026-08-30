@@ -173,7 +173,8 @@ export async function POST(request: Request) {
         select: { orderNumber: true },
       });
 
-      // 1. Determine the Bill to attach to
+      // 1. Determine the Bill to attach to (within 2.5 hours active dining session)
+      const activeWindowStart = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
       let activeBill = null;
       if (tableNumber) {
         activeBill = await tx.bill.findFirst({
@@ -183,6 +184,12 @@ export async function POST(request: Request) {
             paymentStatus: {
               not: "PAID",
             },
+            createdAt: {
+              gte: activeWindowStart,
+            },
+          },
+          orderBy: {
+            createdAt: "desc",
           },
         });
       }

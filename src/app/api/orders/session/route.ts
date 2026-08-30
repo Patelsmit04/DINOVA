@@ -6,36 +6,46 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const shopId = searchParams.get("shopId");
     const tableNumber = searchParams.get("tableNumber");
+    const billToken = searchParams.get("billToken");
 
-    if (!shopId || !tableNumber) {
-      return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
+    if (!shopId) {
+      return NextResponse.json({ error: "Missing shopId" }, { status: 400 });
     }
 
-    const rawDigits = tableNumber.replace(/[^0-9]/g, "");
+    // Only consider bills within the active dining window (2.5 hours)
+    const activeWindowStart = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
 
-    // Find the most recent UNPAID bill for this table (matching raw number or formatted string)
-    const activeBill = await prisma.bill.findFirst({
-      where: {
-        shopId,
-        paymentStatus: {
-          not: "PAID",
+    let activeBill = null;
+
+    // If specific billToken provided from client session, look up that exact bill
+    if (billToken) {
+      activeBill = await prisma.bill.findFirst({
+        where: {
+          shopId,
+          token: billToken,
+          paymentStatus: { not: "PAID" },
+          createdAt: { gte: activeWindowStart },
         },
-        OR: [
-          { tableNumber: tableNumber },
-          ...(rawDigits ? [{ tableNumber: rawDigits }, { tableNumber: `Table ${rawDigits}` }, { tableNumber: `table ${rawDigits}` }] : []),
-        ],
-      },
-      orderBy: {
-        createdAt: "desc",
-      },
-      include: {
-        orders: true,
-      },
-    });
+        include: { orders: true },
+      });
+    } else if (tableNumber) {
+      const rawDigits = tableNumber.replace(/[^0-9]/g, "");
+      activeBill = await prisma.bill.findFirst({
+        where: {
+          shopId,
+          paymentStatus: { not: "PAID" },
+          createdAt: { gte: activeWindowStart },
+          OR: [
+            { tableNumber: tableNumber },
+            ...(rawDigits ? [{ tableNumber: rawDigits }, { tableNumber: `Table ${rawDigits}` }, { tableNumber: `table ${rawDigits}` }] : []),
+          ],
+        },
+        orderBy: { createdAt: "desc" },
+        include: { orders: true },
+      });
+    }
 
     if (!activeBill) {
-      // If there is no active bill, or the bill was PAID, return null billToken
-      // This tells the frontend to wipe the table session.
       return NextResponse.json({ billToken: null, grandTotal: 0 });
     }
 
