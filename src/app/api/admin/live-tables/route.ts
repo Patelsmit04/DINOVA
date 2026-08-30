@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
+import { getSession } from "@/lib/auth";
+
+export async function GET() {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const shop = await prisma.shop.findUnique({
+      where: { id: session.shopId },
+      select: { numberOfTables: true },
+    });
+
+    if (!shop) {
+      return NextResponse.json({ error: "Shop not found" }, { status: 404 });
+    }
+
+    const activeBills = await prisma.bill.findMany({
+      where: {
+        shopId: session.shopId,
+        paymentStatus: {
+          not: "PAID",
+        },
+        tableNumber: {
+          not: null,
+        }
+      },
+      include: {
+        orders: true,
+      },
+    });
+
+    return NextResponse.json({
+      numberOfTables: shop.numberOfTables,
+      activeBills: activeBills.map(bill => ({
+        id: bill.id,
+        token: bill.token,
+        tableNumber: bill.tableNumber,
+        grandTotal: bill.orders.reduce((sum, order) => sum + order.grandTotal, 0),
+        itemCount: bill.orders.reduce((sum, order) => {
+          const items = JSON.parse(order.items || "[]");
+          return sum + items.reduce((acc: number, item: any) => acc + (item.quantity || 1), 0);
+        }, 0),
+        createdAt: bill.createdAt,
+        paymentStatus: bill.paymentStatus,
+        paymentMethod: bill.paymentMethod,
+        orders: bill.orders,
+      })),
+    });
+  } catch (error) {
+    console.error("Live tables API error:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
+}

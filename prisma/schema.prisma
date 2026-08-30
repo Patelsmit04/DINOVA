@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Shop {
+  id                    String     @id @default(cuid())
+  slug                  String     @unique
+  email                 String     @unique
+  password              String
+  businessName          String
+  businessType          String     @default("RESTAURANT")
+  logoUrl               String?
+  phone                 String?
+  whatsappNumber        String
+  gstNumber             String?
+  currency              String     @default("INR")
+  address               String?
+  upiId                 String?
+  bankName              String?
+  bankAccountHolder     String?
+  bankAccountNumber     String?
+  bankIfsc              String?
+  paymentQrImageUrl     String?
+  acceptCash            Boolean    @default(true)
+  requireCustomerName   Boolean    @default(true)
+  requirePhone          Boolean    @default(false)
+  requireTableNumber    Boolean    @default(false)
+  requireDeliveryAddress Boolean   @default(false)
+  allowNotes            Boolean    @default(true)
+  saveOrdersToDb        Boolean    @default(false)
+  orderDeliveryMethod   String     @default("WHATSAPP") // WHATSAPP, DIRECT, BOTH
+  numberOfTables        Int        @default(5)
+  isSuspended           Boolean    @default(false)
+  menuIsLive            Boolean    @default(true)
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+  resetOtp              String?
+  resetOtpExpiry        DateTime?
+  acceptedTerms         Boolean    @default(false)
+
+  categories Category[]
+  products   Product[]
+  taxes      Tax[]
+  orders     Order[]
+  subscription Subscription?
+  billingHistory BillingHistory[]
+  bills      Bill[]
+  orderStatusEvents OrderStatusEvent[]
+  notifications Notification[]
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  shopId    String
+  name      String
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  shop     Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  @@index([shopId])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  shopId      String
+  categoryId  String
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?
+  unit        String?
+  foodType    String   @default("NA") // VEG, NON_VEG, NA
+  isAvailable Boolean  @default(true)
+  isVisible   Boolean  @default(true)
+  stock       Int?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shop     Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+  @@index([categoryId])
+}
+
+model Tax {
+  id         String   @id @default(cuid())
+  shopId     String
+  name       String
+  type       String   @default("PERCENTAGE") // PERCENTAGE, FLAT
+  value      Float
+  appliesTo  String   @default("ENTIRE_BILL") // ENTIRE_BILL, CATEGORY
+  categoryId String?
+  isEnabled  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  shopId          String
+  orderNumber     Int
+  trackingToken   String?  @unique @default(cuid())
+  customerName    String?
+  customerPhone   String?
+  tableNumber     String?
+  deliveryAddress String?
+  notes           String?
+  items           String   // JSON string
+  subtotal        Float
+  taxBreakdown    String?  // JSON string
+  grandTotal      Float
+  status          String   @default("PENDING") // PENDING, ACCEPTED, PREPARING, READY, SERVED, COMPLETED, CANCELLED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  billId          String?
+
+  shop          Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  statusEvents  OrderStatusEvent[]
+  bill          Bill?              @relation(fields: [billId], references: [id])
+
+  @@index([shopId])
+}
+
+model Subscription {
+  id           String   @id @default(cuid())
+  shopId        String   @unique
+  plan          String   @default("FREE") // FREE, STARTER, PRO, ENTERPRISE
+  status        String   @default("ACTIVE") // ACTIVE, EXPIRED, CANCELLED
+  startDate     DateTime @default(now())
+  endDate       DateTime?
+  graceEndsAt   DateTime?
+  autoRenew     Boolean  @default(false)
+  paymentId     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model BillingHistory {
+  id          String   @id @default(cuid())
+  shopId      String
+  plan        String
+  amount      Float
+  status      String   @default("PAID") // PAID, FAILED, REFUNDED, PENDING
+  paymentId   String?
+  description String?
+  createdAt   DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+}
+
+model Bill {
+  id            String   @id @default(cuid())
+  shopId        String
+  billNumber    String
+  tableNumber   String?
+  paymentStatus String   @default("UNPAID") // UNPAID, PAID, PARTIAL
+  paymentMethod String?  // CASH, CARD, ONLINE
+  paidAmount    Float?
+  note          String?
+  token         String   @unique @default(cuid())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders Order[]
+  shop   Shop    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+}
+
+model OrderStatusEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  shopId    String
+  status    String
+  reason    String?
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  shop  Shop  @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([shopId])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  shopId      String
+  type        String   // CALL_STAFF, REQUEST_BILL, NEW_ORDER
+  message     String
+  tableNumber String?
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  
+  @@index([shopId])
+}
+
+model CustomerOtp {
+  id        String   @id @default(cuid())
+  email     String
+  otp       String
+  expiresAt DateTime
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
