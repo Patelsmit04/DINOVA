@@ -17,10 +17,20 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: "Invalid status" }, { status: 400 });
   }
 
+  const orderNum = parseInt(id);
+
   const existing = await prisma.order.findFirst({
-    where: { id, shopId: session.shopId },
+    where: {
+      shopId: session.shopId,
+      OR: [
+        { id },
+        ...(isNaN(orderNum) ? [] : [{ orderNumber: orderNum }]),
+        { trackingToken: id },
+      ],
+    },
     select: {
       id: true,
+      shopId: true,
       status: true,
       orderNumber: true,
       tableNumber: true,
@@ -32,7 +42,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   });
 
   if (!existing) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
   if (existing.status === nextStatus) {
@@ -55,14 +65,14 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     await tx.orderStatusEvent.create({
       data: {
         orderId: existing.id,
-        shopId: session.shopId,
+        shopId: existing.shopId,
         status: nextStatus,
         reason: body.reason ? String(body.reason) : null,
       },
     });
   });
 
-  emitShopOrderEvent(session.shopId, {
+  emitShopOrderEvent(existing.shopId, {
     type: "order-status-updated",
     orderId: existing.id,
     orderNumber: existing.orderNumber,
@@ -80,3 +90,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
   return NextResponse.json({ success: true });
 }
+
+export const PATCH = PUT;
+export const POST = PUT;

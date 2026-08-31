@@ -7,8 +7,22 @@ export async function GET(
 ) {
   const { token } = await params;
 
-  const order = await prisma.order.findUnique({
-    where: { trackingToken: token },
+  if (!token) {
+    return NextResponse.json({ error: "Missing tracking token" }, { status: 400 });
+  }
+
+  const orderNum = parseInt(token);
+
+  const order = await prisma.order.findFirst({
+    where: {
+      OR: [
+        { trackingToken: token },
+        { id: token },
+        ...(isNaN(orderNum) ? [] : [{ orderNumber: orderNum }]),
+        { bill: { token: token } },
+      ],
+    },
+    orderBy: { createdAt: "desc" },
     include: {
       shop: {
         select: {

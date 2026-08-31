@@ -24,6 +24,9 @@ import {
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
+  RotateCcw,
+  Compass,
+  ClipboardList,
 } from "lucide-react";
 import { EmailOtpModal } from "@/components/email-otp-modal";
 
@@ -701,7 +704,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           <div className="rounded-2xl border bg-card p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between border-b pb-2">
               <h2 className="font-bold text-sm flex items-center gap-2">
-                <span>📋</span> {activeTableNumber ? `Table ${activeTableNumber} Orders` : "Your Recent Orders"}
+                <ClipboardList className="size-4 text-primary" /> {activeTableNumber ? `Table ${activeTableNumber} Orders` : "Your Recent Orders"}
               </h2>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">
@@ -736,15 +739,17 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleRepeatOrder(pastOrder)}
-                        className="text-xs px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-semibold transition-colors min-h-[36px] flex items-center gap-1"
+                        className="text-xs px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-semibold transition-colors min-h-[36px] flex items-center gap-1.5"
                       >
-                        <span>🔄 Repeat</span>
+                        <RotateCcw className="size-3.5" />
+                        <span>Repeat</span>
                       </button>
                       <a
                         href={`/track/${pastOrder.token}`}
-                        className="text-xs px-2.5 py-1.5 rounded-lg bg-muted hover:bg-muted/80 text-muted-foreground font-semibold transition-colors border min-h-[36px] flex items-center gap-1"
+                        className="text-xs px-2.5 py-1.5 rounded-lg bg-muted hover:bg-muted/80 text-muted-foreground font-semibold transition-colors border min-h-[36px] flex items-center gap-1.5"
                       >
-                        <span>📍 Track</span>
+                        <Compass className="size-3.5" />
+                        <span>Track</span>
                       </a>
                     </div>
                   </div>
