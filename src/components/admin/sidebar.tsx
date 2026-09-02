@@ -81,7 +81,37 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [currentLogo, setCurrentLogo] = useState<string | null | undefined>(shopLogoUrl);
+  const [currentName, setCurrentName] = useState<string>(shopName);
   const mobileNavRef = useRef<HTMLElement>(null);
+
+  // Sync shop logo & name from props, local storage and live custom events
+  useEffect(() => {
+    setCurrentLogo(shopLogoUrl);
+    setCurrentName(shopName);
+
+    try {
+      const cachedLogo = localStorage.getItem("dinova_shop_logo");
+      const cachedName = localStorage.getItem("dinova_shop_name");
+      if (cachedLogo) setCurrentLogo(cachedLogo);
+      if (cachedName) setCurrentName(cachedName);
+    } catch {}
+
+    const handleShopUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<{ logoUrl?: string | null; businessName?: string }>;
+      if (customEvent.detail) {
+        if (customEvent.detail.logoUrl !== undefined) {
+          setCurrentLogo(customEvent.detail.logoUrl);
+        }
+        if (customEvent.detail.businessName) {
+          setCurrentName(customEvent.detail.businessName);
+        }
+      }
+    };
+
+    window.addEventListener("dinova-shop-updated", handleShopUpdate);
+    return () => window.removeEventListener("dinova-shop-updated", handleShopUpdate);
+  }, [shopLogoUrl, shopName]);
 
   // Sync collapsed state with root CSS variable for responsive layout adjustment
   useEffect(() => {
@@ -184,16 +214,16 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
             }`}
           >
             {collapsed ? (
-              <div className="relative shrink-0 flex items-center justify-center" title={shopName}>
-                {shopLogoUrl ? (
+              <div className="relative shrink-0 flex items-center justify-center" title={currentName}>
+                {currentLogo ? (
                   <img
-                    src={shopLogoUrl}
-                    alt={shopName}
+                    src={currentLogo}
+                    alt={currentName}
                     className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                   />
                 ) : (
                   <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
-                    {shopName.charAt(0).toUpperCase()}
+                    {currentName.charAt(0).toUpperCase()}
                   </div>
                 )}
                 <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background shadow-sm">
@@ -203,15 +233,15 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
             ) : (
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative shrink-0">
-                  {shopLogoUrl ? (
+                  {currentLogo ? (
                     <img
-                      src={shopLogoUrl}
-                      alt={shopName}
+                      src={currentLogo}
+                      alt={currentName}
                       className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                     />
                   ) : (
                     <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
-                      {shopName.charAt(0).toUpperCase()}
+                      {currentName.charAt(0).toUpperCase()}
                     </div>
                   )}
                   <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background shadow-sm">
@@ -221,7 +251,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
 
                 <div className="min-w-0 flex-1">
                   <h2 className="font-bold text-sm truncate text-foreground leading-tight">
-                    {shopName}
+                    {currentName}
                   </h2>
                 </div>
               </div>

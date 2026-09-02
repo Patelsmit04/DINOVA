@@ -289,6 +289,27 @@ export default function SettingsPage() {
 
       if (!res.ok) throw new Error();
       toast.success("Settings saved");
+
+      // Instantly update client cache and dispatch live event for sidebar/header
+      try {
+        if (settings.logoUrl) {
+          localStorage.setItem("dinova_shop_logo", settings.logoUrl);
+        } else {
+          localStorage.removeItem("dinova_shop_logo");
+        }
+        if (settings.businessName) {
+          localStorage.setItem("dinova_shop_name", settings.businessName);
+        }
+        window.dispatchEvent(
+          new CustomEvent("dinova-shop-updated", {
+            detail: {
+              logoUrl: settings.logoUrl,
+              businessName: settings.businessName,
+            },
+          })
+        );
+      } catch {}
+
       // Refresh server components (layout/sidebar) to pick up new logo & name
       router.refresh();
     } catch {

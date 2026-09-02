@@ -13,6 +13,7 @@ export async function GET(request: Request) {
     }
 
     let activeBill = null;
+    const twoAndHalfHoursAgo = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
 
     // 1. If exact billToken provided from client session, fetch that bill directly
     if (billToken) {
@@ -24,12 +25,13 @@ export async function GET(request: Request) {
         include: { orders: true },
       });
     } else if (tableNumber) {
-      // 2. Otherwise look up the latest open bill for this table
+      // 2. Otherwise look up the latest open bill for this table within 2.5 hr window
       const rawDigits = String(tableNumber).replace(/[^0-9]/g, "");
       activeBill = await prisma.bill.findFirst({
         where: {
           shopId,
           paymentStatus: { not: "PAID" },
+          createdAt: { gte: twoAndHalfHoursAgo },
           OR: [
             { tableNumber: tableNumber },
             ...(rawDigits ? [{ tableNumber: rawDigits }, { tableNumber: `Table ${rawDigits}` }, { tableNumber: `table ${rawDigits}` }] : []),
@@ -41,7 +43,7 @@ export async function GET(request: Request) {
     }
 
     if (!activeBill) {
-      return NextResponse.json({ billToken: null, grandTotal: 0, isPaid: false });
+      return NextResponse.json({ billToken: null, grandTotal: 0, isPaid: false, orders: [] });
     }
 
     const isPaid = activeBill.paymentStatus === "PAID";
@@ -54,6 +56,14 @@ export async function GET(request: Request) {
       paymentStatus: activeBill.paymentStatus,
       isPaid,
       orderCount: activeBill.orders.length,
+      orders: activeBill.orders.map((o) => ({
+        token: o.trackingToken,
+        billToken: activeBill.token,
+        orderNumber: o.orderNumber,
+        date: o.createdAt,
+        items: JSON.parse(o.items || "[]"),
+        grandTotal: o.grandTotal,
+      })),
     });
   } catch (error) {
     console.error("Fetch session error:", error);

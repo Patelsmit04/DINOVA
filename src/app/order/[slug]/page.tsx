@@ -212,6 +212,12 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             } catch {}
           } else {
             setActiveSession(data);
+            if (Array.isArray(data.orders) && data.orders.length > 0) {
+              setPlacedOrders(data.orders);
+              try {
+                localStorage.setItem(historyKey, JSON.stringify(data.orders));
+              } catch {}
+            }
           }
         }
       } catch {

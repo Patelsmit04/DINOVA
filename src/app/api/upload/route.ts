@@ -41,6 +41,15 @@ export async function POST(request: Request) {
 
     // Try saving to disk (local dev/self-hosted environment)
     try {
+      const isVercel = process.env.VERCEL === "1" || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
+      if (isVercel) {
+        // On Vercel, public directory is read-only at runtime and static files must exist at build time.
+        // Return compressed Data URI so the image is directly stored & rendered without 404s
+        const mimeType = file.type || "image/png";
+        const base64Url = `data:${mimeType};base64,${buffer.toString("base64")}`;
+        return NextResponse.json({ url: base64Url });
+      }
+
       const uploadDir = join(process.cwd(), "public", "uploads");
       await mkdir(uploadDir, { recursive: true });
 
