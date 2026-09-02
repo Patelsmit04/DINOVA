@@ -101,6 +101,10 @@ export default function OrdersPage() {
 
   useEffect(() => {
     fetchOrders();
+    // Polling fallback: SSE events can be lost on serverless platforms (Vercel)
+    // so we also poll every 10 seconds to guarantee freshness
+    const pollInterval = setInterval(fetchOrders, 10000);
+    return () => clearInterval(pollInterval);
   }, [fetchOrders]);
 
   useEffect(() => {

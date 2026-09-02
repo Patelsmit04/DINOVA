@@ -2,6 +2,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Save, Loader2, Store, Phone, CreditCard, Sliders, ShieldCheck, Cpu } from "lucide-react";
 import { ImageUpload } from "@/components/image-upload";
@@ -253,6 +254,7 @@ function ChangePasswordSection() {
 }
 
 export default function SettingsPage() {
+  const router = useRouter();
   const [settings, setSettings] = useState<ShopSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -287,6 +289,8 @@ export default function SettingsPage() {
 
       if (!res.ok) throw new Error();
       toast.success("Settings saved");
+      // Refresh server components (layout/sidebar) to pick up new logo & name
+      router.refresh();
     } catch {
       toast.error("Failed to save settings");
     } finally {

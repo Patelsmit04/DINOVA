@@ -53,6 +53,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
   const { token } = use(params);
   const [bill, setBill] = useState<BillData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
   const [sendingPayment, setSendingPayment] = useState(false);
   const [callingStaff, setCallingStaff] = useState(false);
@@ -62,13 +63,18 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
     try {
       const res = await fetch(`/api/bill/${token}`);
       if (!res.ok) {
-        if (!silent) setLoading(false);
+        if (!silent) {
+          setFetchError(true);
+          setLoading(false);
+        }
         return;
       }
       const data = await res.json();
       setBill(data);
+      setFetchError(false);
     } catch (e) {
       console.error(e);
+      if (!silent) setFetchError(true);
     } finally {
       if (!silent) setLoading(false);
     }
@@ -77,6 +83,15 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
   useEffect(() => {
     fetchBill();
   }, [fetchBill]);
+
+  // Auto-retry once after 2 seconds if first load fails (handles race condition
+  // where bill page is opened before the order transaction fully commits)
+  useEffect(() => {
+    if (fetchError && !bill) {
+      const retryTimeout = setTimeout(() => fetchBill(), 2000);
+      return () => clearTimeout(retryTimeout);
+    }
+  }, [fetchError, bill, fetchBill]);
 
   // Auto-poll bill status every 3s if pending verification
   useEffect(() => {
@@ -181,8 +196,18 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
 
   if (!bill) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <p className="text-sm text-muted-foreground">Bill not found.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 gap-3">
+        <XCircle className="size-8 text-muted-foreground/60" />
+        <p className="text-sm font-medium text-foreground">
+          {fetchError ? "Could not load bill. Please check your connection." : "Bill not found."}
+        </p>
+        <button
+          onClick={() => { setLoading(true); setFetchError(false); fetchBill(); }}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors shadow-sm"
+        >
+          <RefreshCw className="size-3.5" />
+          Retry
+        </button>
       </div>
     );
   }
