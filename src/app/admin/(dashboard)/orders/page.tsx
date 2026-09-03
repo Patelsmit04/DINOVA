@@ -20,6 +20,8 @@ import {
   Printer,
   PlusCircle,
   Check,
+  Zap,
+  ArrowUpDown,
 } from "lucide-react";
 import { ManualOrderModal } from "@/components/admin/manual-order-modal";
 
@@ -78,22 +80,39 @@ const STATUS_FLOW: Record<string, string[]> = {
   CANCELLED: [],
 };
 
+const STATUS_PRIORITY: Record<string, number> = {
+  PENDING: 1,
+  ACCEPTED: 2,
+  PREPARING: 3,
+  READY: 4,
+  SERVED: 5,
+  COMPLETED: 6,
+  CANCELLED: 7,
+};
+
 export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [filterStatus, setFilterStatus] = useState("all");
+  const [sortBy, setSortBy] = useState<"activeFirst" | "newestFirst">("activeFirst");
   const [kdsMode, setKdsMode] = useState(false);
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const [updatingOrderIds, setUpdatingOrderIds] = useState<Record<string, boolean>>({});
 
   const fetchOrders = useCallback(async () => {
     try {
-      const res = await fetch("/api/orders");
+      const res = await fetch(`/api/orders?_t=${Date.now()}`, {
+        cache: "no-store",
+        headers: { "Pragma": "no-cache" },
+      });
+      if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
-      setOrders(data);
+      if (Array.isArray(data)) {
+        setOrders(data);
+      }
     } catch {
-      toast.error("Failed to load orders");
+      // Best-effort silent refresh
     } finally {
       setLoading(false);
     }
@@ -101,38 +120,76 @@ export default function OrdersPage() {
 
   useEffect(() => {
     fetchOrders();
-    // Polling fallback: SSE events can be lost on serverless platforms (Vercel)
-    // so we also poll every 10 seconds to guarantee freshness
-    const pollInterval = setInterval(fetchOrders, 10000);
-    return () => clearInterval(pollInterval);
+
+    // Fast 3.5-second polling fallback guarantees zero noticeable lag if SSE drops or network fluctuates
+    const pollInterval = setInterval(fetchOrders, 3500);
+
+    // Instant zero-delay refresh whenever admin switches back to this tab
+    const handleFocus = () => fetchOrders();
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") fetchOrders();
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      clearInterval(pollInterval);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, [fetchOrders]);
 
   useEffect(() => {
-    const eventSource = new EventSource("/api/orders/stream");
+    let eventSource: EventSource | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
-    eventSource.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data);
-        if (payload.type === "order-created") {
-          fetchOrders();
-          void notifyNewOrder(payload.orderNumber);
-        } else if (payload.type === "order-status-updated") {
-          fetchOrders();
-        } else if (payload.type === "payment-intent-updated") {
-          fetchOrders();
-          const location = payload.tableNumber ? `Table ${payload.tableNumber}` : "A direct order";
-          toast.success(`💳 ${location} is ready to pay via ${payload.method}`, {
-            duration: 4000,
-            style: { border: '1px solid #10b981', padding: '12px', color: '#047857', fontWeight: 600 },
-          });
-        }
-      } catch {
-        // Ignore malformed SSE payload
+    function connectSSE() {
+      if (eventSource) {
+        try {
+          eventSource.close();
+        } catch {}
       }
-    };
+
+      eventSource = new EventSource("/api/orders/stream");
+
+      eventSource.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.type === "order-created") {
+            fetchOrders();
+            void notifyNewOrder(payload.orderNumber);
+          } else if (payload.type === "order-status-updated") {
+            fetchOrders();
+          } else if (payload.type === "payment-intent-updated") {
+            fetchOrders();
+            const location = payload.tableNumber ? `Table ${payload.tableNumber}` : "A direct order";
+            toast.success(`💳 ${location} is ready to pay via ${payload.method}`, {
+              duration: 4000,
+              style: { border: '1px solid #10b981', padding: '12px', color: '#047857', fontWeight: 600 },
+            });
+          }
+        } catch {
+          // Ignore malformed SSE payload
+        }
+      };
+
+      eventSource.onerror = () => {
+        if (eventSource && eventSource.readyState === EventSource.CLOSED) {
+          reconnectTimer = setTimeout(connectSSE, 3000);
+        }
+      };
+    }
+
+    connectSSE();
 
     return () => {
-      eventSource.close();
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      if (eventSource) {
+        try {
+          eventSource.close();
+        } catch {}
+      }
     };
   }, [fetchOrders]);
 
@@ -263,9 +320,20 @@ export default function OrdersPage() {
     });
   }
 
-  const filteredOrders = orders.filter(
-    (o) => filterStatus === "all" || o.status === filterStatus
-  );
+  const filteredOrders = orders
+    .filter((o) => filterStatus === "all" || o.status === filterStatus)
+    .sort((a, b) => {
+      if (sortBy === "activeFirst") {
+        const pA = STATUS_PRIORITY[a.status] ?? 99;
+        const pB = STATUS_PRIORITY[b.status] ?? 99;
+        if (pA !== pB) return pA - pB;
+      }
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+  const activeOrdersCount = orders.filter(
+    (o) => o.status !== "COMPLETED" && o.status !== "CANCELLED"
+  ).length;
 
   const statusCounts = orders.reduce<Record<string, number>>((acc, o) => {
     acc[o.status] = (acc[o.status] || 0) + 1;
@@ -291,6 +359,34 @@ export default function OrdersPage() {
           </p>
         </div>
         <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          {/* Operational Sort Mode Toggle */}
+          <div className="inline-flex items-center rounded-2xl border border-border/60 bg-card p-1 text-xs font-semibold shadow-xs">
+            <button
+              onClick={() => setSortBy("activeFirst")}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 transition-all ${
+                sortBy === "activeFirst"
+                  ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              title="Prioritize active kitchen/table orders at top"
+            >
+              <Zap className="size-3.5 text-amber-400" />
+              <span>Active First</span>
+            </button>
+            <button
+              onClick={() => setSortBy("newestFirst")}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 transition-all ${
+                sortBy === "newestFirst"
+                  ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              title="Strict chronological ordering"
+            >
+              <ArrowUpDown className="size-3.5" />
+              <span>Newest First</span>
+            </button>
+          </div>
+
           <button
             onClick={() => setManualModalOpen(true)}
             className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-emerald-600 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-emerald-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
@@ -340,6 +436,24 @@ export default function OrdersPage() {
         })}
       </div>
 
+      {/* Active Orders Banner in 'All' View */}
+      {filterStatus === "all" && sortBy === "activeFirst" && activeOrdersCount > 0 && (
+        <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-medium">
+          <div className="flex items-center gap-2.5">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+            </span>
+            <span>
+              <strong>{activeOrdersCount} Active {activeOrdersCount === 1 ? "Order" : "Orders"}</strong> requiring kitchen & service attention are prioritized at the top.
+            </span>
+          </div>
+          <span className="text-[11px] font-semibold text-amber-700/80 dark:text-amber-400/80 hidden sm:inline">
+            Table & Live Orders
+          </span>
+        </div>
+      )}
+
       {/* Orders List / Grid */}
       {filteredOrders.length === 0 ? (
         <div className="rounded-3xl border border-border/60 bg-card p-12 text-center shadow-sm">
@@ -355,22 +469,40 @@ export default function OrdersPage() {
         </div>
       ) : (
         <div className={`space-y-3.5 ${kdsMode ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 space-y-0" : ""}`}>
-          {filteredOrders.map((order) => {
+          {filteredOrders.map((order, index) => {
             const config = STATUS_CONFIG[order.status];
             const StatusIcon = config.icon;
             const items = parseItems(order.items);
             const isExpanded = expandedId === order.id;
             const nextStatuses = STATUS_FLOW[order.status] || [];
 
+            const isFirstResolvedOrder =
+              filterStatus === "all" &&
+              sortBy === "activeFirst" &&
+              (order.status === "COMPLETED" || order.status === "CANCELLED") &&
+              index > 0 &&
+              filteredOrders[index - 1].status !== "COMPLETED" &&
+              filteredOrders[index - 1].status !== "CANCELLED";
+
             return (
-              <div
-                key={order.id}
-                className="rounded-3xl border border-border/60 bg-card overflow-hidden shadow-sm hover:shadow-md transition-all"
-              >
-                <button
-                  onClick={() => setExpandedId(isExpanded ? null : order.id)}
-                  className="w-full flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-muted/30 transition-colors"
+              <div key={order.id} className="space-y-3.5">
+                {isFirstResolvedOrder && (
+                  <div className="pt-6 pb-2 flex items-center gap-3">
+                    <div className="h-px bg-border/60 flex-1" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground bg-muted/60 px-3 py-1 rounded-full border border-border/40">
+                      Completed & Past History ({filteredOrders.length - activeOrdersCount})
+                    </span>
+                    <div className="h-px bg-border/60 flex-1" />
+                  </div>
+                )}
+
+                <div
+                  className="rounded-3xl border border-border/60 bg-card overflow-hidden shadow-sm hover:shadow-md transition-all"
                 >
+                  <button
+                    onClick={() => setExpandedId(isExpanded ? null : order.id)}
+                    className="w-full flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-muted/30 transition-colors"
+                  >
                   <div className={`flex size-10 shrink-0 items-center justify-center rounded-2xl border ${config.color}`}>
                     <StatusIcon className="size-5" />
                   </div>
@@ -570,6 +702,7 @@ export default function OrdersPage() {
                   </div>
                 )}
               </div>
+            </div>
             );
           })}
         </div>

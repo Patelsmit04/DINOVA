@@ -6,6 +6,8 @@ import { getPlanLimit, isSubscriptionUsable } from "@/lib/subscription";
 import { sendWhatsAppMessage } from "@/lib/whatsapp";
 import { calculateBillTotals, OrderItemInput } from "@/lib/billing-calc";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -28,7 +30,13 @@ export async function GET() {
     },
   });
 
-  return NextResponse.json(orders);
+  return NextResponse.json(orders, {
+    headers: {
+      "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      Pragma: "no-cache",
+      Expires: "0",
+    },
+  });
 }
 
 export async function POST(request: Request) {
