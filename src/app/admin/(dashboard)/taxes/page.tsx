@@ -185,7 +185,7 @@ export default function TaxesPage() {
         </div>
         <button
           onClick={openAddForm}
-          className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
+          className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl bg-primary hover:bg-primary/90 px-3.5 sm:px-5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition-all"
         >
           <Plus className="size-3.5 sm:size-4" />
           <span>Add tax</span>
@@ -289,7 +289,7 @@ export default function TaxesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-11 flex-1 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-sm font-bold shadow-sm hover:shadow transition-all disabled:opacity-50"
+                  className="h-11 flex-1 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="size-4 animate-spin mx-auto" />

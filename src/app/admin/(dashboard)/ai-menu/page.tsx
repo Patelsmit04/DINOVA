@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Sparkles,
   Utensils,
   Coffee,
   Flame,
@@ -17,6 +16,7 @@ import {
   Trash2,
   ArrowRight,
   RefreshCw,
+  Loader2,
   Tag,
   DollarSign,
   Info,
@@ -193,16 +193,14 @@ export default function AIMenuPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-20 animate-in fade-in duration-300">
       {/* Top Banner Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-purple-500/10 to-indigo-500/10 p-4 sm:p-6 md:p-8 backdrop-blur-xl shadow-lg">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 size-48 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-        
+      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold border border-primary/20 shadow-xs">
-              <Sparkles className="size-3.5 animate-pulse" />
-              <span>AI Magic Generator</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">
+              <Wand2 className="size-3.5 text-primary" />
+              <span>Menu Studio · AI-Assisted</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground">
               AI Menu Importer & Creator
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
@@ -213,7 +211,7 @@ export default function AIMenuPage() {
           <button
             onClick={handleImport}
             disabled={isImporting || categories.length === 0}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary via-primary/95 to-purple-600 text-primary-foreground font-bold text-sm shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-50 shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
           >
             {isImporting ? (
               <>
@@ -240,7 +238,7 @@ export default function AIMenuPage() {
               : "text-muted-foreground hover:text-foreground"
           }`}
         >
-          <Sparkles className="size-4 text-primary shrink-0" />
+          <Utensils className="size-4 text-primary shrink-0" />
           <span className="whitespace-nowrap">Cuisine Presets</span>
         </button>
 
@@ -343,7 +341,7 @@ export default function AIMenuPage() {
             disabled={isGenerating || !customPrompt.trim()}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md hover:bg-primary/90 transition-all disabled:opacity-50"
           >
-            {isGenerating ? <RefreshCw className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+            {isGenerating ? <RefreshCw className="size-4 animate-spin" /> : <Wand2 className="size-4" />}
             <span>Generate with AI</span>
           </button>
         </div>
@@ -402,7 +400,7 @@ export default function AIMenuPage() {
 
         {isGenerating ? (
           <div className="p-16 rounded-3xl border border-dashed text-center space-y-4 bg-muted/20 animate-pulse">
-            <Sparkles className="size-10 text-primary mx-auto animate-spin" />
+            <Loader2 className="size-10 text-primary mx-auto animate-spin" />
             <h3 className="font-bold text-lg">Designing your digital menu with AI...</h3>
             <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               Crafting appetizers, main courses, desserts, pricing, and high-res food images.

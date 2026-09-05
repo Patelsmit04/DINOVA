@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, Mail, KeyRound, Lock, Sparkles, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Loader2, Mail, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/logo";
 
 export default function ForgotPasswordPage() {
@@ -13,6 +13,7 @@ export default function ForgotPasswordPage() {
 
   async function handleRequestOtp(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
 
     try {
@@ -24,14 +25,14 @@ export default function ForgotPasswordPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Failed to request OTP");
+        toast.error(data.error || "Failed to send reset code");
         return;
       }
 
-      toast.success("OTP sent to your email!");
+      toast.success("Verification code sent to your email!");
       setStep("verify");
     } catch {
-      toast.error("Something went wrong");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -39,56 +40,53 @@ export default function ForgotPasswordPage() {
 
   async function handleVerifyAndReset(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    const otp = formData.get("otp") as string;
+    const code = formData.get("otp") as string;
     const newPassword = formData.get("newPassword") as string;
 
     try {
       const res = await fetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp, newPassword }),
+        body: JSON.stringify({ email, code, newPassword }),
       });
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Failed to reset password");
+        toast.error(data.error || "Password reset failed");
         return;
       }
 
-      toast.success("Password reset successfully! You can now log in.");
+      toast.success("Password updated successfully! Please sign in.");
       window.location.href = "/login";
     } catch {
-      toast.error("Something went wrong");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-muted/20 to-background px-4 py-12 overflow-hidden">
-      {/* Decorative ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(24rem,90vw)] h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[min(20rem,80vw)] h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="relative min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <div className="relative w-full max-w-md space-y-6">
         {/* Logo & Branding Header */}
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="p-3 rounded-3xl bg-card border shadow-md relative group">
-            <Logo className="w-16 h-16 transition-transform duration-300 group-hover:scale-105" />
+          <div className="p-3 rounded-2xl bg-card border shadow-xs relative group">
+            <Logo className="w-14 h-14 transition-transform duration-300 group-hover:scale-105" />
           </div>
           <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-[0.2em] font-serif text-foreground">DINOVA</h1>
             <p className="text-xs font-semibold text-primary uppercase tracking-widest flex items-center justify-center gap-1">
-              <Sparkles className="size-3" /> Account Recovery
+              <KeyRound className="size-3" /> Account Recovery
             </p>
           </div>
         </div>
 
         {/* Form Card */}
-        <div className="rounded-[32px] border border-border/60 bg-card/90 backdrop-blur-xl shadow-xl p-5 sm:p-8 space-y-5 sm:space-y-6">
+        <div className="rounded-3xl border border-border/80 bg-card shadow-lg p-6 sm:p-8 space-y-5 sm:space-y-6">
           <div className="space-y-1 text-center sm:text-left">
             <h2 className="text-xl font-bold tracking-tight text-foreground">
               {step === "request" ? "Forgot password?" : "Reset your password"}
@@ -124,7 +122,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-sm hover:shadow hover:bg-primary/90 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-xs hover:shadow-sm hover:bg-primary/90 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
                 <span>Send Reset OTP</span>
@@ -146,7 +144,7 @@ export default function ForgotPasswordPage() {
                       maxLength={6}
                       required
                       placeholder="123456"
-                      className="h-11 w-full rounded-2xl border border-input bg-background/50 pl-10 pr-4 text-sm font-mono tracking-widest outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
+                      className="h-11 w-full rounded-xl border border-input bg-background/50 pl-10 pr-4 text-sm font-mono tracking-widest outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
                     />
                   </div>
                 </div>
@@ -164,7 +162,7 @@ export default function ForgotPasswordPage() {
                       minLength={6}
                       required
                       placeholder="••••••••"
-                      className="h-11 w-full rounded-2xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
+                      className="h-11 w-full rounded-xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
                     />
                   </div>
                 </div>
@@ -174,7 +172,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 rounded-2xl bg-primary text-primary-foreground font-bold text-sm shadow-sm hover:shadow hover:bg-primary/90 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-xs hover:shadow-sm hover:bg-primary/90 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 className="size-4 animate-spin" /> : null}
                   <span>Reset & Update Password</span>

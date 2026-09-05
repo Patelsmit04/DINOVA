@@ -149,7 +149,7 @@ export default function CategoriesPage() {
         <button
           type="submit"
           disabled={adding || !newName.trim()}
-          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-5 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none shrink-0"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-all disabled:opacity-50 disabled:pointer-events-none shrink-0"
         >
           {adding ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
           <span>Add</span>

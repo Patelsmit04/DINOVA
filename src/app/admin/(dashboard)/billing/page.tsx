@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Loader2, CreditCard, Check, Sparkles, Mail, ShieldCheck, Zap, Globe } from "lucide-react";
+import { Loader2, CreditCard, Check, Star, Mail, ShieldCheck, Zap, Globe } from "lucide-react";
 import { SUBSCRIPTION_PLANS, SubscriptionStatusInfo, formatPrice } from "@/lib/subscription";
 
 interface Subscription {
@@ -158,7 +158,7 @@ export default function BillingPage() {
         </div>
 
       {/* Current Plan Overview Card */}
-      <section className="rounded-2xl border border-border/80 bg-gradient-to-r from-card via-card to-primary/5 p-4 sm:p-6 shadow-sm">
+      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 shrink-0">
@@ -205,13 +205,13 @@ export default function BillingPage() {
               key={plan.key}
               className={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-200 ${
                 plan.popular
-                  ? "border-primary/50 bg-gradient-to-b from-card via-card to-primary/5 shadow-xl ring-2 ring-primary/20"
-                  : "border-border/80 bg-card/80 hover:border-primary/30 shadow-sm"
+                  ? "border-primary/50 bg-card shadow-lg ring-2 ring-primary/20"
+                  : "border-border/80 bg-card hover:border-primary/30 shadow-sm"
               }`}
             >
               {plan.popular && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-primary text-primary-foreground shadow-md flex items-center gap-1">
-                  <Sparkles className="size-3" />
+                  <Star className="size-3 fill-current" />
                   Most Popular
                 </div>
               )}
@@ -276,7 +276,7 @@ export default function BillingPage() {
       </section>
 
       {/* Custom Plan Contact Banner */}
-      <section className="rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-card to-purple-500/10 p-4 sm:p-6 shadow-sm">
+      <section className="rounded-3xl border border-border/80 bg-card p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md shrink-0">

@@ -20,7 +20,7 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  Wand2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/logo";
@@ -54,7 +54,7 @@ const navSections: NavSection[] = [
     items: [
       { href: "/admin/categories", label: "Categories", icon: Tags },
       { href: "/admin/products", label: "Products", icon: UtensilsCrossed },
-      { href: "/admin/ai-menu", label: "AI Menu Generator", icon: Sparkles, badge: "AI" },
+      { href: "/admin/ai-menu", label: "AI Menu Generator", icon: Wand2, badge: "AI" },
       { href: "/admin/taxes", label: "Taxes", icon: Percent },
     ],
   },
@@ -209,7 +209,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
 
           {/* Shop Profile Card */}
           <div
-            className={`relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-muted/30 to-primary/10 backdrop-blur-md shadow-sm transition-all duration-200 hover:border-primary/30 ${
+            className={`relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm transition-all duration-200 hover:border-primary/30 ${
               collapsed ? "flex items-center justify-center p-2" : "p-3"
             }`}
           >
@@ -222,7 +222,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                     className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                   />
                 ) : (
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-black text-sm shadow-sm">
                     {currentName.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -240,7 +240,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                       className="size-9 rounded-xl object-cover bg-muted border border-border/60 shadow-sm"
                     />
                   ) : (
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary/90 to-purple-600 text-primary-foreground font-black text-sm shadow-sm">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-black text-sm shadow-sm">
                       {currentName.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -294,7 +294,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                         title={item.label}
                         className={`group relative flex items-center justify-center size-10 rounded-2xl transition-all duration-200 shrink-0 ${
                           isActive
-                            ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground shadow-sm"
+                            ? "bg-primary text-primary-foreground shadow-sm"
                             : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:scale-105"
                         }`}
                       >
@@ -321,7 +321,7 @@ export function AdminSidebar({ shopName, shopSlug, shopLogoUrl }: SidebarProps) 
                       onClick={() => isMobile && setMobileOpen(false)}
                       className={`group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-all duration-200 min-h-[44px] ${
                         isActive
-                          ? "bg-gradient-to-r from-primary via-primary/95 to-primary/85 text-primary-foreground font-semibold shadow-sm"
+                          ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                           : "text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:translate-x-1"
                       }`}
                     >

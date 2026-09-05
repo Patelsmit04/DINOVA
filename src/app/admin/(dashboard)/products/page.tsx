@@ -11,7 +11,7 @@ import {
   Search,
   Package,
   CircleDot,
-  Sparkles,
+  Wand2,
 } from "lucide-react";
 import { ImageUpload } from "@/components/image-upload";
 import { CustomSelect } from "@/components/custom-select";
@@ -239,15 +239,15 @@ export default function ProductsPage() {
         <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             onClick={() => setShowMagicModal(true)}
-            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-indigo-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-700 hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl border border-border/80 bg-card hover:bg-muted/80 px-3.5 sm:px-5 text-xs sm:text-sm font-semibold text-foreground shadow-xs transition-all"
           >
-            <Sparkles className="size-3.5 sm:size-4" />
-            <span>Magic Import</span>
+            <Wand2 className="size-3.5 sm:size-4 text-primary" />
+            <span>AI Menu Import</span>
           </button>
           <button
             onClick={openAddForm}
             disabled={categories.length === 0}
-            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-3.5 sm:px-5 text-xs sm:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl bg-primary hover:bg-primary/90 px-3.5 sm:px-5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
             <Plus className="size-3.5 sm:size-4" />
             <span>Add product</span>
@@ -291,7 +291,7 @@ export default function ProductsPage() {
           <div className="w-full max-w-lg rounded-3xl border border-border/60 bg-card shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold flex items-center gap-2 text-foreground">
-                <Sparkles className="size-5 text-indigo-500" />
+                <Wand2 className="size-5 text-primary" />
                 AI Magic Import
               </h2>
               <button
@@ -358,7 +358,7 @@ export default function ProductsPage() {
                     </>
                   ) : (
                     <>
-                      <Sparkles className="size-4" />
+                      <Wand2 className="size-4" />
                       <span>Import Now</span>
                     </>
                   )}
@@ -579,7 +579,7 @@ export default function ProductsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-11 flex-1 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-sm font-bold shadow-sm hover:shadow transition-all disabled:opacity-50"
+                  className="h-11 flex-1 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="size-4 animate-spin mx-auto" />

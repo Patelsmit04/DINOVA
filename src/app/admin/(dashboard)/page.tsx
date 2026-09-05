@@ -183,7 +183,7 @@ export default async function AdminDashboard() {
           <div className="pt-4">
             <Link
               href="/admin/qr"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 shadow-sm transition-all duration-150"
             >
               <QrCode className="size-5" />
               Get Table QR Codes

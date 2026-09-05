@@ -8,7 +8,7 @@ import { NotificationsBell } from "@/components/admin/notifications";
 import { Logo } from "@/components/logo";
 
 import Link from "next/link";
-import { Sparkles, AlertTriangle } from "lucide-react";
+import { Clock, AlertTriangle } from "lucide-react";
 import { getShopSubscriptionInfo } from "@/lib/subscription-server";
 
 export default async function AdminLayout({
@@ -40,14 +40,14 @@ export default async function AdminLayout({
       <div className="transition-all duration-300 ease-in-out lg:pl-[var(--sidebar-width,288px)]">
         {/* Trial Status Banner */}
         {subInfo.isTrial && (
-          <div className="bg-gradient-to-r from-violet-600 via-primary to-indigo-600 text-white text-xs font-medium px-3 sm:px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 shadow-sm border-b border-primary/20">
+          <div className="bg-primary/10 text-primary border-b border-primary/20 text-xs font-medium px-3 sm:px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 shadow-xs">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-3.5 shrink-0 animate-pulse text-amber-300" />
+              <Clock className="size-3.5 shrink-0 text-primary" />
               <span>
                 <strong>14-Day Free Trial:</strong> {subInfo.trialDaysLeft} day{subInfo.trialDaysLeft !== 1 ? "s" : ""} remaining.
               </span>
             </div>
-            <Link href="/admin/billing" className="inline-flex items-center gap-1 font-bold underline hover:opacity-90 transition-opacity">
+            <Link href="/admin/billing" className="inline-flex items-center gap-1 font-semibold underline hover:opacity-80 transition-opacity">
               Upgrade Plan →
             </Link>
           </div>

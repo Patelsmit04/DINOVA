@@ -9,7 +9,7 @@ import {
   AlertCircle,
   Settings,
   QrCode,
-  Sparkles,
+  Wand2,
   Bell,
   Sidebar,
 } from "lucide-react";
@@ -74,10 +74,10 @@ export default function TutorialPage() {
       </section>
 
       {/* 2. AI Menu Generator */}
-      <section className="space-y-6 bg-gradient-to-br from-purple-500/5 via-muted/30 to-primary/5 p-4 sm:p-8 rounded-3xl border border-primary/20">
+      <section className="space-y-6 bg-card p-4 sm:p-8 rounded-3xl border border-border/80 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
-            <Sparkles className="size-6 animate-pulse" />
+          <div className="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <Wand2 className="size-6" />
           </div>
           <div>
             <h2 className="text-2xl font-bold">2. AI Menu Generator & Importer</h2>

@@ -616,7 +616,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full sm:w-auto inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-7 text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full sm:w-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-7 text-sm font-semibold text-primary-foreground shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none"
           >
             {saving ? (
               <Loader2 className="size-4 animate-spin" />

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Logo } from "@/components/logo";
-import { Mail, Lock, ArrowRight, Sparkles, Loader2 } from "lucide-react";
+import { Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -48,16 +48,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-muted/20 to-background px-4 py-12 overflow-hidden">
-      {/* Decorative ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(24rem,90vw)] h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[min(20rem,80vw)] h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="relative min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <div className="relative w-full max-w-md space-y-6">
         {/* Logo & Branding Header */}
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="p-3 rounded-3xl bg-card border shadow-md relative group">
-            <Logo className="w-16 h-16 transition-transform duration-300 group-hover:scale-105" />
+          <div className="p-3 rounded-2xl bg-card border shadow-xs relative group">
+            <Logo className="w-14 h-14 transition-transform duration-300 group-hover:scale-105" />
           </div>
           <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-[0.2em] font-serif text-foreground">DINOVA</h1>
@@ -65,7 +61,7 @@ export default function LoginPage() {
         </div>
 
         {/* Login Card */}
-        <div className="rounded-[32px] border border-border/60 bg-card/90 backdrop-blur-xl shadow-xl p-5 sm:p-8 space-y-5 sm:space-y-6">
+        <div className="rounded-3xl border border-border/80 bg-card shadow-lg p-6 sm:p-8 space-y-5 sm:space-y-6">
           <div className="space-y-1 text-center sm:text-left">
             <h2 className="text-xl font-bold tracking-tight text-foreground">Welcome back</h2>
             <p className="text-sm text-muted-foreground">Sign in to manage your shop, products & live orders.</p>
@@ -88,7 +84,7 @@ export default function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="h-11 w-full rounded-2xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
+                    className="h-11 w-full rounded-xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
                   />
                 </div>
               </div>
@@ -116,7 +112,7 @@ export default function LoginPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="h-11 w-full rounded-2xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
+                    className="h-11 w-full rounded-xl border border-input bg-background/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 transition-all dark:bg-input/20"
                   />
                 </div>
               </div>
@@ -125,7 +121,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-semibold text-sm shadow-sm hover:shadow hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+              className="h-11 w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm shadow-xs hover:shadow-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? (
                 <>

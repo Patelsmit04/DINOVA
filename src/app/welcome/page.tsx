@@ -9,7 +9,6 @@ import {
   ChefHat,
   ReceiptText,
   Printer,
-  Sparkles,
   CheckCircle2,
   Zap,
   QrCode,
@@ -134,11 +133,6 @@ export default function WelcomeIntroPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/20 selection:text-primary relative overflow-x-hidden">
       
-      {/* Ambient background glows */}
-      <div className="fixed top-0 left-1/4 -translate-x-1/2 w-[45rem] h-[45rem] bg-primary/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="fixed top-1/3 right-0 w-[40rem] h-[40rem] bg-purple-500/10 rounded-full blur-[150px] pointer-events-none -z-10" />
-      <div className="fixed bottom-10 left-1/3 w-[35rem] h-[35rem] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-
       {/* Top Header */}
       <header className="px-3 sm:px-6 lg:px-12 py-3 sm:py-4 flex items-center justify-between border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50 transition-all">
         <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
@@ -151,14 +145,14 @@ export default function WelcomeIntroPage() {
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <Link
             href="/login"
-            className="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-border/80 bg-card/60 backdrop-blur-sm px-2.5 sm:px-4 text-[11px] sm:text-xs md:text-sm font-semibold text-foreground hover:bg-muted hover:border-primary/40 transition-all"
+            className="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-border bg-card px-2.5 sm:px-4 text-[11px] sm:text-xs md:text-sm font-medium text-foreground hover:bg-muted transition-all"
           >
             <LogIn className="size-3 sm:size-3.5" />
             <span>Sign In</span>
           </Link>
           <Link
             href="/admin/signup"
-            className="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-xl bg-gradient-to-r from-primary via-primary to-purple-600 px-3 sm:px-5 text-[11px] sm:text-xs md:text-sm font-bold text-primary-foreground shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-xl bg-primary hover:bg-primary/90 px-3 sm:px-5 text-[11px] sm:text-xs md:text-sm font-semibold text-primary-foreground shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
             <UserPlus className="size-3 sm:size-3.5" />
             <span>Sign Up Free</span>
@@ -170,170 +164,151 @@ export default function WelcomeIntroPage() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-24 sm:space-y-32">
         
         {/* ========================================================================= */}
-        {/* HERO SECTION */}
+        {/* HERO SECTION (Deliberate Asymmetric Editorial Layout) */}
         {/* ========================================================================= */}
-        <section className="text-center max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-700">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-gradient-to-r from-primary/15 via-purple-500/10 to-primary/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary shadow-sm backdrop-blur-md">
-            <Sparkles className="size-4 animate-pulse text-amber-500" />
-            <span>The Modern Contactless Ordering & Point-of-Sale System</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.12]">
-            Turn Every Dining Table Into a <span className="bg-gradient-to-r from-emerald-500 via-primary to-purple-500 bg-clip-text text-transparent">Digital Checkout</span>
-          </h1>
-
-          <p className="text-sm sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Zero app downloads for your diners. Instant order routing to kitchen displays or staff WhatsApp. Direct UPI settlement into your bank with 0% middleman commission.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
-            <Link
-              href="/admin/signup"
-              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 sm:gap-3 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-6 sm:px-9 text-sm sm:text-base font-bold text-primary-foreground shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-[0.98] transition-all"
-            >
-              <span>Launch Your Restaurant Free</span>
-              <ArrowRight className="size-4 sm:size-5" />
-            </Link>
-            <Link
-              href="/order/la-terrazza-demo"
-              target="_blank"
-              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-xl px-5 sm:px-7 text-sm sm:text-base font-semibold text-foreground hover:bg-muted/80 hover:border-primary/40 transition-all shadow-sm"
-            >
-              <Smartphone className="size-4 sm:size-5 text-primary" />
-              <span>Explore Live Guest Menu</span>
-              <ExternalLink className="size-3.5 text-muted-foreground ml-1" />
-            </Link>
-          </div>
-
-          {/* Already have account link */}
-          <p className="text-sm text-muted-foreground pt-1">
-            Already have an account?{" "}
-            <Link href="/login" className="text-primary font-semibold hover:underline underline-offset-4">
-              Sign In →
-            </Link>
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-2 text-xs font-semibold text-muted-foreground">
-            <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-emerald-500" /> 14-Day Unlimited Free Trial</span>
-            <span className="hidden sm:inline text-border">•</span>
-            <span className="flex items-center gap-1.5"><Zap className="size-4 text-amber-500" /> Live in 4 Minutes</span>
-            <span className="hidden sm:inline text-border">•</span>
-            <span className="flex items-center gap-1.5"><Percent className="size-4 text-purple-500" /> 0% Transaction Commission</span>
-          </div>
-
-          {/* Animated Counter Stats */}
-          <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-4 max-w-lg mx-auto">
-            <div className="text-center space-y-1 animate-fade-in-up-delay-1">
-              <div className="flex items-center justify-center gap-1">
-                <Users className="size-4 text-primary" />
-                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">500+</span>
+        <section className="animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            {/* Left Column: Editorial Headline & Actions */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3.5 py-1 text-xs font-medium text-foreground">
+                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Contactless Ordering &amp; Point-of-Sale System</span>
               </div>
-              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Restaurants Live</p>
-            </div>
-            <div className="text-center space-y-1 animate-fade-in-up-delay-2">
-              <div className="flex items-center justify-center gap-1">
-                <ShoppingCart className="size-4 text-emerald-500" />
-                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">50K+</span>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-foreground leading-[1.12]">
+                Turn every dining table into an <span className="italic font-normal text-primary">instant checkout.</span>
+              </h1>
+
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+                Zero app downloads for your diners. Instant order dispatch to kitchen displays or staff WhatsApp. Direct UPI settlement into your restaurant bank account with 0% middleman commission.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <Link
+                  href="/admin/signup"
+                  className="inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground px-6 sm:px-8 text-sm sm:text-base font-semibold shadow-sm hover:shadow active:scale-[0.98] transition-all"
+                >
+                  <span>Launch Your Restaurant Free</span>
+                  <ArrowRight className="size-4 sm:size-5" />
+                </Link>
+                <Link
+                  href="/order/la-terrazza-demo"
+                  target="_blank"
+                  className="inline-flex h-12 sm:h-13 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 sm:px-7 text-sm sm:text-base font-medium text-foreground hover:bg-muted transition-all shadow-xs"
+                >
+                  <Smartphone className="size-4 sm:size-5 text-primary" />
+                  <span>Live Guest Menu</span>
+                  <ExternalLink className="size-3.5 text-muted-foreground ml-1" />
+                </Link>
               </div>
-              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Orders Processed</p>
-            </div>
-            <div className="text-center space-y-1 animate-fade-in-up-delay-3">
-              <div className="flex items-center justify-center gap-1">
-                <Star className="size-4 text-amber-500" />
-                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-foreground">4.9★</span>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
+                <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-emerald-500" /> 14-Day Free Trial</span>
+                <span className="flex items-center gap-1.5"><Zap className="size-4 text-amber-500" /> Live in 4 Minutes</span>
+                <span className="flex items-center gap-1.5"><Percent className="size-4 text-primary" /> 0% Transaction Commission</span>
               </div>
-              <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold">Merchant Rating</p>
+
+              <p className="text-xs text-muted-foreground pt-1">
+                Already managing a restaurant?{" "}
+                <Link href="/login" className="text-primary font-semibold hover:underline underline-offset-4">
+                  Sign In to Dashboard →
+                </Link>
+              </p>
             </div>
+
+            {/* Right Column: Interactive Table Tent Mockup Visual Anchor */}
+            <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+              <div className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-6 shadow-xl space-y-5">
+                <div className="flex items-center justify-between border-b pb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                      T3
+                    </div>
+                    <div>
+                      <p className="font-serif font-bold text-sm text-foreground">Table #3 Tent Card</p>
+                      <p className="text-[10px] text-muted-foreground">La Terrazza Bistro</p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    Active QR
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center justify-center p-5 rounded-2xl bg-muted/40 border border-border/60 text-center space-y-3">
+                  <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200">
+                    <QrCode className="size-28 text-slate-900" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-bold text-foreground">Scan with Camera to Order</p>
+                    <p className="text-[10px] text-muted-foreground">Safari · Chrome · Samsung Internet</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-2.5 rounded-xl bg-muted/30 border border-border/60">
+                    <p className="font-bold text-foreground">1-Tap UPI</p>
+                    <p className="text-[10px] text-muted-foreground">Direct bank deposit</p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-muted/30 border border-border/60">
+                    <p className="font-bold text-foreground">Live KDS</p>
+                    <p className="text-[10px] text-muted-foreground">Instant audio chime</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          {/* Feature Chapters 8-Card Quick Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3.5 pt-4 text-left">
+          {/* 4-Pillar Architectural Feature Rail */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-10 text-left">
             <button
               onClick={() => scrollToSection("customer")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-primary/50 transition-all group space-y-1 shadow-sm text-left"
+              className="p-4 rounded-2xl border border-border/80 bg-card hover:border-primary/50 transition-all group space-y-1.5 shadow-xs text-left"
             >
               <p className="text-[10px] font-mono font-bold text-primary">01 / EXPERIENCE</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
-                <span>Guest Menu</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
+              <p className="font-bold text-sm text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
+                <span>Guest QR Menu</span>
+                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1">Zero downloads, multi-round cart</p>
             </button>
 
             <button
               onClick={() => scrollToSection("kitchen")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-amber-500/50 transition-all group space-y-1 shadow-sm text-left"
+              className="p-4 rounded-2xl border border-border/80 bg-card hover:border-amber-500/50 transition-all group space-y-1.5 shadow-xs text-left"
             >
               <p className="text-[10px] font-mono font-bold text-amber-500">02 / OPERATIONS</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-amber-500 transition-colors flex items-center justify-between">
+              <p className="font-bold text-sm text-foreground group-hover:text-amber-500 transition-colors flex items-center justify-between">
                 <span>Kitchen KDS</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
+                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1">5-stage lifecycle with audio chime</p>
             </button>
 
             <button
               onClick={() => scrollToSection("billing")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-blue-500/50 transition-all group space-y-1 shadow-sm text-left"
+              className="p-4 rounded-2xl border border-border/80 bg-card hover:border-blue-500/50 transition-all group space-y-1.5 shadow-xs text-left"
             >
               <p className="text-[10px] font-mono font-bold text-blue-500">03 / PAYMENTS</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-blue-500 transition-colors flex items-center justify-between">
-                <span>Direct UPI</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
+              <p className="font-bold text-sm text-foreground group-hover:text-blue-500 transition-colors flex items-center justify-between">
+                <span>Direct UPI Billing</span>
+                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1">Pre-filled deep-links, 0% cut</p>
             </button>
 
             <button
               onClick={() => scrollToSection("printing")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-purple-500/50 transition-all group space-y-1 shadow-sm text-left"
+              className="p-4 rounded-2xl border border-border/80 bg-card hover:border-purple-500/50 transition-all group space-y-1.5 shadow-xs text-left"
             >
               <p className="text-[10px] font-mono font-bold text-purple-500">04 / HARDWARE</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-purple-500 transition-colors flex items-center justify-between">
-                <span>Thermal POS</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
+              <p className="font-bold text-sm text-foreground group-hover:text-purple-500 transition-colors flex items-center justify-between">
+                <span>Thermal POS Printing</span>
+                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </p>
-            </button>
-
-            <button
-              onClick={() => scrollToSection("setup")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-emerald-500/50 transition-all group space-y-1 shadow-sm text-left"
-            >
-              <p className="text-[10px] font-mono font-bold text-emerald-500">05 / ONBOARDING</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-emerald-500 transition-colors flex items-center justify-between">
-                <span>4-Min Setup</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
-              </p>
-            </button>
-
-            <button
-              onClick={() => scrollToSection("calculator")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-primary/50 transition-all group space-y-1 shadow-sm text-left"
-            >
-              <p className="text-[10px] font-mono font-bold text-primary">06 / CALCULATOR</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
-                <span>ROI Savings</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
-              </p>
-            </button>
-
-            <button
-              onClick={() => scrollToSection("pricing")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-purple-500/50 transition-all group space-y-1 shadow-sm text-left"
-            >
-              <p className="text-[10px] font-mono font-bold text-purple-500">07 / MEMBERSHIP</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-purple-500 transition-colors flex items-center justify-between">
-                <span>Plans & Pricing</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
-              </p>
-            </button>
-
-            <button
-              onClick={() => scrollToSection("faq")}
-              className="p-3 sm:p-4 rounded-2xl border border-border/60 bg-card/60 hover:bg-card hover:border-blue-500/50 transition-all group space-y-1 shadow-sm text-left"
-            >
-              <p className="text-[10px] font-mono font-bold text-blue-500">08 / SUPPORT</p>
-              <p className="font-bold text-xs sm:text-sm text-foreground group-hover:text-blue-500 transition-colors flex items-center justify-between">
-                <span>Merchant FAQ</span>
-                <ArrowRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline" />
-              </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1">80mm, 58mm &amp; A4 compatibility</p>
             </button>
           </div>
         </section>
@@ -346,17 +321,15 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 01: Customer Experience (Interactive Live Simulator) */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="customer" className="scroll-mt-28 rounded-3xl sm:rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-4 sm:p-8 md:p-12 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
+          <section id="customer" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column: Explanatory Copy */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
                   <QrCode className="size-4" /> Feature 01 · Guest Digital Menu
                 </div>
                 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
                   Instant QR menu without waiting for a printed book
                 </h2>
 
@@ -365,25 +338,25 @@ export default function WelcomeIntroPage() {
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 pt-1">
-                  <div className="p-3.5 rounded-2xl bg-background/60 border border-border/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                     <p className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <CheckCircle2 className="size-3.5 text-emerald-500" /> Zero App Downloads
                     </p>
                     <p className="text-[11px] text-muted-foreground">Runs natively in Safari, Chrome, Samsung Internet.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-background/60 border border-border/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                     <p className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <CheckCircle2 className="size-3.5 text-emerald-500" /> Multi-Round Dining
                     </p>
                     <p className="text-[11px] text-muted-foreground">Order starters first, desserts later on the same tab.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-background/60 border border-border/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                     <p className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <CheckCircle2 className="size-3.5 text-emerald-500" /> Dietary Filtering
                     </p>
                     <p className="text-[11px] text-muted-foreground">Instant 1-tap toggles for 100% Pure Veg, Vegan, Gluten-Free.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-background/60 border border-border/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                     <p className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <CheckCircle2 className="size-3.5 text-emerald-500" /> Live Table Sync
                     </p>
@@ -391,36 +364,36 @@ export default function WelcomeIntroPage() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-between text-xs">
+                <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-between text-xs">
                   <span className="font-semibold text-primary">👉 Click dishes on the phone to test live cart updates!</span>
                 </div>
               </div>
 
               {/* Right Column: Live Interactive Smartphone Simulator */}
               <div className="lg:col-span-6 flex justify-center w-full min-w-0">
-                <div className="w-full max-w-[340px] rounded-[32px] sm:rounded-[42px] border-4 sm:border-[6px] border-slate-800 bg-slate-950 p-3 sm:p-4 shadow-2xl space-y-3 font-sans text-white relative">
+                <div className="w-full max-w-[340px] rounded-[32px] sm:rounded-[42px] border-4 sm:border-[6px] border-slate-900 bg-white p-3 sm:p-4 shadow-2xl space-y-3 font-sans text-slate-900 relative">
                   
                   {/* Dynamic Island / Speaker Notch */}
-                  <div className="flex items-center justify-between px-3 pt-1 text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between px-3 pt-1 text-[11px] text-slate-600 font-semibold">
                     <span className="font-bold font-mono">9:41</span>
-                    <div className="w-20 h-4 bg-slate-900 rounded-full border border-slate-800 mx-auto flex items-center justify-center">
-                      <div className="size-2 rounded-full bg-slate-700" />
+                    <div className="w-20 h-4 bg-slate-900 rounded-full border border-slate-900 mx-auto flex items-center justify-center">
+                      <div className="size-2 rounded-full bg-slate-800" />
                     </div>
                     <span className="font-mono">5G 100%</span>
                   </div>
 
                   {/* Header Bar */}
-                  <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 flex items-center justify-between">
+                  <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex items-center justify-between shadow-xs">
                     <div className="flex items-center gap-2.5">
-                      <div className="size-8 rounded-xl bg-primary/30 text-primary flex items-center justify-center font-bold text-sm">D</div>
+                      <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">D</div>
                       <div>
-                        <p className="font-bold text-xs text-slate-100">La Terrazza Bistro</p>
-                        <p className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-                          <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" /> Table #3 · Dining Active
+                        <p className="font-bold text-xs text-slate-900">La Terrazza Bistro</p>
+                        <p className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                          <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" /> Table #3 · Dining Active
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
                       Open Tab
                     </span>
                   </div>
@@ -433,8 +406,8 @@ export default function WelcomeIntroPage() {
                         onClick={() => setSelectedCategory(cat)}
                         className={`px-3 py-1 rounded-xl font-bold capitalize transition-all shrink-0 ${
                           selectedCategory === cat
-                            ? "bg-primary text-white shadow-sm"
-                            : "bg-slate-900 text-slate-400 hover:text-slate-200"
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200"
                         }`}
                       >
                         {cat}
@@ -447,31 +420,31 @@ export default function WelcomeIntroPage() {
                     {SAMPLE_DISHES.filter((d) => d.category === selectedCategory).map((dish) => {
                       const qty = cartItems[dish.id] || 0;
                       return (
-                        <div key={dish.id} className="p-3 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5 transition-all hover:border-slate-700">
+                        <div key={dish.id} className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 transition-all hover:border-slate-300 shadow-xs">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <span className={`text-[9px] px-1.5 py-0.5 rounded font-extrabold ${dish.type === "VEG" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-rose-500/20 text-rose-400 border border-rose-500/30"}`}>
+                              <span className={`text-[9px] px-1.5 py-0.5 rounded font-extrabold ${dish.type === "VEG" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200"}`}>
                                 {dish.type}
                               </span>
-                              <p className="font-bold text-xs text-slate-100 mt-1">{dish.name}</p>
-                              <p className="text-[10px] text-slate-400 line-clamp-1">{dish.desc}</p>
+                              <p className="font-bold text-xs text-slate-900 mt-1">{dish.name}</p>
+                              <p className="text-[10px] text-slate-500 line-clamp-1">{dish.desc}</p>
                             </div>
-                            <p className="font-bold text-xs text-emerald-400 font-mono">₹{dish.price}</p>
+                            <p className="font-bold text-xs text-emerald-600 font-mono">₹{dish.price}</p>
                           </div>
 
                           <div className="flex items-center justify-end pt-1">
                             {qty > 0 ? (
-                              <div className="flex items-center gap-2 bg-slate-800 rounded-xl px-2 py-1 border border-slate-700">
+                              <div className="flex items-center gap-2 bg-slate-100 rounded-xl px-2 py-1 border border-slate-200">
                                 <button
                                   onClick={() => handleRemoveFromCart(dish.id)}
-                                  className="size-5 rounded-lg bg-slate-700 text-white flex items-center justify-center hover:bg-rose-600 transition-colors"
+                                  className="size-5 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center hover:bg-rose-600 hover:text-white transition-colors"
                                 >
                                   <Minus className="size-3" />
                                 </button>
-                                <span className="font-bold text-xs text-white min-w-4 text-center font-mono">{qty}</span>
+                                <span className="font-bold text-xs text-slate-900 min-w-4 text-center font-mono">{qty}</span>
                                 <button
                                   onClick={() => handleAddToCart(dish.id)}
-                                  className="size-5 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary/80 transition-colors"
+                                  className="size-5 rounded-lg bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors"
                                 >
                                   <Plus className="size-3" />
                                 </button>
@@ -479,7 +452,7 @@ export default function WelcomeIntroPage() {
                             ) : (
                               <button
                                 onClick={() => handleAddToCart(dish.id)}
-                                className="px-3 py-1 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-[11px] flex items-center gap-1 shadow"
+                                className="px-3 py-1 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-[11px] flex items-center gap-1 shadow-xs"
                               >
                                 <Plus className="size-3" /> Add
                               </button>
@@ -492,7 +465,7 @@ export default function WelcomeIntroPage() {
 
                   {/* Interactive Dynamic Floating Cart Pill */}
                   {totalCartCount > 0 ? (
-                    <div className="p-3 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 flex items-center justify-between text-xs font-bold shadow-xl animate-in zoom-in-95 duration-200">
+                    <div className="p-3 rounded-xl bg-primary text-primary-foreground flex items-center justify-between text-xs font-bold shadow-lg animate-in zoom-in-95 duration-200">
                       <div className="flex items-center gap-2">
                         <ShoppingBag className="size-4" />
                         <span>{totalCartCount} {totalCartCount === 1 ? "Item" : "Items"}</span>
@@ -500,7 +473,7 @@ export default function WelcomeIntroPage() {
                       <span className="font-mono">₹{totalCartAmount} · Send Order →</span>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-2xl bg-slate-900 text-center text-xs text-slate-500">
+                    <div className="p-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-center text-xs text-slate-500">
                       Tap &quot;+ Add&quot; on dishes to populate cart
                     </div>
                   )}
@@ -513,23 +486,21 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 02: Live KDS & Kitchen Pipeline */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="kitchen" className="scroll-mt-28 rounded-3xl sm:rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-4 sm:p-8 md:p-12 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
+          <section id="kitchen" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column (Desktop): Interactive KDS Workstation Preview */}
-              <div className="lg:col-span-6 order-2 lg:order-1 rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-950 p-3.5 sm:p-5 shadow-2xl space-y-4 font-sans text-white text-xs w-full min-w-0">
+              <div className="lg:col-span-6 order-2 lg:order-1 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-xl space-y-4 font-sans text-slate-900 text-xs w-full min-w-0">
                 {/* Control bar */}
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">
                     <span className="size-2.5 rounded-full bg-emerald-500 animate-ping" />
-                    <span className="font-bold text-slate-100">Live Kitchen Display System (KDS)</span>
+                    <span className="font-bold text-slate-900">Live Kitchen Display System (KDS)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSoundEnabled(!soundEnabled)}
-                      className={`p-1.5 rounded-lg border text-[10px] font-bold flex items-center gap-1 transition-all ${soundEnabled ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-slate-900 text-slate-500 border-slate-800"}`}
+                      className={`p-1.5 rounded-lg border text-[10px] font-bold flex items-center gap-1 transition-all ${soundEnabled ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-600 border-slate-200"}`}
                     >
                       <Volume2 className="size-3" />
                       <span>{soundEnabled ? "Audio Chime ON" : "Muted"}</span>
@@ -539,32 +510,32 @@ export default function WelcomeIntroPage() {
 
                 {/* Simulated Order Card with Interactive Stage Progression */}
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/40 space-y-3">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 shadow-xs">
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="font-bold text-amber-400 text-sm">Order #104 · Table 3</span>
-                        <p className="text-[10px] text-slate-400">Placed 01:42m ago</p>
+                        <span className="font-bold text-amber-600 text-sm">Order #104 · Table 3</span>
+                        <p className="text-[10px] text-slate-500">Placed 01:42m ago</p>
                       </div>
-                      <span className={`px-2.5 py-1 rounded-xl font-bold text-[10px] uppercase font-mono ${
+                      <span className={`px-2.5 py-1 rounded-xl font-bold text-[10px] uppercase font-mono border ${
                         kdsStage === "pending"
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                          ? "bg-amber-50 text-amber-700 border-amber-200"
                           : kdsStage === "preparing"
-                          ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
-                          : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                          ? "bg-blue-50 text-blue-700 border-blue-200"
+                          : "bg-emerald-50 text-emerald-700 border-emerald-200"
                       }`}>
                         Stage: {kdsStage}
                       </span>
                     </div>
 
                     {/* Order items */}
-                    <div className="space-y-1 bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-[11px]">
-                      <div className="flex justify-between text-slate-200">
+                    <div className="space-y-1 bg-white p-2.5 rounded-xl border border-slate-200 text-[11px] shadow-xs">
+                      <div className="flex justify-between text-slate-800 font-medium">
                         <span>2x Truffle Mushroom Arancini</span>
-                        <span className="text-emerald-400 font-mono">₹980</span>
+                        <span className="text-emerald-600 font-mono font-bold">₹980</span>
                       </div>
-                      <div className="flex justify-between text-slate-200">
+                      <div className="flex justify-between text-slate-800 font-medium">
                         <span>1x Prosciutto Wood-Fired Pizza</span>
-                        <span className="text-emerald-400 font-mono">₹790</span>
+                        <span className="text-emerald-600 font-mono font-bold">₹790</span>
                       </div>
                     </div>
 
@@ -572,19 +543,19 @@ export default function WelcomeIntroPage() {
                     <div className="grid grid-cols-3 gap-1.5 pt-1">
                       <button
                         onClick={() => setKdsStage("pending")}
-                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "pending" ? "bg-amber-500 text-white border-amber-400 shadow" : "bg-slate-800 text-slate-400 border-slate-700 hover:text-white"}`}
+                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "pending" ? "bg-amber-500 text-white border-amber-400 shadow-xs" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`}
                       >
                         1. Pending
                       </button>
                       <button
                         onClick={() => setKdsStage("preparing")}
-                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "preparing" ? "bg-blue-600 text-white border-blue-400 shadow" : "bg-slate-800 text-slate-400 border-slate-700 hover:text-white"}`}
+                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "preparing" ? "bg-blue-600 text-white border-blue-500 shadow-xs" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`}
                       >
                         2. Cooking
                       </button>
                       <button
                         onClick={() => setKdsStage("ready")}
-                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "ready" ? "bg-emerald-600 text-white border-emerald-400 shadow" : "bg-slate-800 text-slate-400 border-slate-700 hover:text-white"}`}
+                        className={`py-1.5 rounded-xl font-bold text-[10px] transition-all border ${kdsStage === "ready" ? "bg-emerald-600 text-white border-emerald-500 shadow-xs" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`}
                       >
                         3. Ready ✓
                       </button>
@@ -592,19 +563,19 @@ export default function WelcomeIntroPage() {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between shadow-xs">
                   <span>💡 Customer order tracking page auto-updates in real-time</span>
-                  <span className="text-emerald-400 font-bold">Auto 3.5s Sync</span>
+                  <span className="text-emerald-600 font-bold">Auto 3.5s Sync</span>
                 </div>
               </div>
 
               {/* Right Column: Explanatory Copy */}
               <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs">
                   <Flame className="size-4" /> Feature 02 · Kitchen Operations
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
                   Seamless kitchen dispatch with zero lost paper tickets
                 </h2>
 
@@ -634,18 +605,16 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 03: Instant Payments & UPI */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="billing" className="scroll-mt-28 rounded-3xl sm:rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-4 sm:p-8 md:p-12 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
+          <section id="billing" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Explanatory Copy */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-bold text-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-bold text-xs">
                   <CreditCard className="size-4" /> Feature 03 · Direct UPI & Settlements
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
                   Pre-filled UPI links with 0% payment gateway commission
                 </h2>
 
@@ -671,7 +640,7 @@ export default function WelcomeIntroPage() {
 
               {/* Right Column: Interactive Bill & Payment Card Mockup */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-6 shadow-2xl space-y-5">
+                <div className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-6 shadow-xl space-y-5">
                   <div className="flex justify-between items-center border-b pb-3">
                     <div>
                       <p className="font-bold text-sm text-foreground">Tax Invoice #DIN-0042</p>
@@ -704,11 +673,11 @@ export default function WelcomeIntroPage() {
 
                   {/* UPI Apps Strip */}
                   <div className="space-y-2 pt-2">
-                    <div className="p-3 rounded-2xl bg-primary text-primary-foreground font-bold text-xs text-center shadow-md flex items-center justify-center gap-2">
+                    <div className="p-3 rounded-xl bg-primary text-primary-foreground font-semibold text-xs text-center shadow-xs flex items-center justify-center gap-2">
                       <CreditCard className="size-4" />
                       <span>Pay ₹1,858.50 via UPI (GPay / PhonePe / Paytm)</span>
                     </div>
-                    <div className="p-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-xs text-center shadow flex items-center justify-center gap-1.5">
+                    <div className="p-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs text-center shadow-xs flex items-center justify-center gap-1.5">
                       <Check className="size-3.5" />
                       <span>✓ I&apos;ve Paid (Notify Staff)</span>
                     </div>
@@ -726,9 +695,7 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 04: Receipt & Thermal Printing */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="printing" className="scroll-mt-28 rounded-3xl sm:rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-4 sm:p-8 md:p-12 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
+          <section id="printing" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column (Desktop): Interactive Thermal Receipt Simulator */}
@@ -751,7 +718,7 @@ export default function WelcomeIntroPage() {
 
                 {/* Thermal Receipt Paper Card */}
                 <div
-                  className={`rounded-2xl border border-border/80 bg-card p-6 shadow-2xl font-mono text-[11px] space-y-3 text-foreground transition-all duration-300 ${
+                  className={`rounded-2xl border border-border/80 bg-card p-6 shadow-xl font-mono text-[11px] space-y-3 text-foreground transition-all duration-300 ${
                     receiptWidth === "80mm" ? "w-full max-w-[310px]" : "w-full max-w-[250px]"
                   }`}
                 >
@@ -793,11 +760,11 @@ export default function WelcomeIntroPage() {
 
               {/* Right Column: Explanatory Copy */}
               <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 font-bold text-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 font-bold text-xs">
                   <Printer className="size-4" /> Feature 04 · Hardware Compatibility
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
                   Works with your existing thermal and A4 printers
                 </h2>
 
@@ -806,17 +773,17 @@ export default function WelcomeIntroPage() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 text-center">
-                  <div className="p-3.5 rounded-2xl border bg-card/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl border bg-muted/40 space-y-1">
                     <FileSpreadsheet className="size-5 text-primary mx-auto" />
                     <p className="font-bold text-xs text-foreground">Standard A4</p>
                     <p className="text-[10px] text-muted-foreground">QR Tent Cards & Tax Invoices</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl border bg-card/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl border bg-muted/40 space-y-1">
                     <ReceiptText className="size-5 text-emerald-500 mx-auto" />
                     <p className="font-bold text-xs text-foreground">80mm / 58mm</p>
                     <p className="text-[10px] text-muted-foreground">USB Wired Kitchen KOTs</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl border bg-card/60 space-y-1">
+                  <div className="p-3.5 rounded-2xl border bg-muted/40 space-y-1">
                     <Smartphone className="size-5 text-purple-500 mx-auto" />
                     <p className="font-bold text-xs text-foreground">Bluetooth 5.0</p>
                     <p className="text-[10px] text-muted-foreground">Phone & Tablet Pairing</p>
@@ -830,18 +797,16 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 05: 4-Minute Onboarding Checklist */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="setup" className="scroll-mt-28 rounded-3xl sm:rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-4 sm:p-8 md:p-12 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
+          <section id="setup" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Explanatory Copy */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
                   <Zap className="size-4" /> Feature 05 · Fast Onboarding
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
                   Launch your restaurant menu in 4 simple minutes
                 </h2>
 
@@ -850,7 +815,7 @@ export default function WelcomeIntroPage() {
                 </p>
 
                 <div className="space-y-3">
-                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-background/60 border border-border/60">
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-muted/40 border border-border/60">
                     <div className="size-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">1</div>
                     <div>
                       <p className="font-bold text-xs text-foreground">Sign Up & Shop Profile (30 seconds)</p>
@@ -858,7 +823,7 @@ export default function WelcomeIntroPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-background/60 border border-border/60">
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-muted/40 border border-border/60">
                     <div className="size-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">2</div>
                     <div>
                       <p className="font-bold text-xs text-foreground">Add Menu Dishes or AI Import (90 seconds)</p>
@@ -866,7 +831,7 @@ export default function WelcomeIntroPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-background/60 border border-border/60">
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-muted/40 border border-border/60">
                     <div className="size-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">3</div>
                     <div>
                       <p className="font-bold text-xs text-foreground">Download & Place Table QR Stands (60 seconds)</p>
@@ -878,19 +843,19 @@ export default function WelcomeIntroPage() {
 
               {/* Right Column: Launch Card */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-8 shadow-2xl text-center space-y-6">
-                  <div className="size-16 rounded-3xl bg-primary/10 text-primary flex items-center justify-center mx-auto shadow-inner">
+                <div className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-8 shadow-xl text-center space-y-6">
+                  <div className="size-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
                     <Store className="size-8" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-bold text-xl text-foreground">Ready to take your first live order?</h3>
+                    <h3 className="font-serif font-bold text-xl text-foreground">Ready to take your first live order?</h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Join hundreds of cafes, bakeries, cloud kitchens, and fine-dining spots running on DINOVA.
+                      Designed for single-location bistros, busy cafes, and multi-station kitchens.
                     </p>
                   </div>
                   <Link
                     href="/admin/signup"
-                    className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-purple-600 text-primary-foreground font-bold text-sm shadow-md hover:scale-[1.02] transition-all"
+                    className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm shadow-xs transition-all"
                   >
                     <span>Create Your Free Account</span>
                     <ArrowRight className="size-4" />
@@ -904,12 +869,12 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 06: Interactive ROI & Table Calculator */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="calculator" className="scroll-mt-28 rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-6 sm:p-12 shadow-2xl space-y-10 relative overflow-hidden">
+          <section id="calculator" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-10 relative overflow-hidden">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
                 <Sliders className="size-4" /> Feature 06 · Interactive Savings Calculator
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground">
                 See how much you save with DINOVA
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm">
@@ -969,7 +934,7 @@ export default function WelcomeIntroPage() {
               </div>
 
               {/* Savings Results Card */}
-              <div className="lg:col-span-5 rounded-3xl border border-primary/40 bg-gradient-to-b from-primary/10 via-card to-card p-6 shadow-xl space-y-4 text-center">
+              <div className="lg:col-span-5 rounded-3xl border border-border/80 bg-card p-6 shadow-lg space-y-4 text-center">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Estimated Monthly Savings</p>
                 <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-mono text-emerald-500">
                   ₹{savedAggregatorCommission.toLocaleString("en-IN")}
@@ -994,12 +959,12 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 07: Transparent Plans & Pricing */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="pricing" className="scroll-mt-28 rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-6 sm:p-12 shadow-2xl space-y-10">
+          <section id="pricing" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
                 <Layers className="size-4" /> Feature 07 · Simple Plans
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground">
                 Predictable, honest pricing for any restaurant
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
@@ -1009,7 +974,7 @@ export default function WelcomeIntroPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Starter */}
-              <div className="rounded-3xl border border-border/70 bg-card p-6 space-y-5 shadow-sm flex flex-col justify-between hover:border-border transition-all">
+              <div className="rounded-3xl border border-border/80 bg-card p-6 space-y-5 shadow-sm flex flex-col justify-between hover:border-border transition-all">
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <h3 className="font-bold text-lg text-foreground">Starter</h3>
@@ -1021,11 +986,11 @@ export default function WelcomeIntroPage() {
 
                   <div className="pt-2 border-t border-border/60 space-y-2.5 text-xs">
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>Up to 10 Table QR Codes</span>
                     </p>
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>1 Concurrent Device</span>
                     </p>
                     <p className="flex items-center gap-2 text-muted-foreground">
@@ -1045,14 +1010,14 @@ export default function WelcomeIntroPage() {
 
                 <Link
                   href="/admin/signup"
-                  className="w-full h-11 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs flex items-center justify-center hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors shadow"
+                  className="w-full h-11 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors shadow-xs"
                 >
                   Subscribe to Starter
                 </Link>
               </div>
 
               {/* Pro */}
-              <div className="rounded-3xl border border-border/70 bg-card p-6 space-y-5 shadow-sm flex flex-col justify-between hover:border-border transition-all">
+              <div className="rounded-3xl border border-border/80 bg-card p-6 space-y-5 shadow-sm flex flex-col justify-between hover:border-border transition-all">
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <h3 className="font-bold text-lg text-foreground">Pro</h3>
@@ -1064,11 +1029,11 @@ export default function WelcomeIntroPage() {
 
                   <div className="pt-2 border-t border-border/60 space-y-2.5 text-xs">
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>Up to 25 Table QR Codes</span>
                     </p>
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>2 Concurrent Devices</span>
                     </p>
                     <p className="flex items-center gap-2 text-muted-foreground">
@@ -1092,17 +1057,17 @@ export default function WelcomeIntroPage() {
 
                 <Link
                   href="/admin/signup"
-                  className="w-full h-11 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs flex items-center justify-center hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors shadow"
+                  className="w-full h-11 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors shadow-xs"
                 >
                   Subscribe to Pro
                 </Link>
               </div>
 
-              {/* Enterprise (Most Popular) */}
-              <div className="rounded-3xl border-2 border-purple-500/80 bg-gradient-to-b from-purple-500/10 via-card to-card p-6 space-y-5 shadow-xl shadow-purple-500/15 flex flex-col justify-between relative">
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-[10px] uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1">
-                  <Sparkles className="size-3" />
-                  <span>MOST POPULAR</span>
+              {/* Enterprise (Recommended) */}
+              <div className="rounded-3xl border-2 border-primary bg-card p-6 space-y-5 shadow-lg flex flex-col justify-between relative">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-bold text-[10px] uppercase tracking-wider px-3 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                  <Star className="size-3 fill-primary-foreground" />
+                  <span>RECOMMENDED</span>
                 </div>
 
                 <div className="space-y-4">
@@ -1116,11 +1081,11 @@ export default function WelcomeIntroPage() {
 
                   <div className="pt-2 border-t border-border/60 space-y-2.5 text-xs">
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>Unlimited Table QR Codes</span>
                     </p>
                     <p className="flex items-center gap-2 font-semibold text-foreground">
-                      <Zap className="size-3.5 text-purple-500 shrink-0" />
+                      <Zap className="size-3.5 text-primary shrink-0" />
                       <span>5 Concurrent Devices</span>
                     </p>
                     <p className="flex items-center gap-2 text-muted-foreground">
@@ -1148,7 +1113,7 @@ export default function WelcomeIntroPage() {
 
                 <Link
                   href="/admin/signup"
-                  className="w-full h-11 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 text-primary-foreground font-bold text-xs flex items-center justify-center shadow-md hover:scale-[1.02] transition-all"
+                  className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center shadow-xs hover:scale-[1.01] active:scale-[0.99] transition-all"
                 >
                   Start Free Trial
                 </Link>
@@ -1159,12 +1124,12 @@ export default function WelcomeIntroPage() {
           {/* ----------------------------------------------------------------------- */}
           {/* FEATURE 08: Frequently Asked Questions */}
           {/* ----------------------------------------------------------------------- */}
-          <section id="faq" className="scroll-mt-28 rounded-[36px] border border-border/70 bg-gradient-to-b from-card/80 via-card/50 to-card/80 backdrop-blur-2xl p-6 sm:p-12 shadow-2xl space-y-8">
+          <section id="faq" className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-8">
             <div className="text-center max-w-xl mx-auto space-y-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs">
                 <HelpCircle className="size-4" /> Feature 08 · Merchant Questions
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">Frequently Asked Questions</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground">Frequently Asked Questions</h2>
             </div>
 
             <div className="max-w-3xl mx-auto space-y-3">
@@ -1190,10 +1155,10 @@ export default function WelcomeIntroPage() {
                   a: "No contract and no setup fee. You get a 14-day full free trial without entering a credit card, and you can cancel anytime with 1 click.",
                 },
               ].map((item, idx) => (
-                <div key={idx} className="rounded-2xl border border-border/60 bg-card/60 overflow-hidden">
+                <div key={idx} className="rounded-2xl border border-border/60 bg-muted/30 overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full p-4 text-left font-bold text-sm flex items-center justify-between gap-4 hover:bg-muted/40 transition-colors"
+                    className="w-full p-4 text-left font-bold text-sm flex items-center justify-between gap-4 hover:bg-muted/50 transition-colors"
                   >
                     <span>{item.q}</span>
                     <ChevronDown className={`size-4 text-primary transition-transform duration-200 ${openFaq === idx ? "rotate-180" : ""}`} />
@@ -1213,15 +1178,15 @@ export default function WelcomeIntroPage() {
         {/* ========================================================================= */}
         {/* BOTTOM CONVERSION HERO BANNER */}
         {/* ========================================================================= */}
-        <section className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-border/80 bg-card p-5 sm:p-10 md:p-14 text-center space-y-6 sm:space-y-7 shadow-lg">
+        <section className="relative rounded-3xl overflow-hidden border border-border/80 bg-card p-6 sm:p-10 md:p-14 text-center space-y-6 shadow-sm">
           <div className="relative space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-              <Sparkles className="size-3.5 text-amber-500 animate-pulse" />
-              <span>Join 500+ Restaurants Modernizing Their Service</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3.5 py-1 text-xs font-medium text-foreground">
+              <Store className="size-3.5 text-primary" />
+              <span>Start Your 14-Day Free Trial</span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-              Ready to Upgrade Your Restaurant?
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-serif tracking-tight text-foreground leading-tight">
+              Ready to modernize your restaurant&apos;s dining floor?
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
               Launch your digital menu today with zero upfront hardware costs, 0% commission, and a 14-day free trial.
@@ -1231,7 +1196,7 @@ export default function WelcomeIntroPage() {
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               href="/admin/signup"
-              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-primary via-primary to-purple-600 px-6 sm:px-9 text-sm sm:text-base font-bold text-primary-foreground shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-xl bg-primary hover:bg-primary/90 px-6 sm:px-9 text-sm sm:text-base font-semibold text-primary-foreground shadow-sm hover:shadow active:scale-[0.98] transition-all"
             >
               <UserPlus className="size-4 sm:size-5" />
               <span>Create Your Free Account</span>
@@ -1239,7 +1204,7 @@ export default function WelcomeIntroPage() {
             </Link>
             <Link
               href="/login"
-              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-2xl border border-border/80 bg-background/80 hover:bg-muted px-6 sm:px-8 text-sm sm:text-base font-semibold text-foreground shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-xl border border-border bg-background hover:bg-muted px-6 sm:px-8 text-sm sm:text-base font-medium text-foreground shadow-xs active:scale-[0.98] transition-all"
             >
               <LogIn className="size-4 sm:size-5 text-primary" />
               <span>Sign In to Dashboard</span>
