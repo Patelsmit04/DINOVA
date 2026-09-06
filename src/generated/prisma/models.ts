@@ -9,6 +9,13 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Shop'
+export type * from './models/GrowthTarget'
+export type * from './models/AIAnalysis'
+export type * from './models/Recommendation'
+export type * from './models/RecommendationOutcome'
+export type * from './models/AIUsage'
+export type * from './models/PricingSimulation'
+export type * from './models/MonthlyReport'
 export type * from './models/Category'
 export type * from './models/Product'
 export type * from './models/Tax'

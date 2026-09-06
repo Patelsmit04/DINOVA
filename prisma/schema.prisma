@@ -52,7 +52,154 @@ model Shop {
   bills      Bill[]
   orderStatusEvents OrderStatusEvent[]
   notifications Notification[]
+
+  // AI Analyst relations
+  growthTargets     GrowthTarget[]
+  aiAnalyses        AIAnalysis[]
+  recommendations   Recommendation[]
+  aiUsage           AIUsage[]
+  pricingSimulations PricingSimulation[]
+  monthlyReports    MonthlyReport[]
 }
+
+// ─── AI ANALYST MODELS ──────────────────────────────────────
+
+model GrowthTarget {
+  id          String   @id @default(cuid())
+  shopId      String
+  targetType  String   // REVENUE, ORDERS, AOV, CUSTOM
+  targetValue Float
+  periodStart DateTime
+  periodEnd   DateTime
+  status      String   @default("ACTIVE") // ACTIVE, ACHIEVED, MISSED, CANCELLED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+}
+
+model AIAnalysis {
+  id               String   @id @default(cuid())
+  shopId           String
+  analysisType     String   // QUICK, DEEP, MONTHLY_REPORT, TARGET_STRATEGY, PRODUCT, ANOMALY, PRICING
+  periodStart      DateTime
+  periodEnd        DateTime
+  analyticsVersion String   @default("1.0.0")
+  provider         String   // openrouter, huggingface, mock, deterministic_fallback
+  model            String?
+  status           String   @default("COMPLETED") // PENDING, COMPLETED, FAILED
+  structuredResult String   // JSON string of structured AI output
+  tokenUsage       Int?
+  latencyMs        Int?
+  createdAt        DateTime @default(now())
+
+  shop            Shop             @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  recommendations Recommendation[]
+
+  @@index([shopId])
+  @@index([shopId, analysisType, periodStart, periodEnd])
+}
+
+model Recommendation {
+  id             String   @id @default(cuid())
+  shopId         String
+  analysisId     String?
+  type           String   // AOV, PRODUCT, COMBO, TIMING, DAY, CATEGORY, CUSTOMER, PRICING, RETENTION, ANOMALY, TARGET
+  title          String
+  reason         String
+  evidence       String   // JSON string
+  expectedObjective String?
+  priority       String   @default("MEDIUM") // HIGH, MEDIUM, LOW
+  effort         String   @default("MEDIUM") // LOW, MEDIUM, HIGH
+  status         String   @default("NEW") // NEW, VIEWED, ACCEPTED, REJECTED, IN_PROGRESS, COMPLETED, SKIPPED
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  shop     Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  analysis AIAnalysis? @relation(fields: [analysisId], references: [id], onDelete: SetNull)
+  outcomes RecommendationOutcome[]
+
+  @@index([shopId])
+  @@index([shopId, status])
+}
+
+model RecommendationOutcome {
+  id               String   @id @default(cuid())
+  recommendationId String
+  executedAt       DateTime?
+  measurementStart DateTime?
+  measurementEnd   DateTime?
+  baselineMetric   String?  // JSON string: { metric, value }
+  resultMetric     String?  // JSON string: { metric, value }
+  outcome          String?  // POSITIVE, NEUTRAL, NEGATIVE
+  notes            String?
+  createdAt        DateTime @default(now())
+
+  recommendation Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+
+  @@index([recommendationId])
+}
+
+model AIUsage {
+  id         String   @id @default(cuid())
+  shopId     String
+  provider   String
+  model      String?
+  endpoint   String   // analyze, ask, pricing-simulate, monthly-report
+  tokensSent Int?
+  tokensReceived Int?
+  latencyMs  Int?
+  success    Boolean  @default(true)
+  cacheHit   Boolean  @default(false)
+  error      String?
+  createdAt  DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+  @@index([shopId, createdAt])
+}
+
+model PricingSimulation {
+  id          String   @id @default(cuid())
+  shopId      String
+  productId   String?
+  productName String
+  currentPrice Float
+  proposedPrice Float
+  changePercent Float
+  expectedVolumeChange Float?
+  expectedRevenue Float?
+  expectedContribution Float?
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+}
+
+model MonthlyReport {
+  id           String   @id @default(cuid())
+  shopId       String
+  periodMonth  Int
+  periodYear   Int
+  analyticsVersion String @default("1.0.0")
+  provider     String?
+  model        String?
+  reportData   String   // JSON string of full 19-section report
+  status       String   @default("GENERATED") // GENERATED, SENT, ARCHIVED
+  createdAt    DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId])
+  @@unique([shopId, periodMonth, periodYear])
+}
+
+// ─── END AI ANALYST MODELS ──────────────────────────────────
 
 model Category {
   id        String    @id @default(cuid())

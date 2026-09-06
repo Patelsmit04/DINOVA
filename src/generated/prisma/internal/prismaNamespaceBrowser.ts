@@ -52,6 +52,13 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Shop: 'Shop',
+  GrowthTarget: 'GrowthTarget',
+  AIAnalysis: 'AIAnalysis',
+  Recommendation: 'Recommendation',
+  RecommendationOutcome: 'RecommendationOutcome',
+  AIUsage: 'AIUsage',
+  PricingSimulation: 'PricingSimulation',
+  MonthlyReport: 'MonthlyReport',
   Category: 'Category',
   Product: 'Product',
   Tax: 'Tax',
@@ -115,6 +122,127 @@ export const ShopScalarFieldEnum = {
 } as const
 
 export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
+
+
+export const GrowthTargetScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  targetType: 'targetType',
+  targetValue: 'targetValue',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GrowthTargetScalarFieldEnum = (typeof GrowthTargetScalarFieldEnum)[keyof typeof GrowthTargetScalarFieldEnum]
+
+
+export const AIAnalysisScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  analysisType: 'analysisType',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  analyticsVersion: 'analyticsVersion',
+  provider: 'provider',
+  model: 'model',
+  status: 'status',
+  structuredResult: 'structuredResult',
+  tokenUsage: 'tokenUsage',
+  latencyMs: 'latencyMs',
+  createdAt: 'createdAt'
+} as const
+
+export type AIAnalysisScalarFieldEnum = (typeof AIAnalysisScalarFieldEnum)[keyof typeof AIAnalysisScalarFieldEnum]
+
+
+export const RecommendationScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  analysisId: 'analysisId',
+  type: 'type',
+  title: 'title',
+  reason: 'reason',
+  evidence: 'evidence',
+  expectedObjective: 'expectedObjective',
+  priority: 'priority',
+  effort: 'effort',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecommendationScalarFieldEnum = (typeof RecommendationScalarFieldEnum)[keyof typeof RecommendationScalarFieldEnum]
+
+
+export const RecommendationOutcomeScalarFieldEnum = {
+  id: 'id',
+  recommendationId: 'recommendationId',
+  executedAt: 'executedAt',
+  measurementStart: 'measurementStart',
+  measurementEnd: 'measurementEnd',
+  baselineMetric: 'baselineMetric',
+  resultMetric: 'resultMetric',
+  outcome: 'outcome',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type RecommendationOutcomeScalarFieldEnum = (typeof RecommendationOutcomeScalarFieldEnum)[keyof typeof RecommendationOutcomeScalarFieldEnum]
+
+
+export const AIUsageScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  provider: 'provider',
+  model: 'model',
+  endpoint: 'endpoint',
+  tokensSent: 'tokensSent',
+  tokensReceived: 'tokensReceived',
+  latencyMs: 'latencyMs',
+  success: 'success',
+  cacheHit: 'cacheHit',
+  error: 'error',
+  createdAt: 'createdAt'
+} as const
+
+export type AIUsageScalarFieldEnum = (typeof AIUsageScalarFieldEnum)[keyof typeof AIUsageScalarFieldEnum]
+
+
+export const PricingSimulationScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  productId: 'productId',
+  productName: 'productName',
+  currentPrice: 'currentPrice',
+  proposedPrice: 'proposedPrice',
+  changePercent: 'changePercent',
+  expectedVolumeChange: 'expectedVolumeChange',
+  expectedRevenue: 'expectedRevenue',
+  expectedContribution: 'expectedContribution',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type PricingSimulationScalarFieldEnum = (typeof PricingSimulationScalarFieldEnum)[keyof typeof PricingSimulationScalarFieldEnum]
+
+
+export const MonthlyReportScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  periodMonth: 'periodMonth',
+  periodYear: 'periodYear',
+  analyticsVersion: 'analyticsVersion',
+  provider: 'provider',
+  model: 'model',
+  reportData: 'reportData',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type MonthlyReportScalarFieldEnum = (typeof MonthlyReportScalarFieldEnum)[keyof typeof MonthlyReportScalarFieldEnum]
 
 
 export const CategoryScalarFieldEnum = {

@@ -385,6 +385,13 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Shop: 'Shop',
+  GrowthTarget: 'GrowthTarget',
+  AIAnalysis: 'AIAnalysis',
+  Recommendation: 'Recommendation',
+  RecommendationOutcome: 'RecommendationOutcome',
+  AIUsage: 'AIUsage',
+  PricingSimulation: 'PricingSimulation',
+  MonthlyReport: 'MonthlyReport',
   Category: 'Category',
   Product: 'Product',
   Tax: 'Tax',
@@ -410,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "shop" | "category" | "product" | "tax" | "order" | "subscription" | "billingHistory" | "bill" | "orderStatusEvent" | "notification" | "customerOtp"
+    modelProps: "shop" | "growthTarget" | "aIAnalysis" | "recommendation" | "recommendationOutcome" | "aIUsage" | "pricingSimulation" | "monthlyReport" | "category" | "product" | "tax" | "order" | "subscription" | "billingHistory" | "bill" | "orderStatusEvent" | "notification" | "customerOtp"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -485,6 +492,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ShopCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ShopCountAggregateOutputType> | number
+        }
+      }
+    }
+    GrowthTarget: {
+      payload: Prisma.$GrowthTargetPayload<ExtArgs>
+      fields: Prisma.GrowthTargetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GrowthTargetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GrowthTargetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        findFirst: {
+          args: Prisma.GrowthTargetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GrowthTargetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        findMany: {
+          args: Prisma.GrowthTargetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>[]
+        }
+        create: {
+          args: Prisma.GrowthTargetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        createMany: {
+          args: Prisma.GrowthTargetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GrowthTargetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>[]
+        }
+        delete: {
+          args: Prisma.GrowthTargetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        update: {
+          args: Prisma.GrowthTargetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        deleteMany: {
+          args: Prisma.GrowthTargetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GrowthTargetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GrowthTargetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>[]
+        }
+        upsert: {
+          args: Prisma.GrowthTargetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GrowthTargetPayload>
+        }
+        aggregate: {
+          args: Prisma.GrowthTargetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGrowthTarget>
+        }
+        groupBy: {
+          args: Prisma.GrowthTargetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GrowthTargetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GrowthTargetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GrowthTargetCountAggregateOutputType> | number
+        }
+      }
+    }
+    AIAnalysis: {
+      payload: Prisma.$AIAnalysisPayload<ExtArgs>
+      fields: Prisma.AIAnalysisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AIAnalysisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AIAnalysisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        findFirst: {
+          args: Prisma.AIAnalysisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AIAnalysisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        findMany: {
+          args: Prisma.AIAnalysisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>[]
+        }
+        create: {
+          args: Prisma.AIAnalysisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        createMany: {
+          args: Prisma.AIAnalysisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AIAnalysisCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>[]
+        }
+        delete: {
+          args: Prisma.AIAnalysisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        update: {
+          args: Prisma.AIAnalysisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        deleteMany: {
+          args: Prisma.AIAnalysisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AIAnalysisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AIAnalysisUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>[]
+        }
+        upsert: {
+          args: Prisma.AIAnalysisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIAnalysisPayload>
+        }
+        aggregate: {
+          args: Prisma.AIAnalysisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAIAnalysis>
+        }
+        groupBy: {
+          args: Prisma.AIAnalysisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIAnalysisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AIAnalysisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIAnalysisCountAggregateOutputType> | number
+        }
+      }
+    }
+    Recommendation: {
+      payload: Prisma.$RecommendationPayload<ExtArgs>
+      fields: Prisma.RecommendationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecommendationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecommendationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        findFirst: {
+          args: Prisma.RecommendationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecommendationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        findMany: {
+          args: Prisma.RecommendationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>[]
+        }
+        create: {
+          args: Prisma.RecommendationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        createMany: {
+          args: Prisma.RecommendationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecommendationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>[]
+        }
+        delete: {
+          args: Prisma.RecommendationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        update: {
+          args: Prisma.RecommendationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecommendationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecommendationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecommendationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecommendationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationPayload>
+        }
+        aggregate: {
+          args: Prisma.RecommendationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecommendation>
+        }
+        groupBy: {
+          args: Prisma.RecommendationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecommendationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationCountAggregateOutputType> | number
+        }
+      }
+    }
+    RecommendationOutcome: {
+      payload: Prisma.$RecommendationOutcomePayload<ExtArgs>
+      fields: Prisma.RecommendationOutcomeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecommendationOutcomeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecommendationOutcomeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        findFirst: {
+          args: Prisma.RecommendationOutcomeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecommendationOutcomeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        findMany: {
+          args: Prisma.RecommendationOutcomeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>[]
+        }
+        create: {
+          args: Prisma.RecommendationOutcomeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        createMany: {
+          args: Prisma.RecommendationOutcomeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecommendationOutcomeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>[]
+        }
+        delete: {
+          args: Prisma.RecommendationOutcomeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        update: {
+          args: Prisma.RecommendationOutcomeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        deleteMany: {
+          args: Prisma.RecommendationOutcomeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecommendationOutcomeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecommendationOutcomeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>[]
+        }
+        upsert: {
+          args: Prisma.RecommendationOutcomeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationOutcomePayload>
+        }
+        aggregate: {
+          args: Prisma.RecommendationOutcomeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecommendationOutcome>
+        }
+        groupBy: {
+          args: Prisma.RecommendationOutcomeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationOutcomeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecommendationOutcomeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationOutcomeCountAggregateOutputType> | number
+        }
+      }
+    }
+    AIUsage: {
+      payload: Prisma.$AIUsagePayload<ExtArgs>
+      fields: Prisma.AIUsageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AIUsageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AIUsageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        findFirst: {
+          args: Prisma.AIUsageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AIUsageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        findMany: {
+          args: Prisma.AIUsageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
+        }
+        create: {
+          args: Prisma.AIUsageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        createMany: {
+          args: Prisma.AIUsageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AIUsageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
+        }
+        delete: {
+          args: Prisma.AIUsageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        update: {
+          args: Prisma.AIUsageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        deleteMany: {
+          args: Prisma.AIUsageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AIUsageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AIUsageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
+        }
+        upsert: {
+          args: Prisma.AIUsageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIUsagePayload>
+        }
+        aggregate: {
+          args: Prisma.AIUsageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAIUsage>
+        }
+        groupBy: {
+          args: Prisma.AIUsageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIUsageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AIUsageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIUsageCountAggregateOutputType> | number
+        }
+      }
+    }
+    PricingSimulation: {
+      payload: Prisma.$PricingSimulationPayload<ExtArgs>
+      fields: Prisma.PricingSimulationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PricingSimulationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PricingSimulationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        findFirst: {
+          args: Prisma.PricingSimulationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PricingSimulationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        findMany: {
+          args: Prisma.PricingSimulationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>[]
+        }
+        create: {
+          args: Prisma.PricingSimulationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        createMany: {
+          args: Prisma.PricingSimulationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PricingSimulationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>[]
+        }
+        delete: {
+          args: Prisma.PricingSimulationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        update: {
+          args: Prisma.PricingSimulationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        deleteMany: {
+          args: Prisma.PricingSimulationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PricingSimulationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PricingSimulationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>[]
+        }
+        upsert: {
+          args: Prisma.PricingSimulationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSimulationPayload>
+        }
+        aggregate: {
+          args: Prisma.PricingSimulationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingSimulation>
+        }
+        groupBy: {
+          args: Prisma.PricingSimulationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingSimulationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PricingSimulationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingSimulationCountAggregateOutputType> | number
+        }
+      }
+    }
+    MonthlyReport: {
+      payload: Prisma.$MonthlyReportPayload<ExtArgs>
+      fields: Prisma.MonthlyReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonthlyReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonthlyReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        findFirst: {
+          args: Prisma.MonthlyReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonthlyReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        findMany: {
+          args: Prisma.MonthlyReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>[]
+        }
+        create: {
+          args: Prisma.MonthlyReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        createMany: {
+          args: Prisma.MonthlyReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonthlyReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>[]
+        }
+        delete: {
+          args: Prisma.MonthlyReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        update: {
+          args: Prisma.MonthlyReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonthlyReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonthlyReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonthlyReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonthlyReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyReportPayload>
+        }
+        aggregate: {
+          args: Prisma.MonthlyReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonthlyReport>
+        }
+        groupBy: {
+          args: Prisma.MonthlyReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonthlyReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyReportCountAggregateOutputType> | number
         }
       }
     }
@@ -1304,6 +1829,127 @@ export const ShopScalarFieldEnum = {
 export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
 
 
+export const GrowthTargetScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  targetType: 'targetType',
+  targetValue: 'targetValue',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GrowthTargetScalarFieldEnum = (typeof GrowthTargetScalarFieldEnum)[keyof typeof GrowthTargetScalarFieldEnum]
+
+
+export const AIAnalysisScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  analysisType: 'analysisType',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  analyticsVersion: 'analyticsVersion',
+  provider: 'provider',
+  model: 'model',
+  status: 'status',
+  structuredResult: 'structuredResult',
+  tokenUsage: 'tokenUsage',
+  latencyMs: 'latencyMs',
+  createdAt: 'createdAt'
+} as const
+
+export type AIAnalysisScalarFieldEnum = (typeof AIAnalysisScalarFieldEnum)[keyof typeof AIAnalysisScalarFieldEnum]
+
+
+export const RecommendationScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  analysisId: 'analysisId',
+  type: 'type',
+  title: 'title',
+  reason: 'reason',
+  evidence: 'evidence',
+  expectedObjective: 'expectedObjective',
+  priority: 'priority',
+  effort: 'effort',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecommendationScalarFieldEnum = (typeof RecommendationScalarFieldEnum)[keyof typeof RecommendationScalarFieldEnum]
+
+
+export const RecommendationOutcomeScalarFieldEnum = {
+  id: 'id',
+  recommendationId: 'recommendationId',
+  executedAt: 'executedAt',
+  measurementStart: 'measurementStart',
+  measurementEnd: 'measurementEnd',
+  baselineMetric: 'baselineMetric',
+  resultMetric: 'resultMetric',
+  outcome: 'outcome',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type RecommendationOutcomeScalarFieldEnum = (typeof RecommendationOutcomeScalarFieldEnum)[keyof typeof RecommendationOutcomeScalarFieldEnum]
+
+
+export const AIUsageScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  provider: 'provider',
+  model: 'model',
+  endpoint: 'endpoint',
+  tokensSent: 'tokensSent',
+  tokensReceived: 'tokensReceived',
+  latencyMs: 'latencyMs',
+  success: 'success',
+  cacheHit: 'cacheHit',
+  error: 'error',
+  createdAt: 'createdAt'
+} as const
+
+export type AIUsageScalarFieldEnum = (typeof AIUsageScalarFieldEnum)[keyof typeof AIUsageScalarFieldEnum]
+
+
+export const PricingSimulationScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  productId: 'productId',
+  productName: 'productName',
+  currentPrice: 'currentPrice',
+  proposedPrice: 'proposedPrice',
+  changePercent: 'changePercent',
+  expectedVolumeChange: 'expectedVolumeChange',
+  expectedRevenue: 'expectedRevenue',
+  expectedContribution: 'expectedContribution',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type PricingSimulationScalarFieldEnum = (typeof PricingSimulationScalarFieldEnum)[keyof typeof PricingSimulationScalarFieldEnum]
+
+
+export const MonthlyReportScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  periodMonth: 'periodMonth',
+  periodYear: 'periodYear',
+  analyticsVersion: 'analyticsVersion',
+  provider: 'provider',
+  model: 'model',
+  reportData: 'reportData',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type MonthlyReportScalarFieldEnum = (typeof MonthlyReportScalarFieldEnum)[keyof typeof MonthlyReportScalarFieldEnum]
+
+
 export const CategoryScalarFieldEnum = {
   id: 'id',
   shopId: 'shopId',
@@ -1630,6 +2276,13 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   shop?: Prisma.ShopOmit
+  growthTarget?: Prisma.GrowthTargetOmit
+  aIAnalysis?: Prisma.AIAnalysisOmit
+  recommendation?: Prisma.RecommendationOmit
+  recommendationOutcome?: Prisma.RecommendationOutcomeOmit
+  aIUsage?: Prisma.AIUsageOmit
+  pricingSimulation?: Prisma.PricingSimulationOmit
+  monthlyReport?: Prisma.MonthlyReportOmit
   category?: Prisma.CategoryOmit
   product?: Prisma.ProductOmit
   tax?: Prisma.TaxOmit

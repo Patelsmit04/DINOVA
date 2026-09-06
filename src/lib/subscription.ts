@@ -12,6 +12,7 @@ export interface PlanDetails {
   maxDevices: number;
   popular?: boolean;
   features: string[];
+  aiAnalystAccess: "none" | "basic" | "full";
 }
 
 export const SUBSCRIPTION_PLANS: Record<string, PlanDetails> = {
@@ -22,6 +23,7 @@ export const SUBSCRIPTION_PLANS: Record<string, PlanDetails> = {
     priceUSD: { monthly: 4.99, yearly: 49.99 },
     maxTables: 10,
     maxDevices: 1,
+    aiAnalystAccess: "none",
     features: [
       "Digital Menu & WhatsApp Orders",
       "KDS (Kitchen Display System)",
@@ -35,11 +37,13 @@ export const SUBSCRIPTION_PLANS: Record<string, PlanDetails> = {
     priceUSD: { monthly: 9.99, yearly: 99.99 },
     maxTables: 25,
     maxDevices: 2,
+    aiAnalystAccess: "basic",
     features: [
       "Digital Menu & WhatsApp Orders",
       "KDS (Kitchen Display System)",
       "Advanced Sales & Revenue Analytics",
       "Custom Tax Configurations",
+      "DINOVA AI Analyst (Basic Insights)",
     ],
   },
   ENTERPRISE: {
@@ -50,12 +54,14 @@ export const SUBSCRIPTION_PLANS: Record<string, PlanDetails> = {
     maxTables: 9999, // Unlimited
     maxDevices: 5,
     popular: true,
+    aiAnalystAccess: "full",
     features: [
       "Digital Menu & WhatsApp Orders",
       "KDS Mode & Live Table Map",
       "Advanced Sales & Revenue Analytics",
       "Custom Tax Configurations",
       "Priority 24/7 Support",
+      "DINOVA AI Analyst (Full Access)",
     ],
   },
 };

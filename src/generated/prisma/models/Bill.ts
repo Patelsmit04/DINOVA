@@ -563,14 +563,6 @@ export type BillUpdateOneWithoutOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BillUpdateToOneWithWhereWithoutOrdersInput, Prisma.BillUpdateWithoutOrdersInput>, Prisma.BillUncheckedUpdateWithoutOrdersInput>
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type BillCreateWithoutShopInput = {
   id?: string
   billNumber: string

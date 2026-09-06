@@ -21,6 +21,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Wand2,
+  Brain,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/logo";
@@ -47,6 +48,7 @@ const navSections: NavSection[] = [
     items: [
       { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
       { href: "/admin/analytics", label: "Sales Analysis", icon: TrendingUp },
+      { href: "/admin/ai-analyst", label: "AI Analyst", icon: Brain, badge: "AI" },
     ],
   },
   {

@@ -23,6 +23,41 @@ export * from './enums';
  */
 export type Shop = Prisma.ShopModel
 /**
+ * Model GrowthTarget
+ * 
+ */
+export type GrowthTarget = Prisma.GrowthTargetModel
+/**
+ * Model AIAnalysis
+ * 
+ */
+export type AIAnalysis = Prisma.AIAnalysisModel
+/**
+ * Model Recommendation
+ * 
+ */
+export type Recommendation = Prisma.RecommendationModel
+/**
+ * Model RecommendationOutcome
+ * 
+ */
+export type RecommendationOutcome = Prisma.RecommendationOutcomeModel
+/**
+ * Model AIUsage
+ * 
+ */
+export type AIUsage = Prisma.AIUsageModel
+/**
+ * Model PricingSimulation
+ * 
+ */
+export type PricingSimulation = Prisma.PricingSimulationModel
+/**
+ * Model MonthlyReport
+ * 
+ */
+export type MonthlyReport = Prisma.MonthlyReportModel
+/**
  * Model Category
  * 
  */

@@ -457,6 +457,12 @@ export type ShopWhereInput = {
   bills?: Prisma.BillListRelationFilter
   orderStatusEvents?: Prisma.OrderStatusEventListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  growthTargets?: Prisma.GrowthTargetListRelationFilter
+  aiAnalyses?: Prisma.AIAnalysisListRelationFilter
+  recommendations?: Prisma.RecommendationListRelationFilter
+  aiUsage?: Prisma.AIUsageListRelationFilter
+  pricingSimulations?: Prisma.PricingSimulationListRelationFilter
+  monthlyReports?: Prisma.MonthlyReportListRelationFilter
 }
 
 export type ShopOrderByWithRelationInput = {
@@ -503,6 +509,12 @@ export type ShopOrderByWithRelationInput = {
   bills?: Prisma.BillOrderByRelationAggregateInput
   orderStatusEvents?: Prisma.OrderStatusEventOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  growthTargets?: Prisma.GrowthTargetOrderByRelationAggregateInput
+  aiAnalyses?: Prisma.AIAnalysisOrderByRelationAggregateInput
+  recommendations?: Prisma.RecommendationOrderByRelationAggregateInput
+  aiUsage?: Prisma.AIUsageOrderByRelationAggregateInput
+  pricingSimulations?: Prisma.PricingSimulationOrderByRelationAggregateInput
+  monthlyReports?: Prisma.MonthlyReportOrderByRelationAggregateInput
 }
 
 export type ShopWhereUniqueInput = Prisma.AtLeast<{
@@ -552,6 +564,12 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   bills?: Prisma.BillListRelationFilter
   orderStatusEvents?: Prisma.OrderStatusEventListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  growthTargets?: Prisma.GrowthTargetListRelationFilter
+  aiAnalyses?: Prisma.AIAnalysisListRelationFilter
+  recommendations?: Prisma.RecommendationListRelationFilter
+  aiUsage?: Prisma.AIUsageListRelationFilter
+  pricingSimulations?: Prisma.PricingSimulationListRelationFilter
+  monthlyReports?: Prisma.MonthlyReportListRelationFilter
 }, "id" | "slug" | "email">
 
 export type ShopOrderByWithAggregationInput = {
@@ -680,6 +698,12 @@ export type ShopCreateInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateInput = {
@@ -726,6 +750,12 @@ export type ShopUncheckedCreateInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopUpdateInput = {
@@ -772,6 +802,12 @@ export type ShopUpdateInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateInput = {
@@ -818,6 +854,12 @@ export type ShopUncheckedUpdateInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateManyInput = {
@@ -1083,6 +1125,90 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type ShopCreateNestedOneWithoutGrowthTargetsInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutGrowthTargetsInput, Prisma.ShopUncheckedCreateWithoutGrowthTargetsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutGrowthTargetsInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutGrowthTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutGrowthTargetsInput, Prisma.ShopUncheckedCreateWithoutGrowthTargetsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutGrowthTargetsInput
+  upsert?: Prisma.ShopUpsertWithoutGrowthTargetsInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutGrowthTargetsInput, Prisma.ShopUpdateWithoutGrowthTargetsInput>, Prisma.ShopUncheckedUpdateWithoutGrowthTargetsInput>
+}
+
+export type ShopCreateNestedOneWithoutAiAnalysesInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutAiAnalysesInput, Prisma.ShopUncheckedCreateWithoutAiAnalysesInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutAiAnalysesInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutAiAnalysesNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutAiAnalysesInput, Prisma.ShopUncheckedCreateWithoutAiAnalysesInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutAiAnalysesInput
+  upsert?: Prisma.ShopUpsertWithoutAiAnalysesInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutAiAnalysesInput, Prisma.ShopUpdateWithoutAiAnalysesInput>, Prisma.ShopUncheckedUpdateWithoutAiAnalysesInput>
+}
+
+export type ShopCreateNestedOneWithoutRecommendationsInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutRecommendationsInput, Prisma.ShopUncheckedCreateWithoutRecommendationsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutRecommendationsInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutRecommendationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutRecommendationsInput, Prisma.ShopUncheckedCreateWithoutRecommendationsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutRecommendationsInput
+  upsert?: Prisma.ShopUpsertWithoutRecommendationsInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutRecommendationsInput, Prisma.ShopUpdateWithoutRecommendationsInput>, Prisma.ShopUncheckedUpdateWithoutRecommendationsInput>
+}
+
+export type ShopCreateNestedOneWithoutAiUsageInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutAiUsageInput, Prisma.ShopUncheckedCreateWithoutAiUsageInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutAiUsageInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutAiUsageNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutAiUsageInput, Prisma.ShopUncheckedCreateWithoutAiUsageInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutAiUsageInput
+  upsert?: Prisma.ShopUpsertWithoutAiUsageInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutAiUsageInput, Prisma.ShopUpdateWithoutAiUsageInput>, Prisma.ShopUncheckedUpdateWithoutAiUsageInput>
+}
+
+export type ShopCreateNestedOneWithoutPricingSimulationsInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutPricingSimulationsInput, Prisma.ShopUncheckedCreateWithoutPricingSimulationsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutPricingSimulationsInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutPricingSimulationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutPricingSimulationsInput, Prisma.ShopUncheckedCreateWithoutPricingSimulationsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutPricingSimulationsInput
+  upsert?: Prisma.ShopUpsertWithoutPricingSimulationsInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutPricingSimulationsInput, Prisma.ShopUpdateWithoutPricingSimulationsInput>, Prisma.ShopUncheckedUpdateWithoutPricingSimulationsInput>
+}
+
+export type ShopCreateNestedOneWithoutMonthlyReportsInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutMonthlyReportsInput, Prisma.ShopUncheckedCreateWithoutMonthlyReportsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutMonthlyReportsInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutMonthlyReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutMonthlyReportsInput, Prisma.ShopUncheckedCreateWithoutMonthlyReportsInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutMonthlyReportsInput
+  upsert?: Prisma.ShopUpsertWithoutMonthlyReportsInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutMonthlyReportsInput, Prisma.ShopUpdateWithoutMonthlyReportsInput>, Prisma.ShopUncheckedUpdateWithoutMonthlyReportsInput>
+}
+
 export type ShopCreateNestedOneWithoutCategoriesInput = {
   create?: Prisma.XOR<Prisma.ShopCreateWithoutCategoriesInput, Prisma.ShopUncheckedCreateWithoutCategoriesInput>
   connectOrCreate?: Prisma.ShopCreateOrConnectWithoutCategoriesInput
@@ -1209,6 +1335,1326 @@ export type ShopUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutNotificationsInput, Prisma.ShopUpdateWithoutNotificationsInput>, Prisma.ShopUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type ShopCreateWithoutGrowthTargetsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutGrowthTargetsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutGrowthTargetsInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutGrowthTargetsInput, Prisma.ShopUncheckedCreateWithoutGrowthTargetsInput>
+}
+
+export type ShopUpsertWithoutGrowthTargetsInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutGrowthTargetsInput, Prisma.ShopUncheckedUpdateWithoutGrowthTargetsInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutGrowthTargetsInput, Prisma.ShopUncheckedCreateWithoutGrowthTargetsInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutGrowthTargetsInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutGrowthTargetsInput, Prisma.ShopUncheckedUpdateWithoutGrowthTargetsInput>
+}
+
+export type ShopUpdateWithoutGrowthTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutGrowthTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutAiAnalysesInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutAiAnalysesInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutAiAnalysesInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutAiAnalysesInput, Prisma.ShopUncheckedCreateWithoutAiAnalysesInput>
+}
+
+export type ShopUpsertWithoutAiAnalysesInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutAiAnalysesInput, Prisma.ShopUncheckedUpdateWithoutAiAnalysesInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutAiAnalysesInput, Prisma.ShopUncheckedCreateWithoutAiAnalysesInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutAiAnalysesInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutAiAnalysesInput, Prisma.ShopUncheckedUpdateWithoutAiAnalysesInput>
+}
+
+export type ShopUpdateWithoutAiAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutAiAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutRecommendationsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutRecommendationsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutRecommendationsInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutRecommendationsInput, Prisma.ShopUncheckedCreateWithoutRecommendationsInput>
+}
+
+export type ShopUpsertWithoutRecommendationsInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutRecommendationsInput, Prisma.ShopUncheckedUpdateWithoutRecommendationsInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutRecommendationsInput, Prisma.ShopUncheckedCreateWithoutRecommendationsInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutRecommendationsInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutRecommendationsInput, Prisma.ShopUncheckedUpdateWithoutRecommendationsInput>
+}
+
+export type ShopUpdateWithoutRecommendationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutRecommendationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutAiUsageInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutAiUsageInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutAiUsageInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutAiUsageInput, Prisma.ShopUncheckedCreateWithoutAiUsageInput>
+}
+
+export type ShopUpsertWithoutAiUsageInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutAiUsageInput, Prisma.ShopUncheckedUpdateWithoutAiUsageInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutAiUsageInput, Prisma.ShopUncheckedCreateWithoutAiUsageInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutAiUsageInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutAiUsageInput, Prisma.ShopUncheckedUpdateWithoutAiUsageInput>
+}
+
+export type ShopUpdateWithoutAiUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutAiUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutPricingSimulationsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutPricingSimulationsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutPricingSimulationsInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutPricingSimulationsInput, Prisma.ShopUncheckedCreateWithoutPricingSimulationsInput>
+}
+
+export type ShopUpsertWithoutPricingSimulationsInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutPricingSimulationsInput, Prisma.ShopUncheckedUpdateWithoutPricingSimulationsInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutPricingSimulationsInput, Prisma.ShopUncheckedCreateWithoutPricingSimulationsInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutPricingSimulationsInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutPricingSimulationsInput, Prisma.ShopUncheckedUpdateWithoutPricingSimulationsInput>
+}
+
+export type ShopUpdateWithoutPricingSimulationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutPricingSimulationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutMonthlyReportsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutMonthlyReportsInput = {
+  id?: string
+  slug: string
+  email: string
+  password: string
+  businessName: string
+  businessType?: string
+  logoUrl?: string | null
+  phone?: string | null
+  whatsappNumber: string
+  gstNumber?: string | null
+  currency?: string
+  address?: string | null
+  upiId?: string | null
+  bankName?: string | null
+  bankAccountHolder?: string | null
+  bankAccountNumber?: string | null
+  bankIfsc?: string | null
+  paymentQrImageUrl?: string | null
+  acceptCash?: boolean
+  requireCustomerName?: boolean
+  requirePhone?: boolean
+  requireTableNumber?: boolean
+  requireDeliveryAddress?: boolean
+  allowNotes?: boolean
+  saveOrdersToDb?: boolean
+  orderDeliveryMethod?: string
+  numberOfTables?: number
+  isSuspended?: boolean
+  menuIsLive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  acceptedTerms?: boolean
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  taxes?: Prisma.TaxUncheckedCreateNestedManyWithoutShopInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutShopInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutShopInput
+  billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
+  bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutMonthlyReportsInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutMonthlyReportsInput, Prisma.ShopUncheckedCreateWithoutMonthlyReportsInput>
+}
+
+export type ShopUpsertWithoutMonthlyReportsInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutMonthlyReportsInput, Prisma.ShopUncheckedUpdateWithoutMonthlyReportsInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutMonthlyReportsInput, Prisma.ShopUncheckedCreateWithoutMonthlyReportsInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutMonthlyReportsInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutMonthlyReportsInput, Prisma.ShopUncheckedUpdateWithoutMonthlyReportsInput>
+}
+
+export type ShopUpdateWithoutMonthlyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutMonthlyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  businessName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  gstNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankIfsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentQrImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptCash?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireCustomerName?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requirePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireTableNumber?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requireDeliveryAddress?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  saveOrdersToDb?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  orderDeliveryMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  numberOfTables?: Prisma.IntFieldUpdateOperationsInput | number
+  isSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  menuIsLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  taxes?: Prisma.TaxUncheckedUpdateManyWithoutShopNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutShopNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutShopNestedInput
+  billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
+  bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
+  orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+}
+
 export type ShopCreateWithoutCategoriesInput = {
   id?: string
   slug: string
@@ -1252,6 +2698,12 @@ export type ShopCreateWithoutCategoriesInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutCategoriesInput = {
@@ -1297,6 +2749,12 @@ export type ShopUncheckedCreateWithoutCategoriesInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutCategoriesInput = {
@@ -1358,6 +2816,12 @@ export type ShopUpdateWithoutCategoriesInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutCategoriesInput = {
@@ -1403,6 +2867,12 @@ export type ShopUncheckedUpdateWithoutCategoriesInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutProductsInput = {
@@ -1448,6 +2918,12 @@ export type ShopCreateWithoutProductsInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutProductsInput = {
@@ -1493,6 +2969,12 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutProductsInput = {
@@ -1554,6 +3036,12 @@ export type ShopUpdateWithoutProductsInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutProductsInput = {
@@ -1599,6 +3087,12 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutTaxesInput = {
@@ -1644,6 +3138,12 @@ export type ShopCreateWithoutTaxesInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutTaxesInput = {
@@ -1689,6 +3189,12 @@ export type ShopUncheckedCreateWithoutTaxesInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutTaxesInput = {
@@ -1750,6 +3256,12 @@ export type ShopUpdateWithoutTaxesInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutTaxesInput = {
@@ -1795,6 +3307,12 @@ export type ShopUncheckedUpdateWithoutTaxesInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutOrdersInput = {
@@ -1840,6 +3358,12 @@ export type ShopCreateWithoutOrdersInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutOrdersInput = {
@@ -1885,6 +3409,12 @@ export type ShopUncheckedCreateWithoutOrdersInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutOrdersInput = {
@@ -1946,6 +3476,12 @@ export type ShopUpdateWithoutOrdersInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutOrdersInput = {
@@ -1991,6 +3527,12 @@ export type ShopUncheckedUpdateWithoutOrdersInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutSubscriptionInput = {
@@ -2036,6 +3578,12 @@ export type ShopCreateWithoutSubscriptionInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutSubscriptionInput = {
@@ -2081,6 +3629,12 @@ export type ShopUncheckedCreateWithoutSubscriptionInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutSubscriptionInput = {
@@ -2142,6 +3696,12 @@ export type ShopUpdateWithoutSubscriptionInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutSubscriptionInput = {
@@ -2187,6 +3747,12 @@ export type ShopUncheckedUpdateWithoutSubscriptionInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutBillingHistoryInput = {
@@ -2232,6 +3798,12 @@ export type ShopCreateWithoutBillingHistoryInput = {
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutBillingHistoryInput = {
@@ -2277,6 +3849,12 @@ export type ShopUncheckedCreateWithoutBillingHistoryInput = {
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutBillingHistoryInput = {
@@ -2338,6 +3916,12 @@ export type ShopUpdateWithoutBillingHistoryInput = {
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutBillingHistoryInput = {
@@ -2383,6 +3967,12 @@ export type ShopUncheckedUpdateWithoutBillingHistoryInput = {
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutBillsInput = {
@@ -2428,6 +4018,12 @@ export type ShopCreateWithoutBillsInput = {
   billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutBillsInput = {
@@ -2473,6 +4069,12 @@ export type ShopUncheckedCreateWithoutBillsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutBillsInput = {
@@ -2534,6 +4136,12 @@ export type ShopUpdateWithoutBillsInput = {
   billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutBillsInput = {
@@ -2579,6 +4187,12 @@ export type ShopUncheckedUpdateWithoutBillsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutOrderStatusEventsInput = {
@@ -2624,6 +4238,12 @@ export type ShopCreateWithoutOrderStatusEventsInput = {
   billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutOrderStatusEventsInput = {
@@ -2669,6 +4289,12 @@ export type ShopUncheckedCreateWithoutOrderStatusEventsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutOrderStatusEventsInput = {
@@ -2730,6 +4356,12 @@ export type ShopUpdateWithoutOrderStatusEventsInput = {
   billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutOrderStatusEventsInput = {
@@ -2775,6 +4407,12 @@ export type ShopUncheckedUpdateWithoutOrderStatusEventsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateWithoutNotificationsInput = {
@@ -2820,6 +4458,12 @@ export type ShopCreateWithoutNotificationsInput = {
   billingHistory?: Prisma.BillingHistoryCreateNestedManyWithoutShopInput
   bills?: Prisma.BillCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportCreateNestedManyWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutNotificationsInput = {
@@ -2865,6 +4509,12 @@ export type ShopUncheckedCreateWithoutNotificationsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedCreateNestedManyWithoutShopInput
   bills?: Prisma.BillUncheckedCreateNestedManyWithoutShopInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedCreateNestedManyWithoutShopInput
+  growthTargets?: Prisma.GrowthTargetUncheckedCreateNestedManyWithoutShopInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutShopInput
+  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutShopInput
+  aiUsage?: Prisma.AIUsageUncheckedCreateNestedManyWithoutShopInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedCreateNestedManyWithoutShopInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedCreateNestedManyWithoutShopInput
 }
 
 export type ShopCreateOrConnectWithoutNotificationsInput = {
@@ -2926,6 +4576,12 @@ export type ShopUpdateWithoutNotificationsInput = {
   billingHistory?: Prisma.BillingHistoryUpdateManyWithoutShopNestedInput
   bills?: Prisma.BillUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUpdateManyWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutNotificationsInput = {
@@ -2971,6 +4627,12 @@ export type ShopUncheckedUpdateWithoutNotificationsInput = {
   billingHistory?: Prisma.BillingHistoryUncheckedUpdateManyWithoutShopNestedInput
   bills?: Prisma.BillUncheckedUpdateManyWithoutShopNestedInput
   orderStatusEvents?: Prisma.OrderStatusEventUncheckedUpdateManyWithoutShopNestedInput
+  growthTargets?: Prisma.GrowthTargetUncheckedUpdateManyWithoutShopNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutShopNestedInput
+  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutShopNestedInput
+  aiUsage?: Prisma.AIUsageUncheckedUpdateManyWithoutShopNestedInput
+  pricingSimulations?: Prisma.PricingSimulationUncheckedUpdateManyWithoutShopNestedInput
+  monthlyReports?: Prisma.MonthlyReportUncheckedUpdateManyWithoutShopNestedInput
 }
 
 
@@ -2987,6 +4649,12 @@ export type ShopCountOutputType = {
   bills: number
   orderStatusEvents: number
   notifications: number
+  growthTargets: number
+  aiAnalyses: number
+  recommendations: number
+  aiUsage: number
+  pricingSimulations: number
+  monthlyReports: number
 }
 
 export type ShopCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2998,6 +4666,12 @@ export type ShopCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   bills?: boolean | ShopCountOutputTypeCountBillsArgs
   orderStatusEvents?: boolean | ShopCountOutputTypeCountOrderStatusEventsArgs
   notifications?: boolean | ShopCountOutputTypeCountNotificationsArgs
+  growthTargets?: boolean | ShopCountOutputTypeCountGrowthTargetsArgs
+  aiAnalyses?: boolean | ShopCountOutputTypeCountAiAnalysesArgs
+  recommendations?: boolean | ShopCountOutputTypeCountRecommendationsArgs
+  aiUsage?: boolean | ShopCountOutputTypeCountAiUsageArgs
+  pricingSimulations?: boolean | ShopCountOutputTypeCountPricingSimulationsArgs
+  monthlyReports?: boolean | ShopCountOutputTypeCountMonthlyReportsArgs
 }
 
 /**
@@ -3066,6 +4740,48 @@ export type ShopCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountGrowthTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GrowthTargetWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountAiAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIAnalysisWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountRecommendationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecommendationWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountAiUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIUsageWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountPricingSimulationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PricingSimulationWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountMonthlyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyReportWhereInput
+}
+
 
 export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3111,6 +4827,12 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bills?: boolean | Prisma.Shop$billsArgs<ExtArgs>
   orderStatusEvents?: boolean | Prisma.Shop$orderStatusEventsArgs<ExtArgs>
   notifications?: boolean | Prisma.Shop$notificationsArgs<ExtArgs>
+  growthTargets?: boolean | Prisma.Shop$growthTargetsArgs<ExtArgs>
+  aiAnalyses?: boolean | Prisma.Shop$aiAnalysesArgs<ExtArgs>
+  recommendations?: boolean | Prisma.Shop$recommendationsArgs<ExtArgs>
+  aiUsage?: boolean | Prisma.Shop$aiUsageArgs<ExtArgs>
+  pricingSimulations?: boolean | Prisma.Shop$pricingSimulationsArgs<ExtArgs>
+  monthlyReports?: boolean | Prisma.Shop$monthlyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shop"]>
 
@@ -3236,6 +4958,12 @@ export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bills?: boolean | Prisma.Shop$billsArgs<ExtArgs>
   orderStatusEvents?: boolean | Prisma.Shop$orderStatusEventsArgs<ExtArgs>
   notifications?: boolean | Prisma.Shop$notificationsArgs<ExtArgs>
+  growthTargets?: boolean | Prisma.Shop$growthTargetsArgs<ExtArgs>
+  aiAnalyses?: boolean | Prisma.Shop$aiAnalysesArgs<ExtArgs>
+  recommendations?: boolean | Prisma.Shop$recommendationsArgs<ExtArgs>
+  aiUsage?: boolean | Prisma.Shop$aiUsageArgs<ExtArgs>
+  pricingSimulations?: boolean | Prisma.Shop$pricingSimulationsArgs<ExtArgs>
+  monthlyReports?: boolean | Prisma.Shop$monthlyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShopIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3253,6 +4981,12 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bills: Prisma.$BillPayload<ExtArgs>[]
     orderStatusEvents: Prisma.$OrderStatusEventPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    growthTargets: Prisma.$GrowthTargetPayload<ExtArgs>[]
+    aiAnalyses: Prisma.$AIAnalysisPayload<ExtArgs>[]
+    recommendations: Prisma.$RecommendationPayload<ExtArgs>[]
+    aiUsage: Prisma.$AIUsagePayload<ExtArgs>[]
+    pricingSimulations: Prisma.$PricingSimulationPayload<ExtArgs>[]
+    monthlyReports: Prisma.$MonthlyReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3692,6 +5426,12 @@ export interface Prisma__ShopClient<T, Null = never, ExtArgs extends runtime.Typ
   bills<T extends Prisma.Shop$billsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$billsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderStatusEvents<T extends Prisma.Shop$orderStatusEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$orderStatusEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderStatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Shop$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  growthTargets<T extends Prisma.Shop$growthTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$growthTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GrowthTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiAnalyses<T extends Prisma.Shop$aiAnalysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$aiAnalysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recommendations<T extends Prisma.Shop$recommendationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$recommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiUsage<T extends Prisma.Shop$aiUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$aiUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pricingSimulations<T extends Prisma.Shop$pricingSimulationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$pricingSimulationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PricingSimulationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  monthlyReports<T extends Prisma.Shop$monthlyReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$monthlyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4354,6 +6094,150 @@ export type Shop$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Shop.growthTargets
+ */
+export type Shop$growthTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GrowthTarget
+   */
+  select?: Prisma.GrowthTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GrowthTarget
+   */
+  omit?: Prisma.GrowthTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GrowthTargetInclude<ExtArgs> | null
+  where?: Prisma.GrowthTargetWhereInput
+  orderBy?: Prisma.GrowthTargetOrderByWithRelationInput | Prisma.GrowthTargetOrderByWithRelationInput[]
+  cursor?: Prisma.GrowthTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GrowthTargetScalarFieldEnum | Prisma.GrowthTargetScalarFieldEnum[]
+}
+
+/**
+ * Shop.aiAnalyses
+ */
+export type Shop$aiAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIAnalysis
+   */
+  select?: Prisma.AIAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIAnalysis
+   */
+  omit?: Prisma.AIAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIAnalysisInclude<ExtArgs> | null
+  where?: Prisma.AIAnalysisWhereInput
+  orderBy?: Prisma.AIAnalysisOrderByWithRelationInput | Prisma.AIAnalysisOrderByWithRelationInput[]
+  cursor?: Prisma.AIAnalysisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIAnalysisScalarFieldEnum | Prisma.AIAnalysisScalarFieldEnum[]
+}
+
+/**
+ * Shop.recommendations
+ */
+export type Shop$recommendationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Recommendation
+   */
+  select?: Prisma.RecommendationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Recommendation
+   */
+  omit?: Prisma.RecommendationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationInclude<ExtArgs> | null
+  where?: Prisma.RecommendationWhereInput
+  orderBy?: Prisma.RecommendationOrderByWithRelationInput | Prisma.RecommendationOrderByWithRelationInput[]
+  cursor?: Prisma.RecommendationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecommendationScalarFieldEnum | Prisma.RecommendationScalarFieldEnum[]
+}
+
+/**
+ * Shop.aiUsage
+ */
+export type Shop$aiUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIUsage
+   */
+  select?: Prisma.AIUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIUsage
+   */
+  omit?: Prisma.AIUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIUsageInclude<ExtArgs> | null
+  where?: Prisma.AIUsageWhereInput
+  orderBy?: Prisma.AIUsageOrderByWithRelationInput | Prisma.AIUsageOrderByWithRelationInput[]
+  cursor?: Prisma.AIUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIUsageScalarFieldEnum | Prisma.AIUsageScalarFieldEnum[]
+}
+
+/**
+ * Shop.pricingSimulations
+ */
+export type Shop$pricingSimulationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PricingSimulation
+   */
+  select?: Prisma.PricingSimulationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PricingSimulation
+   */
+  omit?: Prisma.PricingSimulationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PricingSimulationInclude<ExtArgs> | null
+  where?: Prisma.PricingSimulationWhereInput
+  orderBy?: Prisma.PricingSimulationOrderByWithRelationInput | Prisma.PricingSimulationOrderByWithRelationInput[]
+  cursor?: Prisma.PricingSimulationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PricingSimulationScalarFieldEnum | Prisma.PricingSimulationScalarFieldEnum[]
+}
+
+/**
+ * Shop.monthlyReports
+ */
+export type Shop$monthlyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyReport
+   */
+  select?: Prisma.MonthlyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyReport
+   */
+  omit?: Prisma.MonthlyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyReportInclude<ExtArgs> | null
+  where?: Prisma.MonthlyReportWhereInput
+  orderBy?: Prisma.MonthlyReportOrderByWithRelationInput | Prisma.MonthlyReportOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyReportScalarFieldEnum | Prisma.MonthlyReportScalarFieldEnum[]
 }
 
 /**

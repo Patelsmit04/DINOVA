@@ -36,6 +36,10 @@ import {
   Users,
   ShoppingCart,
   Star,
+  Brain,
+  Sparkles,
+  BarChart3,
+  Target,
 } from "lucide-react";
 
 const SAMPLE_DISHES = [
@@ -860,6 +864,75 @@ export default function WelcomeIntroPage() {
                     <span>Create Your Free Account</span>
                     <ArrowRight className="size-4" />
                   </Link>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          {/* ----------------------------------------------------------------------- */}
+          {/* FEATURE 05.5: DINOVA AI Analyst */}
+          {/* ----------------------------------------------------------------------- */}
+          <section className="scroll-mt-28 rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-sm space-y-6 sm:space-y-8 relative overflow-hidden">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+              {/* Left Column: Explanatory Copy */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 font-bold text-xs">
+                  <Brain className="size-4" /> AI-Powered Intelligence
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight">
+                  DINOVA AI Analyst: Your Restaurant&apos;s Business Intelligence Engine
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Not a generic chatbot &mdash; a restaurant-specific AI analyst that combines deterministic analytics with strategic AI advisory.
+                  Get executive-grade insights, product classifications, anomaly detection, and tactical growth strategies backed by your real data.
+                </p>
+
+                <div className="space-y-3">
+                  {[
+                    { icon: Sparkles, label: "Deep AI Analysis with executive summary, observations & action plans" },
+                    { icon: BarChart3, label: "Automatic product classification: STAR, GROWTH, AT RISK, DEAD" },
+                    { icon: Target, label: "Revenue forecasting, anomaly detection & combo opportunities" },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <div className="size-8 rounded-lg bg-violet-500/10 flex items-center justify-center shrink-0">
+                        <item.icon className="size-4 text-violet-600 dark:text-violet-400" />
+                      </div>
+                      <p className="text-xs sm:text-sm text-muted-foreground">{item.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Preview */}
+              <div className="lg:col-span-6">
+                <div className="rounded-3xl border-2 border-violet-500/30 bg-gradient-to-br from-violet-500/5 via-fuchsia-500/3 to-transparent overflow-hidden">
+                  <div className="flex">
+                    <div className="w-1.5 bg-gradient-to-b from-violet-500 to-fuchsia-500 shrink-0" />
+                    <div className="flex-1 p-5 space-y-4">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="size-4 text-violet-500" />
+                        <span className="font-bold text-sm">AI Executive Summary</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-600 font-bold border border-violet-500/20">Powered by AI</span>
+                      </div>
+                      <p className="text-xs text-foreground/80 leading-relaxed">
+                        Your restaurant generated ₹52,340 across 78 orders this period with an AOV of ₹671. Revenue is up +18.2% compared to the previous period, driven primarily by your STAR products. Key growth opportunity: your Evening time slot is underperforming by 23% compared to Lunch peak.
+                      </p>
+                      <div className="space-y-2">
+                        {[
+                          { label: "HIGH", title: "Strong Revenue Momentum", color: "bg-red-500/10 text-red-600 border-red-500/20" },
+                          { label: "MEDIUM", title: "Menu Concentration Risk", color: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
+                        ].map((obs, i) => (
+                          <div key={i} className="rounded-xl bg-card/80 border border-border/40 p-3 flex items-center gap-2">
+                            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${obs.color}`}>{obs.label}</span>
+                            <span className="text-xs font-medium">{obs.title}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 

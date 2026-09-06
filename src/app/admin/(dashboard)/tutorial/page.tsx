@@ -12,6 +12,10 @@ import {
   Wand2,
   Bell,
   Sidebar,
+  Brain,
+  Sparkles,
+  MessageSquare,
+  Target,
 } from "lucide-react";
 import { TutorialImage } from "@/components/admin/tutorial-image";
 
@@ -233,6 +237,108 @@ export default function TutorialPage() {
           </p>
         </div>
         <TutorialImage filename="analytics.png" alt="Sales Analytics Dashboard" />
+      </section>
+
+      {/* 7. DINOVA AI Analyst */}
+      <section className="space-y-6 bg-muted/30 p-8 rounded-3xl border">
+        <div className="flex items-center gap-4">
+          <div className="size-12 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center shrink-0">
+            <Brain className="size-6" />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold">7. DINOVA AI Analyst</h2>
+            <p className="text-sm text-muted-foreground mt-1">AI-powered restaurant business intelligence & growth strategy engine.</p>
+          </div>
+        </div>
+
+        <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground">
+          <p>
+            DINOVA AI Analyst is your advanced business intelligence engine, purpose-built for restaurants.
+            It combines deterministic analytics (revenue, orders, product classifications, anomaly detection)
+            with AI-powered strategic advice from leading language models.
+          </p>
+        </div>
+
+        <TutorialImage filename="ai-analyst.png" alt="DINOVA AI Analyst Intelligence Dashboard" />
+
+        <div className="space-y-4">
+          <h3 className="font-bold text-lg flex items-center gap-2">
+            <Sparkles className="size-5 text-violet-500" />
+            Key Capabilities
+          </h3>
+          <ul className="space-y-3 list-none pl-0">
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+              <span>
+                <strong>Deep AI Analysis:</strong> Click the &ldquo;AI Analysis&rdquo; button to generate a comprehensive executive summary, key observations with FACT/INTERPRETATION labels, growth strategies with tactical action steps, and a prioritized action checklist.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+              <span>
+                <strong>Ask DINOVA AI:</strong> Click &ldquo;Ask AI&rdquo; to open the conversational advisor. Ask questions like &ldquo;Why did sales change?&rdquo;, &ldquo;What should I promote?&rdquo;, or &ldquo;How to increase AOV?&rdquo; and receive a structured consulting report with data-backed recommendations.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+              <span>
+                <strong>Product Intelligence:</strong> Every product is automatically classified as STAR, REVENUE DRIVER, GROWTH, STABLE, EMERGING, AT RISK, LOW SELLER, or DEAD based on revenue share, unit volume, and growth trajectory.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+              <span>
+                <strong>Day &amp; Time Patterns:</strong> Discover your strongest and weakest days, peak revenue hours, and time-of-day performance buckets (Breakfast, Lunch, Afternoon, Evening, Dinner, Late Night).
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+              <span>
+                <strong>Opportunities &amp; Action Center:</strong> AI-detected revenue opportunities, product bundling suggestions, and a prioritized action checklist with effort/impact scoring.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-4">
+          <h3 className="font-bold text-lg flex items-center gap-2">
+            <MessageSquare className="size-5 text-violet-500" />
+            How to Use
+          </h3>
+          <ol className="space-y-3 list-none pl-0">
+            <li className="flex items-start gap-3">
+              <span className="size-6 rounded-full bg-violet-500/10 text-violet-600 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <span>Navigate to <strong>AI Analyst</strong> from the sidebar menu. The deterministic analytics dashboard loads automatically with your KPI cards, revenue data, and product intelligence.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="size-6 rounded-full bg-violet-500/10 text-violet-600 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <span>Select your <strong>analysis period</strong> (7, 14, 30, 60, or 90 days) using the period selector dropdown.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="size-6 rounded-full bg-violet-500/10 text-violet-600 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <span>Click <strong>&ldquo;AI Analysis&rdquo;</strong> to generate an AI-powered executive summary with observations, strategies, and action items. The elapsed time counter shows real-time progress.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="size-6 rounded-full bg-violet-500/10 text-violet-600 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+              <span>Use the <strong>tab navigation</strong> to explore Overview, Menu Intelligence, Day &amp; Time, Opportunities, and Action Center sections.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="size-6 rounded-full bg-violet-500/10 text-violet-600 font-bold text-xs flex items-center justify-center shrink-0">5</span>
+              <span>Click <strong>&ldquo;Ask AI&rdquo;</strong> to open the conversational advisor. Type your question or select a suggested prompt, then receive a detailed consulting report.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div className="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4">
+          <h4 className="font-bold text-sm flex items-center gap-2 text-violet-700 dark:text-violet-400 mb-2">
+            <Target className="size-4" />
+            Plan Availability
+          </h4>
+          <ul className="space-y-1 text-xs text-muted-foreground">
+            <li>• <strong>Pro Plan:</strong> Deterministic analytics dashboard + 5 Ask AI queries per day</li>
+            <li>• <strong>Enterprise Plan:</strong> Full AI Analysis + unlimited Ask AI + Monthly Reports + Pricing Simulations</li>
+          </ul>
+        </div>
       </section>
     </div>
   );
