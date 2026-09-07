@@ -900,7 +900,12 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         }`}>
           <div className="max-w-lg mx-auto">
             <a
-              href={activeSession ? `/bill/${activeSession.billToken}` : (placedOrders[0]?.billToken ? `/bill/${placedOrders[0].billToken}` : `/track/${placedOrders[0]?.token}`)}
+              href={
+                (activeSession?.billToken && `/bill/${activeSession.billToken}`) ||
+                (placedOrders[0]?.billToken && `/bill/${placedOrders[0].billToken}`) ||
+                (placedOrders[0]?.token && `/track/${placedOrders[0].token}`) ||
+                "#"
+              }
               className="w-full flex items-center justify-between rounded-2xl bg-zinc-900/95 dark:bg-zinc-800/95 text-white px-4 py-3 shadow-xl hover:bg-zinc-800 transition-all border border-zinc-700/50 backdrop-blur-sm min-h-[48px] active:scale-[0.99]"
             >
               <div className="flex items-center gap-2">

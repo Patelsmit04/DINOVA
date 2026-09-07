@@ -5,6 +5,9 @@ import { canTransitionTo, isValidOrderStatus } from "@/lib/order-status";
 import { emitShopOrderEvent } from "@/lib/order-events";
 import { sendWhatsAppMessage } from "@/lib/whatsapp";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

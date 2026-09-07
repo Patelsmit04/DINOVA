@@ -61,7 +61,13 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
 
   const fetchBill = useCallback(async (silent = false) => {
     try {
-      const res = await fetch(`/api/bill/${token}`);
+      const res = await fetch(`/api/bill/${encodeURIComponent(token)}?_t=${Date.now()}`, {
+        cache: "no-store",
+        headers: {
+          "Pragma": "no-cache",
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+        },
+      });
       if (!res.ok) {
         if (!silent) {
           setFetchError(true);
@@ -84,12 +90,15 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
     fetchBill();
   }, [fetchBill]);
 
-  // Auto-retry once after 2 seconds if first load fails (handles race condition
-  // where bill page is opened before the order transaction fully commits)
+  // Auto-retry with backoff if first load fails (handles race condition or transient network blips)
   useEffect(() => {
     if (fetchError && !bill) {
-      const retryTimeout = setTimeout(() => fetchBill(), 2000);
-      return () => clearTimeout(retryTimeout);
+      const t1 = setTimeout(() => fetchBill(true), 1200);
+      const t2 = setTimeout(() => fetchBill(false), 3000);
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+      };
     }
   }, [fetchError, bill, fetchBill]);
 

@@ -71,13 +71,21 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.
 };
 
 const STATUS_FLOW: Record<string, string[]> = {
-  PENDING: ["ACCEPTED", "PREPARING", "CANCELLED"],
-  ACCEPTED: ["PREPARING", "CANCELLED"],
-  PREPARING: ["READY", "CANCELLED"],
+  PENDING: ["ACCEPTED", "PREPARING", "READY", "CANCELLED"],
+  ACCEPTED: ["PREPARING", "READY", "SERVED", "COMPLETED", "CANCELLED"],
+  PREPARING: ["READY", "SERVED", "COMPLETED", "CANCELLED"],
   READY: ["SERVED", "COMPLETED", "CANCELLED"],
-  SERVED: ["COMPLETED"],
+  SERVED: ["COMPLETED", "CANCELLED"],
   COMPLETED: [],
   CANCELLED: [],
+};
+
+const PRIMARY_NEXT_STATUS: Record<string, { nextStatus: string; label: string }> = {
+  PENDING: { nextStatus: "ACCEPTED", label: "Accept" },
+  ACCEPTED: { nextStatus: "PREPARING", label: "Prepare" },
+  PREPARING: { nextStatus: "READY", label: "Ready" },
+  READY: { nextStatus: "SERVED", label: "Serve" },
+  SERVED: { nextStatus: "COMPLETED", label: "Complete" },
 };
 
 const STATUS_PRIORITY: Record<string, number> = {
@@ -94,7 +102,7 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [filterStatus, setFilterStatus] = useState("all");
+  const [filterStatus, setFilterStatus] = useState("active");
   const [sortBy, setSortBy] = useState<"activeFirst" | "newestFirst">("activeFirst");
   const [kdsMode, setKdsMode] = useState(false);
   const [manualModalOpen, setManualModalOpen] = useState(false);
@@ -248,6 +256,12 @@ export default function OrdersPage() {
     if (updatingOrderIds[id]) return;
     setUpdatingOrderIds((prev) => ({ ...prev, [id]: true }));
 
+    // Optimistically update order status in place so it reflects immediately without jump
+    const previousOrders = orders;
+    setOrders((prev) =>
+      prev.map((o) => (o.id === id ? { ...o, status } : o))
+    );
+
     try {
       const res = await fetch(`/api/orders/${id}`, {
         method: "PUT",
@@ -258,12 +272,14 @@ export default function OrdersPage() {
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: "Failed to update order" }));
         toast.error(data.error || `Failed to move order to ${status}`);
+        setOrders(previousOrders); // Rollback
         return;
       }
       toast.success(`Order moved to ${status.toLowerCase()}`);
       fetchOrders();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to update order");
+      setOrders(previousOrders); // Rollback
     } finally {
       setUpdatingOrderIds((prev) => {
         const next = { ...prev };
@@ -320,8 +336,18 @@ export default function OrdersPage() {
     });
   }
 
+  const activeOrdersCount = orders.filter(
+    (o) => o.status !== "COMPLETED" && o.status !== "CANCELLED"
+  ).length;
+
   const filteredOrders = orders
-    .filter((o) => filterStatus === "all" || o.status === filterStatus)
+    .filter((o) => {
+      if (filterStatus === "active") {
+        return o.status !== "COMPLETED" && o.status !== "CANCELLED";
+      }
+      if (filterStatus === "all") return true;
+      return o.status === filterStatus;
+    })
     .sort((a, b) => {
       if (sortBy === "activeFirst") {
         const pA = STATUS_PRIORITY[a.status] ?? 99;
@@ -330,10 +356,6 @@ export default function OrdersPage() {
       }
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
-
-  const activeOrdersCount = orders.filter(
-    (o) => o.status !== "COMPLETED" && o.status !== "CANCELLED"
-  ).length;
 
   const statusCounts = orders.reduce<Record<string, number>>((acc, o) => {
     acc[o.status] = (acc[o.status] || 0) + 1;
@@ -410,46 +432,62 @@ export default function OrdersPage() {
 
       {/* Filter Tabs */}
       <div className="flex gap-2 p-1.5 bg-card/80 border border-border/60 rounded-3xl shadow-sm overflow-x-auto no-scrollbar">
-        {["all", "PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED", "COMPLETED", "CANCELLED"].map((status) => {
-          const config = status === "all" ? null : STATUS_CONFIG[status];
-          const count = status === "all" ? orders.length : (statusCounts[status] || 0);
-          const isActive = filterStatus === status;
+        {[
+          { id: "active", label: "Active Orders", count: activeOrdersCount, isSpecial: true },
+          { id: "all", label: "All Orders", count: orders.length },
+          { id: "PENDING", label: "Pending", count: statusCounts["PENDING"] || 0 },
+          { id: "ACCEPTED", label: "Accepted", count: statusCounts["ACCEPTED"] || 0 },
+          { id: "PREPARING", label: "Preparing", count: statusCounts["PREPARING"] || 0 },
+          { id: "READY", label: "Ready", count: statusCounts["READY"] || 0 },
+          { id: "SERVED", label: "Served", count: statusCounts["SERVED"] || 0 },
+          { id: "COMPLETED", label: "Completed", count: statusCounts["COMPLETED"] || 0 },
+          { id: "CANCELLED", label: "Cancelled", count: statusCounts["CANCELLED"] || 0 },
+        ].map((tab) => {
+          const config = tab.id === "all" || tab.id === "active" ? null : STATUS_CONFIG[tab.id];
+          const isActive = filterStatus === tab.id;
 
           return (
             <button
-              key={status}
-              onClick={() => setFilterStatus(status)}
+              key={tab.id}
+              onClick={() => setFilterStatus(tab.id)}
               className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl px-3 sm:px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isActive
-                  ? config
+                  ? tab.id === "active"
+                    ? "bg-amber-500 text-white shadow-sm font-black border border-amber-600"
+                    : config
                     ? `${config.color} border shadow-sm`
                     : "bg-primary text-primary-foreground shadow-sm"
+                  : tab.id === "active" && activeOrdersCount > 0
+                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 font-bold"
                   : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
               }`}
             >
-              <span>{status === "all" ? "All" : config?.label}</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? "bg-background/40" : "bg-muted text-muted-foreground font-mono"}`}>
-                {count}
+              {tab.id === "active" && (
+                <Zap className={`size-3.5 ${activeOrdersCount > 0 ? "text-amber-400 fill-amber-400 animate-pulse" : ""}`} />
+              )}
+              <span>{tab.label}</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${isActive ? "bg-background/40" : "bg-muted text-muted-foreground"}`}>
+                {tab.count}
               </span>
             </button>
           );
         })}
       </div>
 
-      {/* Active Orders Banner in 'All' View */}
-      {filterStatus === "all" && sortBy === "activeFirst" && activeOrdersCount > 0 && (
+      {/* Active Orders Banner in 'active' or 'all' View */}
+      {(filterStatus === "active" || filterStatus === "all") && activeOrdersCount > 0 && (
         <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-medium">
           <div className="flex items-center gap-2.5">
-            <span className="relative flex h-2.5 w-2.5">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
             </span>
             <span>
-              <strong>{activeOrdersCount} Active {activeOrdersCount === 1 ? "Order" : "Orders"}</strong> requiring kitchen & service attention are prioritized at the top.
+              <strong>{activeOrdersCount} Live {activeOrdersCount === 1 ? "Order" : "Orders"}</strong> in kitchen & dining workflow. Orders remain visible in &ldquo;Active Orders&rdquo; as they progress.
             </span>
           </div>
           <span className="text-[11px] font-semibold text-amber-700/80 dark:text-amber-400/80 hidden sm:inline">
-            Table & Live Orders
+            Floor & KDS Sync
           </span>
         </div>
       )}
@@ -475,6 +513,8 @@ export default function OrdersPage() {
             const items = parseItems(order.items);
             const isExpanded = expandedId === order.id;
             const nextStatuses = STATUS_FLOW[order.status] || [];
+            const primaryNext = PRIMARY_NEXT_STATUS[order.status];
+            const isUpdatingThisOrder = Boolean(updatingOrderIds[order.id]);
 
             const isFirstResolvedOrder =
               filterStatus === "all" &&
@@ -499,39 +539,62 @@ export default function OrdersPage() {
                 <div
                   className="rounded-3xl border border-border/60 bg-card overflow-hidden shadow-sm hover:shadow-md transition-all"
                 >
-                  <button
+                  <div
                     onClick={() => setExpandedId(isExpanded ? null : order.id)}
-                    className="w-full flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-muted/30 transition-colors"
+                    className="w-full flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-muted/30 transition-colors cursor-pointer select-none"
                   >
-                  <div className={`flex size-10 shrink-0 items-center justify-center rounded-2xl border ${config.color}`}>
-                    <StatusIcon className="size-5" />
-                  </div>
+                    <div className={`flex size-10 shrink-0 items-center justify-center rounded-2xl border ${config.color}`}>
+                      <StatusIcon className="size-5" />
+                    </div>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-base font-bold font-mono text-foreground">#{order.orderNumber}</span>
-                      {order.tableNumber && (
-                        <span className="inline-flex items-center rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-[11px] font-bold text-primary">
-                          Table {order.tableNumber}
-                        </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-base font-bold font-mono text-foreground">#{order.orderNumber}</span>
+                        {order.tableNumber && (
+                          <span className="inline-flex items-center rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-[11px] font-bold text-primary">
+                            Table {order.tableNumber}
+                          </span>
+                        )}
+                        {order.customerName && (
+                          <span className="text-sm text-muted-foreground truncate font-medium">· {order.customerName}</span>
+                        )}
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-0.5">
+                        {formatDate(order.createdAt)} · {items.length} {items.length === 1 ? "item" : "items"}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                      {primaryNext && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleStatusUpdate(order.id, primaryNext.nextStatus);
+                          }}
+                          disabled={isUpdatingThisOrder}
+                          className={`h-8 sm:h-9 px-2.5 sm:px-3 text-xs font-bold rounded-xl border inline-flex items-center gap-1.5 shadow-xs transition-all ${
+                            STATUS_CONFIG[primaryNext.nextStatus]?.color || "bg-primary text-white"
+                          } hover:scale-105 active:scale-95 disabled:opacity-50`}
+                          title={`Quick advance to ${primaryNext.label}`}
+                        >
+                          {isUpdatingThisOrder ? (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          ) : (
+                            <span>{primaryNext.label}</span>
+                          )}
+                        </button>
                       )}
-                      {order.customerName && (
-                        <span className="text-sm text-muted-foreground truncate font-medium">· {order.customerName}</span>
+
+                      <span className="text-sm sm:text-base font-bold font-mono text-foreground">₹{order.grandTotal.toFixed(2)}</span>
+
+                      {isExpanded ? (
+                        <ChevronUp className="size-5 text-muted-foreground" />
+                      ) : (
+                        <ChevronDown className="size-5 text-muted-foreground" />
                       )}
                     </div>
-                    <div className="text-xs text-muted-foreground mt-0.5">
-                      {formatDate(order.createdAt)} · {items.length} {items.length === 1 ? "item" : "items"}
-                    </div>
                   </div>
-
-                  <span className="text-sm sm:text-base font-bold font-mono text-foreground shrink-0">₹{order.grandTotal.toFixed(2)}</span>
-
-                  {isExpanded ? (
-                    <ChevronUp className="size-5 text-muted-foreground shrink-0" />
-                  ) : (
-                    <ChevronDown className="size-5 text-muted-foreground shrink-0" />
-                  )}
-                </button>
 
                 {isExpanded && (
                   <div className="border-t border-border/60 px-3.5 sm:px-5 py-4 sm:py-5 space-y-4 bg-muted/20 animate-in fade-in duration-200">
@@ -643,7 +706,10 @@ export default function OrdersPage() {
                     {/* Action buttons */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       <button
-                        onClick={() => window.open(`/track/${order.trackingToken}`, "_blank")}
+                        onClick={() => {
+                          const target = order.trackingToken || order.id;
+                          window.open(`/track/${target}`, "_blank");
+                        }}
                         className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
                       >
                         <Link2 className="size-4" />
@@ -652,14 +718,30 @@ export default function OrdersPage() {
                       {order.bill && (
                         <>
                           <button
-                            onClick={() => window.open(`/api/bill/${order.bill!.token}/pdf`, "_blank")}
+                            onClick={() => {
+                              const token = order.bill?.token || order.id;
+                              window.open(`/bill/${token}`, "_blank");
+                            }}
+                            className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
+                          >
+                            <ReceiptText className="size-4" />
+                            <span>View Bill</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              const token = order.bill?.token || order.id;
+                              window.open(`/api/bill/${token}/pdf`, "_blank");
+                            }}
                             className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
                           >
                             <ReceiptText className="size-4" />
                             <span>PDF</span>
                           </button>
                           <button
-                            onClick={() => window.open(`/bill/${order.bill!.token}/print`, "_blank")}
+                            onClick={() => {
+                              const token = order.bill?.token || order.id;
+                              window.open(`/bill/${token}/print`, "_blank");
+                            }}
                             className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 active:scale-95 transition-all shadow-sm min-h-[44px]"
                           >
                             <Printer className="size-4" />

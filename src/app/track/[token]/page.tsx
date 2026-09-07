@@ -115,10 +115,23 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
   useEffect(() => {
     let isMounted = true;
 
+    let retryCount = 0;
+
     async function loadOrder(isPolling = false) {
       try {
-        const res = await fetch(`/api/track/${token}`, { cache: "no-store" });
+        const res = await fetch(`/api/track/${encodeURIComponent(token)}?_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: {
+            "Pragma": "no-cache",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+          },
+        });
         if (!res.ok) {
+          if (!isPolling && retryCount < 2) {
+            retryCount++;
+            setTimeout(() => loadOrder(false), 1200);
+            return;
+          }
           if (isMounted) setLoading(false);
           return;
         }

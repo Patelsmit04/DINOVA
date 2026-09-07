@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Loader2, Receipt, Clock, X, CheckCircle2, AlertCircle, Printer } from "lucide-react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import { Loader2, Receipt, Clock, X, CheckCircle2, AlertCircle, Printer, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 
@@ -27,6 +27,12 @@ export default function LiveTablesPage() {
   const [loading, setLoading] = useState(true);
   const [selectedBill, setSelectedBill] = useState<ActiveBill | null>(null);
   const [isMarkingPaid, setIsMarkingPaid] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const selectedBillRef = useRef<ActiveBill | null>(selectedBill);
+  useEffect(() => {
+    selectedBillRef.current = selectedBill;
+  }, [selectedBill]);
 
   function formatTimeAgo(dateString: string) {
     const diffMs = Date.now() - new Date(dateString).getTime();
@@ -38,16 +44,23 @@ export default function LiveTablesPage() {
     return `${Math.floor(diffHours / 24)} days`;
   }
 
-  async function fetchLiveTables() {
+  const fetchLiveTables = useCallback(async (silent = false) => {
     try {
-      const res = await fetch("/api/admin/live-tables");
+      const res = await fetch(`/api/admin/live-tables?_t=${Date.now()}`, {
+        cache: "no-store",
+        headers: {
+          "Pragma": "no-cache",
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+        },
+      });
       if (!res.ok) throw new Error("Failed to fetch");
       const json = await res.json();
       setData(json);
-      
+
       // Update selected bill if open
-      if (selectedBill) {
-        const updated = json.activeBills.find((b: ActiveBill) => b.id === selectedBill.id);
+      const currentSelected = selectedBillRef.current;
+      if (currentSelected) {
+        const updated = json.activeBills?.find((b: ActiveBill) => b.id === currentSelected.id);
         if (updated) {
           setSelectedBill(updated);
         } else {
@@ -56,17 +69,83 @@ export default function LiveTablesPage() {
         }
       }
     } catch (err) {
-      console.error(err);
+      if (!silent) console.error("Live tables fetch error:", err);
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
+  // Polling fallback + tab visibility / focus refresh
   useEffect(() => {
     fetchLiveTables();
-    const interval = setInterval(fetchLiveTables, 3000);
-    return () => clearInterval(interval);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+    // 3.5s background polling ensures freshness even if SSE drops
+    const interval = setInterval(() => fetchLiveTables(true), 3500);
+
+    const handleFocus = () => fetchLiveTables(true);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") fetchLiveTables(true);
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [fetchLiveTables]);
+
+  // Real-time SSE Stream listener for immediate table status/payment claim updates
+  useEffect(() => {
+    let eventSource: EventSource | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
+    function connectSSE() {
+      if (eventSource) {
+        try {
+          eventSource.close();
+        } catch {}
+      }
+
+      eventSource = new EventSource("/api/orders/stream");
+
+      eventSource.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          // Refresh instantly for order creations, status updates, or payment intents
+          if (
+            payload.type === "payment-intent-updated" ||
+            payload.type === "order-created" ||
+            payload.type === "order-status-updated"
+          ) {
+            fetchLiveTables(true);
+          }
+        } catch {
+          // General message fallback: refresh
+          fetchLiveTables(true);
+        }
+      };
+
+      eventSource.onerror = () => {
+        if (eventSource && eventSource.readyState === EventSource.CLOSED) {
+          reconnectTimer = setTimeout(connectSSE, 3000);
+        }
+      };
+    }
+
+    connectSSE();
+
+    return () => {
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      if (eventSource) {
+        try {
+          eventSource.close();
+        } catch {}
+      }
+    };
+  }, [fetchLiveTables]);
 
   async function handleMarkPaid() {
     if (!selectedBill) return;
@@ -108,10 +187,28 @@ export default function LiveTablesPage() {
 
   return (
     <div className="space-y-6 relative pb-20 lg:pb-0 min-h-[90vh]">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Live Tables</h1>
           <p className="text-muted-foreground text-sm">Real-time floor tracking. Yellow indicates a customer payment to verify.</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live Sync
+          </span>
+          <button
+            onClick={() => {
+              setIsRefreshing(true);
+              fetchLiveTables().finally(() => setIsRefreshing(false));
+            }}
+            disabled={isRefreshing}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border bg-card text-xs font-medium hover:bg-muted transition-colors disabled:opacity-50"
+            title="Manual refresh"
+          >
+            <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+            Refresh
+          </button>
         </div>
       </div>
 
