@@ -69,7 +69,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       data: {
         orderId: existing.id,
         shopId: existing.shopId,
+        fromStatus: existing.status,
         status: nextStatus,
+        actor: session.email ? "STAFF" : "SYSTEM",
         reason: body.reason ? String(body.reason) : null,
       },
     });

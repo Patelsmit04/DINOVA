@@ -6,7 +6,10 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get("dinova-session");
 
   if (pathname.startsWith("/superadmin")) {
-    const secret = process.env.DEV_SECRET_KEY?.trim() || "supersecret";
+    const secret = process.env.DEV_SECRET_KEY?.trim() || (process.env.NODE_ENV === "production" ? "" : "supersecret");
+    if (!secret) {
+      return new NextResponse("Superadmin passkey not configured in production environment.", { status: 503 });
+    }
     const keyParam = request.nextUrl.searchParams.get("key");
     const devSession = request.cookies.get("dinova-dev-session")?.value;
 

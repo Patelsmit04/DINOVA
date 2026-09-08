@@ -88,8 +88,14 @@ export async function GET(
     doc.text(`Payment Status: ${bill.paymentStatus}`, 50, doc.y + 45);
     doc.y += 65;
 
+    const discount = bill.discountValue && bill.discountType ? {
+      type: bill.discountType as "PERCENTAGE" | "FLAT",
+      value: bill.discountValue,
+      note: bill.discountNote,
+    } : null;
+
     // Consolidate items & calculate taxes via shared engine
-    const consolidated = consolidateOrders(bill.orders, bill.shop.taxes);
+    const consolidated = consolidateOrders(bill.orders, bill.shop.taxes, discount);
 
     // Table Headers
     const itemY = doc.y;
@@ -118,6 +124,15 @@ export async function GET(
     doc.text("Subtotal:", 300, doc.y, { width: 140, align: "right" });
     doc.text(`INR ${consolidated.subtotal.toFixed(2)}`, 460, doc.y, { width: 80, align: "right" });
     doc.y += 15;
+
+    if (consolidated.discountAmount > 0) {
+      const discountLabel = consolidated.discountType === "PERCENTAGE"
+        ? `Discount (${consolidated.discountValue}%):`
+        : "Discount:";
+      doc.text(discountLabel, 300, doc.y, { width: 140, align: "right" });
+      doc.text(`- INR ${consolidated.discountAmount.toFixed(2)}`, 460, doc.y, { width: 80, align: "right" });
+      doc.y += 15;
+    }
 
     consolidated.taxBreakdown.forEach((tax) => {
       doc.text(`${tax.name} (${tax.rate}):`, 300, doc.y, { width: 140, align: "right" });

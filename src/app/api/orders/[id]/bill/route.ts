@@ -64,6 +64,9 @@ export async function POST(
       ? Number(body.paidAmount)
       : billRecord.paidAmount;
   const nextNote = body.note ? String(body.note) : billRecord.note;
+  const nextDiscountType = body.discountType !== undefined ? (body.discountType ? String(body.discountType) : null) : billRecord.discountType;
+  const nextDiscountValue = body.discountValue !== undefined ? Number(body.discountValue) : billRecord.discountValue;
+  const nextDiscountNote = body.discountNote !== undefined ? (body.discountNote ? String(body.discountNote) : null) : billRecord.discountNote;
 
   const bill = await prisma.$transaction(async (tx) => {
     const updatedBill = await tx.bill.update({
@@ -72,6 +75,9 @@ export async function POST(
         paymentStatus: nextPaymentStatus,
         paymentMethod: nextPaymentMethod,
         paidAmount: nextPaidAmount,
+        discountType: nextDiscountType,
+        discountValue: nextDiscountValue,
+        discountNote: nextDiscountNote,
         note: nextNote,
       },
     });
@@ -83,7 +89,7 @@ export async function POST(
           billId: billId,
           status: { notIn: ["CANCELLED", "COMPLETED"] },
         },
-        select: { id: true, orderNumber: true, tableNumber: true, grandTotal: true },
+        select: { id: true, orderNumber: true, tableNumber: true, grandTotal: true, status: true },
       });
 
       if (openOrders.length > 0) {
@@ -99,7 +105,9 @@ export async function POST(
             data: {
               orderId: opOrder.id,
               shopId: session.shopId,
+              fromStatus: opOrder.status,
               status: "COMPLETED",
+              actor: session.email ? "STAFF" : "SYSTEM",
               reason: "Bill settled as PAID",
             },
           });

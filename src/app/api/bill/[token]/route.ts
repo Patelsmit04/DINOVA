@@ -149,13 +149,23 @@ export async function GET(
       return NextResponse.json({ error: "Bill not found" }, { status: 404 });
     }
 
-    const consolidated = consolidateOrders(bill.orders, bill.shop.taxes);
+    const discount = bill.discountValue && bill.discountType ? {
+      type: bill.discountType as "PERCENTAGE" | "FLAT",
+      value: bill.discountValue,
+      note: bill.discountNote,
+    } : null;
+
+    const consolidated = consolidateOrders(bill.orders, bill.shop.taxes, discount);
 
     const responseData = {
       ...bill,
       consolidated: {
         items: consolidated.items,
         subtotal: consolidated.subtotal,
+        discountType: consolidated.discountType,
+        discountValue: consolidated.discountValue,
+        discountAmount: consolidated.discountAmount,
+        taxableSubtotal: consolidated.taxableSubtotal,
         taxBreakdown: consolidated.taxBreakdown,
         grandTotal: consolidated.grandTotal,
       },

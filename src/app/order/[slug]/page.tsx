@@ -94,8 +94,10 @@ interface CartItem {
 }
 
 const FOOD_TYPE_COLORS: Record<string, string> = {
-  VEG: "text-green-600 dark:text-green-400",
-  NON_VEG: "text-red-600 dark:text-red-400",
+  VEG: "text-emerald-600 dark:text-emerald-400",
+  NON_VEG: "text-rose-600 dark:text-rose-400",
+  VEGAN: "text-green-500 dark:text-green-400",
+  EGG: "text-amber-500 dark:text-amber-400",
 };
 
 export default function OrderPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -109,6 +111,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const [showCart, setShowCart] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [dietaryFilter, setDietaryFilter] = useState<string>("ALL");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [customerForm, setCustomerForm] = useState({
     name: "",
@@ -703,6 +706,30 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             </div>
           </div>
         )}
+
+        {/* Dietary Filters */}
+        <div className="max-w-lg mx-auto px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {[
+            { id: "ALL", label: "All" },
+            { id: "VEG", label: "Veg", dot: "bg-emerald-500" },
+            { id: "NON_VEG", label: "Non-Veg", dot: "bg-rose-500" },
+            { id: "VEGAN", label: "Vegan", dot: "bg-green-500" },
+            { id: "EGG", label: "Egg", dot: "bg-amber-500" },
+          ].map((df) => (
+            <button
+              key={df.id}
+              onClick={() => setDietaryFilter(df.id)}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold transition-all shrink-0 ${
+                dietaryFilter === df.id
+                  ? "bg-foreground text-background shadow-xs font-bold"
+                  : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {df.dot && <span className={`size-2 rounded-full ${df.dot}`} />}
+              <span>{df.label}</span>
+            </button>
+          ))}
+        </div>
       </header>
 
       {/* Menu */}
@@ -767,10 +794,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         )}
 
         {shop.categories.map((cat) => {
-          const filteredProducts = cat.products.filter(p => 
-            p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-            (p.description && p.description.toLowerCase().includes(searchQuery.toLowerCase()))
-          );
+          const filteredProducts = cat.products.filter(p => {
+            const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+              (p.description && p.description.toLowerCase().includes(searchQuery.toLowerCase()));
+            if (!matchesSearch) return false;
+            if (dietaryFilter === "ALL") return true;
+            return p.foodType === dietaryFilter;
+          });
           
           if (filteredProducts.length === 0) return null;
 

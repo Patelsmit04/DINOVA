@@ -24,20 +24,31 @@ export interface TaxBreakdownItem {
   rate: string;
 }
 
+export interface DiscountInput {
+  type: "PERCENTAGE" | "FLAT";
+  value: number;
+  note?: string | null;
+}
+
 export interface BillCalculationResult {
   items: OrderItemInput[];
   subtotal: number;
+  discountType?: string | null;
+  discountValue?: number;
+  discountAmount: number;
+  taxableSubtotal: number;
   taxBreakdown: TaxBreakdownItem[];
   totalTax: number;
   grandTotal: number;
 }
 
 /**
- * Calculates authoritative subtotal, tax breakdown, and grand total for a list of items and applicable taxes.
+ * Calculates authoritative subtotal, discount, tax breakdown, and grand total for a list of items and applicable taxes.
  */
 export function calculateBillTotals(
   items: OrderItemInput[],
-  taxes: TaxRuleInput[]
+  taxes: TaxRuleInput[],
+  discount?: DiscountInput | null
 ): BillCalculationResult {
   const subtotal = items.reduce((sum, item) => {
     const itemTotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
@@ -46,6 +57,20 @@ export function calculateBillTotals(
 
   const roundedSubtotal = Math.round(subtotal * 100) / 100;
 
+  // Compute Discount
+  let discountAmount = 0;
+  if (discount && Number(discount.value) > 0) {
+    if (discount.type === "PERCENTAGE") {
+      discountAmount = Math.round(((roundedSubtotal * Number(discount.value)) / 100) * 100) / 100;
+    } else {
+      discountAmount = Math.round(Number(discount.value) * 100) / 100;
+    }
+    discountAmount = Math.min(roundedSubtotal, Math.max(0, discountAmount));
+  }
+
+  const taxableSubtotal = Math.max(0, Math.round((roundedSubtotal - discountAmount) * 100) / 100);
+  const discountRatio = roundedSubtotal > 0 ? (roundedSubtotal - discountAmount) / roundedSubtotal : 1;
+
   const enabledTaxes = taxes.filter((t) => t.isEnabled !== false);
 
   const taxBreakdown: TaxBreakdownItem[] = enabledTaxes
@@ -53,11 +78,12 @@ export function calculateBillTotals(
       let taxableAmount = 0;
 
       if (tax.appliesTo === "ENTIRE_BILL") {
-        taxableAmount = roundedSubtotal;
+        taxableAmount = taxableSubtotal;
       } else if (tax.appliesTo === "CATEGORY" && tax.categoryId) {
-        taxableAmount = items
+        const rawCatAmount = items
           .filter((i) => i.categoryId === tax.categoryId)
           .reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+        taxableAmount = Math.round(rawCatAmount * discountRatio * 100) / 100;
       }
 
       let amount = 0;
@@ -78,11 +104,15 @@ export function calculateBillTotals(
     .filter((t) => t.amount > 0);
 
   const totalTax = Math.round(taxBreakdown.reduce((sum, t) => sum + t.amount, 0) * 100) / 100;
-  const grandTotal = Math.round((roundedSubtotal + totalTax) * 100) / 100;
+  const grandTotal = Math.round((taxableSubtotal + totalTax) * 100) / 100;
 
   return {
     items,
     subtotal: roundedSubtotal,
+    discountType: discount?.type || null,
+    discountValue: discount ? Number(discount.value) : 0,
+    discountAmount,
+    taxableSubtotal,
     taxBreakdown,
     totalTax,
     grandTotal,
@@ -95,7 +125,8 @@ export function calculateBillTotals(
  */
 export function consolidateOrders(
   orders: Array<{ items: string | OrderItemInput[] }>,
-  taxes: TaxRuleInput[]
+  taxes: TaxRuleInput[],
+  discount?: DiscountInput | null
 ): BillCalculationResult {
   const consolidatedItems: OrderItemInput[] = [];
 
@@ -131,5 +162,5 @@ export function consolidateOrders(
     }
   }
 
-  return calculateBillTotals(consolidatedItems, taxes);
+  return calculateBillTotals(consolidatedItems, taxes, discount);
 }

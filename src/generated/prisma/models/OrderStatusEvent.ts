@@ -28,7 +28,9 @@ export type OrderStatusEventMinAggregateOutputType = {
   id: string | null
   orderId: string | null
   shopId: string | null
+  fromStatus: string | null
   status: string | null
+  actor: string | null
   reason: string | null
   createdAt: Date | null
 }
@@ -37,7 +39,9 @@ export type OrderStatusEventMaxAggregateOutputType = {
   id: string | null
   orderId: string | null
   shopId: string | null
+  fromStatus: string | null
   status: string | null
+  actor: string | null
   reason: string | null
   createdAt: Date | null
 }
@@ -46,7 +50,9 @@ export type OrderStatusEventCountAggregateOutputType = {
   id: number
   orderId: number
   shopId: number
+  fromStatus: number
   status: number
+  actor: number
   reason: number
   createdAt: number
   _all: number
@@ -57,7 +63,9 @@ export type OrderStatusEventMinAggregateInputType = {
   id?: true
   orderId?: true
   shopId?: true
+  fromStatus?: true
   status?: true
+  actor?: true
   reason?: true
   createdAt?: true
 }
@@ -66,7 +74,9 @@ export type OrderStatusEventMaxAggregateInputType = {
   id?: true
   orderId?: true
   shopId?: true
+  fromStatus?: true
   status?: true
+  actor?: true
   reason?: true
   createdAt?: true
 }
@@ -75,7 +85,9 @@ export type OrderStatusEventCountAggregateInputType = {
   id?: true
   orderId?: true
   shopId?: true
+  fromStatus?: true
   status?: true
+  actor?: true
   reason?: true
   createdAt?: true
   _all?: true
@@ -157,7 +169,9 @@ export type OrderStatusEventGroupByOutputType = {
   id: string
   orderId: string
   shopId: string
+  fromStatus: string | null
   status: string
+  actor: string
   reason: string | null
   createdAt: Date
   _count: OrderStatusEventCountAggregateOutputType | null
@@ -187,7 +201,9 @@ export type OrderStatusEventWhereInput = {
   id?: Prisma.StringFilter<"OrderStatusEvent"> | string
   orderId?: Prisma.StringFilter<"OrderStatusEvent"> | string
   shopId?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  fromStatus?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   status?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  actor?: Prisma.StringFilter<"OrderStatusEvent"> | string
   reason?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OrderStatusEvent"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -198,7 +214,9 @@ export type OrderStatusEventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  fromStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  actor?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
@@ -212,7 +230,9 @@ export type OrderStatusEventWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderStatusEventWhereInput | Prisma.OrderStatusEventWhereInput[]
   orderId?: Prisma.StringFilter<"OrderStatusEvent"> | string
   shopId?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  fromStatus?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   status?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  actor?: Prisma.StringFilter<"OrderStatusEvent"> | string
   reason?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OrderStatusEvent"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -223,7 +243,9 @@ export type OrderStatusEventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  fromStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  actor?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.OrderStatusEventCountOrderByAggregateInput
@@ -238,14 +260,18 @@ export type OrderStatusEventScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"OrderStatusEvent"> | string
   orderId?: Prisma.StringWithAggregatesFilter<"OrderStatusEvent"> | string
   shopId?: Prisma.StringWithAggregatesFilter<"OrderStatusEvent"> | string
+  fromStatus?: Prisma.StringNullableWithAggregatesFilter<"OrderStatusEvent"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"OrderStatusEvent"> | string
+  actor?: Prisma.StringWithAggregatesFilter<"OrderStatusEvent"> | string
   reason?: Prisma.StringNullableWithAggregatesFilter<"OrderStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OrderStatusEvent"> | Date | string
 }
 
 export type OrderStatusEventCreateInput = {
   id?: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutStatusEventsInput
@@ -256,14 +282,18 @@ export type OrderStatusEventUncheckedCreateInput = {
   id?: string
   orderId: string
   shopId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
 
 export type OrderStatusEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutStatusEventsNestedInput
@@ -274,7 +304,9 @@ export type OrderStatusEventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   shopId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -283,14 +315,18 @@ export type OrderStatusEventCreateManyInput = {
   id?: string
   orderId: string
   shopId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
 
 export type OrderStatusEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -299,7 +335,9 @@ export type OrderStatusEventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   shopId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -318,7 +356,9 @@ export type OrderStatusEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  fromStatus?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  actor?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -327,7 +367,9 @@ export type OrderStatusEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  fromStatus?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  actor?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -336,7 +378,9 @@ export type OrderStatusEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  fromStatus?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  actor?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -427,7 +471,9 @@ export type OrderStatusEventUncheckedUpdateManyWithoutOrderNestedInput = {
 
 export type OrderStatusEventCreateWithoutShopInput = {
   id?: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutStatusEventsInput
@@ -436,7 +482,9 @@ export type OrderStatusEventCreateWithoutShopInput = {
 export type OrderStatusEventUncheckedCreateWithoutShopInput = {
   id?: string
   orderId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
@@ -473,14 +521,18 @@ export type OrderStatusEventScalarWhereInput = {
   id?: Prisma.StringFilter<"OrderStatusEvent"> | string
   orderId?: Prisma.StringFilter<"OrderStatusEvent"> | string
   shopId?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  fromStatus?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   status?: Prisma.StringFilter<"OrderStatusEvent"> | string
+  actor?: Prisma.StringFilter<"OrderStatusEvent"> | string
   reason?: Prisma.StringNullableFilter<"OrderStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OrderStatusEvent"> | Date | string
 }
 
 export type OrderStatusEventCreateWithoutOrderInput = {
   id?: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
   shop: Prisma.ShopCreateNestedOneWithoutOrderStatusEventsInput
@@ -489,7 +541,9 @@ export type OrderStatusEventCreateWithoutOrderInput = {
 export type OrderStatusEventUncheckedCreateWithoutOrderInput = {
   id?: string
   shopId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
@@ -522,14 +576,18 @@ export type OrderStatusEventUpdateManyWithWhereWithoutOrderInput = {
 export type OrderStatusEventCreateManyShopInput = {
   id?: string
   orderId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
 
 export type OrderStatusEventUpdateWithoutShopInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutStatusEventsNestedInput
@@ -538,7 +596,9 @@ export type OrderStatusEventUpdateWithoutShopInput = {
 export type OrderStatusEventUncheckedUpdateWithoutShopInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -546,7 +606,9 @@ export type OrderStatusEventUncheckedUpdateWithoutShopInput = {
 export type OrderStatusEventUncheckedUpdateManyWithoutShopInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -554,14 +616,18 @@ export type OrderStatusEventUncheckedUpdateManyWithoutShopInput = {
 export type OrderStatusEventCreateManyOrderInput = {
   id?: string
   shopId: string
+  fromStatus?: string | null
   status: string
+  actor?: string
   reason?: string | null
   createdAt?: Date | string
 }
 
 export type OrderStatusEventUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shop?: Prisma.ShopUpdateOneRequiredWithoutOrderStatusEventsNestedInput
@@ -570,7 +636,9 @@ export type OrderStatusEventUpdateWithoutOrderInput = {
 export type OrderStatusEventUncheckedUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shopId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -578,7 +646,9 @@ export type OrderStatusEventUncheckedUpdateWithoutOrderInput = {
 export type OrderStatusEventUncheckedUpdateManyWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shopId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  actor?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -589,7 +659,9 @@ export type OrderStatusEventSelect<ExtArgs extends runtime.Types.Extensions.Inte
   id?: boolean
   orderId?: boolean
   shopId?: boolean
+  fromStatus?: boolean
   status?: boolean
+  actor?: boolean
   reason?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -600,7 +672,9 @@ export type OrderStatusEventSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   orderId?: boolean
   shopId?: boolean
+  fromStatus?: boolean
   status?: boolean
+  actor?: boolean
   reason?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -611,7 +685,9 @@ export type OrderStatusEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   orderId?: boolean
   shopId?: boolean
+  fromStatus?: boolean
   status?: boolean
+  actor?: boolean
   reason?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -622,12 +698,14 @@ export type OrderStatusEventSelectScalar = {
   id?: boolean
   orderId?: boolean
   shopId?: boolean
+  fromStatus?: boolean
   status?: boolean
+  actor?: boolean
   reason?: boolean
   createdAt?: boolean
 }
 
-export type OrderStatusEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "shopId" | "status" | "reason" | "createdAt", ExtArgs["result"]["orderStatusEvent"]>
+export type OrderStatusEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "shopId" | "fromStatus" | "status" | "actor" | "reason" | "createdAt", ExtArgs["result"]["orderStatusEvent"]>
 export type OrderStatusEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -651,7 +729,9 @@ export type $OrderStatusEventPayload<ExtArgs extends runtime.Types.Extensions.In
     id: string
     orderId: string
     shopId: string
+    fromStatus: string | null
     status: string
+    actor: string
     reason: string | null
     createdAt: Date
   }, ExtArgs["result"]["orderStatusEvent"]>
@@ -1082,7 +1162,9 @@ export interface OrderStatusEventFieldRefs {
   readonly id: Prisma.FieldRef<"OrderStatusEvent", 'String'>
   readonly orderId: Prisma.FieldRef<"OrderStatusEvent", 'String'>
   readonly shopId: Prisma.FieldRef<"OrderStatusEvent", 'String'>
+  readonly fromStatus: Prisma.FieldRef<"OrderStatusEvent", 'String'>
   readonly status: Prisma.FieldRef<"OrderStatusEvent", 'String'>
+  readonly actor: Prisma.FieldRef<"OrderStatusEvent", 'String'>
   readonly reason: Prisma.FieldRef<"OrderStatusEvent", 'String'>
   readonly createdAt: Prisma.FieldRef<"OrderStatusEvent", 'DateTime'>
 }

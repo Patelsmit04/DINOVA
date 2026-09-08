@@ -38,6 +38,8 @@ interface Product {
 const FOOD_TYPES = [
   { value: "VEG", label: "Veg", color: "text-emerald-600 dark:text-emerald-400" },
   { value: "NON_VEG", label: "Non-Veg", color: "text-rose-600 dark:text-rose-400" },
+  { value: "VEGAN", label: "Vegan (Plant-Based)", color: "text-green-500 dark:text-green-400" },
+  { value: "EGG", label: "Contains Egg", color: "text-amber-500 dark:text-amber-400" },
   { value: "NA", label: "N/A", color: "text-muted-foreground" },
 ];
 

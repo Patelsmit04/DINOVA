@@ -18,6 +18,10 @@ interface BillData {
   consolidated: {
     items: any[];
     subtotal: number;
+    discountType?: string | null;
+    discountValue?: number;
+    discountAmount?: number;
+    taxableSubtotal?: number;
     taxBreakdown: any[];
     grandTotal: number;
   };
@@ -340,6 +344,14 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
         {/* Totals */}
         <div className="space-y-1.5 text-sm p-1">
           <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span className="font-mono">₹{bill.consolidated.subtotal.toFixed(2)}</span></div>
+          {Boolean(bill.consolidated.discountAmount && bill.consolidated.discountAmount > 0) && (
+            <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+              <span>
+                Discount {bill.consolidated.discountType === "PERCENTAGE" ? `(${bill.consolidated.discountValue}%)` : ""}
+              </span>
+              <span className="font-mono">-₹{Number(bill.consolidated.discountAmount).toFixed(2)}</span>
+            </div>
+          )}
           {taxes.map((tax: { name: string; amount: number; rate: string }, idx: number) => (
             <div key={idx} className="flex justify-between text-muted-foreground"><span>{tax.name} ({tax.rate})</span><span className="font-mono">₹{tax.amount.toFixed(2)}</span></div>
           ))}

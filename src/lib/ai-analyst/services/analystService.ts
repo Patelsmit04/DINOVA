@@ -113,7 +113,10 @@ export async function runAnalysis(
   }
 
   // Step 6: Validate AI output
-  let { response: aiResponse, valid, repaired } = validateAIResponse(aiResult.content);
+  const validation = validateAIResponse(aiResult.content);
+  let aiResponse = validation.response;
+  let repaired = validation.repaired;
+  const valid = validation.valid;
 
   // Step 7: If validation failed, try repair
   if (!valid && !repaired) {

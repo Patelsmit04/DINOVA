@@ -28,10 +28,14 @@ export type AggregateBill = {
 
 export type BillAvgAggregateOutputType = {
   paidAmount: number | null
+  discountValue: number | null
+  discountAmount: number | null
 }
 
 export type BillSumAggregateOutputType = {
   paidAmount: number | null
+  discountValue: number | null
+  discountAmount: number | null
 }
 
 export type BillMinAggregateOutputType = {
@@ -42,6 +46,10 @@ export type BillMinAggregateOutputType = {
   paymentStatus: string | null
   paymentMethod: string | null
   paidAmount: number | null
+  discountType: string | null
+  discountValue: number | null
+  discountAmount: number | null
+  discountNote: string | null
   note: string | null
   token: string | null
   createdAt: Date | null
@@ -56,6 +64,10 @@ export type BillMaxAggregateOutputType = {
   paymentStatus: string | null
   paymentMethod: string | null
   paidAmount: number | null
+  discountType: string | null
+  discountValue: number | null
+  discountAmount: number | null
+  discountNote: string | null
   note: string | null
   token: string | null
   createdAt: Date | null
@@ -70,6 +82,10 @@ export type BillCountAggregateOutputType = {
   paymentStatus: number
   paymentMethod: number
   paidAmount: number
+  discountType: number
+  discountValue: number
+  discountAmount: number
+  discountNote: number
   note: number
   token: number
   createdAt: number
@@ -80,10 +96,14 @@ export type BillCountAggregateOutputType = {
 
 export type BillAvgAggregateInputType = {
   paidAmount?: true
+  discountValue?: true
+  discountAmount?: true
 }
 
 export type BillSumAggregateInputType = {
   paidAmount?: true
+  discountValue?: true
+  discountAmount?: true
 }
 
 export type BillMinAggregateInputType = {
@@ -94,6 +114,10 @@ export type BillMinAggregateInputType = {
   paymentStatus?: true
   paymentMethod?: true
   paidAmount?: true
+  discountType?: true
+  discountValue?: true
+  discountAmount?: true
+  discountNote?: true
   note?: true
   token?: true
   createdAt?: true
@@ -108,6 +132,10 @@ export type BillMaxAggregateInputType = {
   paymentStatus?: true
   paymentMethod?: true
   paidAmount?: true
+  discountType?: true
+  discountValue?: true
+  discountAmount?: true
+  discountNote?: true
   note?: true
   token?: true
   createdAt?: true
@@ -122,6 +150,10 @@ export type BillCountAggregateInputType = {
   paymentStatus?: true
   paymentMethod?: true
   paidAmount?: true
+  discountType?: true
+  discountValue?: true
+  discountAmount?: true
+  discountNote?: true
   note?: true
   token?: true
   createdAt?: true
@@ -223,6 +255,10 @@ export type BillGroupByOutputType = {
   paymentStatus: string
   paymentMethod: string | null
   paidAmount: number | null
+  discountType: string | null
+  discountValue: number | null
+  discountAmount: number | null
+  discountNote: string | null
   note: string | null
   token: string
   createdAt: Date
@@ -260,6 +296,10 @@ export type BillWhereInput = {
   paymentStatus?: Prisma.StringFilter<"Bill"> | string
   paymentMethod?: Prisma.StringNullableFilter<"Bill"> | string | null
   paidAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountType?: Prisma.StringNullableFilter<"Bill"> | string | null
+  discountValue?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountNote?: Prisma.StringNullableFilter<"Bill"> | string | null
   note?: Prisma.StringNullableFilter<"Bill"> | string | null
   token?: Prisma.StringFilter<"Bill"> | string
   createdAt?: Prisma.DateTimeFilter<"Bill"> | Date | string
@@ -276,6 +316,10 @@ export type BillOrderByWithRelationInput = {
   paymentStatus?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountType?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountValue?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountNote?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   token?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -296,6 +340,10 @@ export type BillWhereUniqueInput = Prisma.AtLeast<{
   paymentStatus?: Prisma.StringFilter<"Bill"> | string
   paymentMethod?: Prisma.StringNullableFilter<"Bill"> | string | null
   paidAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountType?: Prisma.StringNullableFilter<"Bill"> | string | null
+  discountValue?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountNote?: Prisma.StringNullableFilter<"Bill"> | string | null
   note?: Prisma.StringNullableFilter<"Bill"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Bill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bill"> | Date | string
@@ -311,6 +359,10 @@ export type BillOrderByWithAggregationInput = {
   paymentStatus?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountType?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountValue?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountNote?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   token?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -333,6 +385,10 @@ export type BillScalarWhereWithAggregatesInput = {
   paymentStatus?: Prisma.StringWithAggregatesFilter<"Bill"> | string
   paymentMethod?: Prisma.StringNullableWithAggregatesFilter<"Bill"> | string | null
   paidAmount?: Prisma.FloatNullableWithAggregatesFilter<"Bill"> | number | null
+  discountType?: Prisma.StringNullableWithAggregatesFilter<"Bill"> | string | null
+  discountValue?: Prisma.FloatNullableWithAggregatesFilter<"Bill"> | number | null
+  discountAmount?: Prisma.FloatNullableWithAggregatesFilter<"Bill"> | number | null
+  discountNote?: Prisma.StringNullableWithAggregatesFilter<"Bill"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Bill"> | string | null
   token?: Prisma.StringWithAggregatesFilter<"Bill"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bill"> | Date | string
@@ -346,6 +402,10 @@ export type BillCreateInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -362,6 +422,10 @@ export type BillUncheckedCreateInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -376,6 +440,10 @@ export type BillUpdateInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +460,10 @@ export type BillUncheckedUpdateInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,6 +479,10 @@ export type BillCreateManyInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -420,6 +496,10 @@ export type BillUpdateManyMutationInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -434,6 +514,10 @@ export type BillUncheckedUpdateManyInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -463,6 +547,10 @@ export type BillCountOrderByAggregateInput = {
   paymentStatus?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  discountType?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  discountNote?: Prisma.SortOrder
   note?: Prisma.SortOrder
   token?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -471,6 +559,8 @@ export type BillCountOrderByAggregateInput = {
 
 export type BillAvgOrderByAggregateInput = {
   paidAmount?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type BillMaxOrderByAggregateInput = {
@@ -481,6 +571,10 @@ export type BillMaxOrderByAggregateInput = {
   paymentStatus?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  discountType?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  discountNote?: Prisma.SortOrder
   note?: Prisma.SortOrder
   token?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -495,6 +589,10 @@ export type BillMinOrderByAggregateInput = {
   paymentStatus?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  discountType?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  discountNote?: Prisma.SortOrder
   note?: Prisma.SortOrder
   token?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -503,6 +601,8 @@ export type BillMinOrderByAggregateInput = {
 
 export type BillSumOrderByAggregateInput = {
   paidAmount?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type BillCreateNestedManyWithoutShopInput = {
@@ -570,6 +670,10 @@ export type BillCreateWithoutShopInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -584,6 +688,10 @@ export type BillUncheckedCreateWithoutShopInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -627,6 +735,10 @@ export type BillScalarWhereInput = {
   paymentStatus?: Prisma.StringFilter<"Bill"> | string
   paymentMethod?: Prisma.StringNullableFilter<"Bill"> | string | null
   paidAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountType?: Prisma.StringNullableFilter<"Bill"> | string | null
+  discountValue?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountAmount?: Prisma.FloatNullableFilter<"Bill"> | number | null
+  discountNote?: Prisma.StringNullableFilter<"Bill"> | string | null
   note?: Prisma.StringNullableFilter<"Bill"> | string | null
   token?: Prisma.StringFilter<"Bill"> | string
   createdAt?: Prisma.DateTimeFilter<"Bill"> | Date | string
@@ -640,6 +752,10 @@ export type BillCreateWithoutOrdersInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -655,6 +771,10 @@ export type BillUncheckedCreateWithoutOrdersInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -684,6 +804,10 @@ export type BillUpdateWithoutOrdersInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -699,6 +823,10 @@ export type BillUncheckedUpdateWithoutOrdersInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -712,6 +840,10 @@ export type BillCreateManyShopInput = {
   paymentStatus?: string
   paymentMethod?: string | null
   paidAmount?: number | null
+  discountType?: string | null
+  discountValue?: number | null
+  discountAmount?: number | null
+  discountNote?: string | null
   note?: string | null
   token?: string
   createdAt?: Date | string
@@ -725,6 +857,10 @@ export type BillUpdateWithoutShopInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -739,6 +875,10 @@ export type BillUncheckedUpdateWithoutShopInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -753,6 +893,10 @@ export type BillUncheckedUpdateManyWithoutShopInput = {
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discountNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   token?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -798,6 +942,10 @@ export type BillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   paymentStatus?: boolean
   paymentMethod?: boolean
   paidAmount?: boolean
+  discountType?: boolean
+  discountValue?: boolean
+  discountAmount?: boolean
+  discountNote?: boolean
   note?: boolean
   token?: boolean
   createdAt?: boolean
@@ -815,6 +963,10 @@ export type BillSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   paymentStatus?: boolean
   paymentMethod?: boolean
   paidAmount?: boolean
+  discountType?: boolean
+  discountValue?: boolean
+  discountAmount?: boolean
+  discountNote?: boolean
   note?: boolean
   token?: boolean
   createdAt?: boolean
@@ -830,6 +982,10 @@ export type BillSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   paymentStatus?: boolean
   paymentMethod?: boolean
   paidAmount?: boolean
+  discountType?: boolean
+  discountValue?: boolean
+  discountAmount?: boolean
+  discountNote?: boolean
   note?: boolean
   token?: boolean
   createdAt?: boolean
@@ -845,13 +1001,17 @@ export type BillSelectScalar = {
   paymentStatus?: boolean
   paymentMethod?: boolean
   paidAmount?: boolean
+  discountType?: boolean
+  discountValue?: boolean
+  discountAmount?: boolean
+  discountNote?: boolean
   note?: boolean
   token?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "billNumber" | "tableNumber" | "paymentStatus" | "paymentMethod" | "paidAmount" | "note" | "token" | "createdAt" | "updatedAt", ExtArgs["result"]["bill"]>
+export type BillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "billNumber" | "tableNumber" | "paymentStatus" | "paymentMethod" | "paidAmount" | "discountType" | "discountValue" | "discountAmount" | "discountNote" | "note" | "token" | "createdAt" | "updatedAt", ExtArgs["result"]["bill"]>
 export type BillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Bill$ordersArgs<ExtArgs>
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -878,6 +1038,10 @@ export type $BillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     paymentStatus: string
     paymentMethod: string | null
     paidAmount: number | null
+    discountType: string | null
+    discountValue: number | null
+    discountAmount: number | null
+    discountNote: string | null
     note: string | null
     token: string
     createdAt: Date
@@ -1314,6 +1478,10 @@ export interface BillFieldRefs {
   readonly paymentStatus: Prisma.FieldRef<"Bill", 'String'>
   readonly paymentMethod: Prisma.FieldRef<"Bill", 'String'>
   readonly paidAmount: Prisma.FieldRef<"Bill", 'Float'>
+  readonly discountType: Prisma.FieldRef<"Bill", 'String'>
+  readonly discountValue: Prisma.FieldRef<"Bill", 'Float'>
+  readonly discountAmount: Prisma.FieldRef<"Bill", 'Float'>
+  readonly discountNote: Prisma.FieldRef<"Bill", 'String'>
   readonly note: Prisma.FieldRef<"Bill", 'String'>
   readonly token: Prisma.FieldRef<"Bill", 'String'>
   readonly createdAt: Prisma.FieldRef<"Bill", 'DateTime'>

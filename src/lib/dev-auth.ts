@@ -1,10 +1,16 @@
 import { cookies } from "next/headers";
-import { getSession } from "@/lib/auth";
 
 const DEV_COOKIE = "dinova-dev-session";
 
 export function getDevSecret(): string {
-  return process.env.DEV_SECRET_KEY?.trim() || "supersecret";
+  const secret = process.env.DEV_SECRET_KEY?.trim();
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("[SECURITY CRITICAL] DEV_SECRET_KEY environment variable is required in production mode.");
+    }
+    return "supersecret";
+  }
+  return secret;
 }
 
 export async function hasDevSession(): Promise<boolean> {

@@ -358,6 +358,10 @@ export const BillScalarFieldEnum = {
   paymentStatus: 'paymentStatus',
   paymentMethod: 'paymentMethod',
   paidAmount: 'paidAmount',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  discountAmount: 'discountAmount',
+  discountNote: 'discountNote',
   note: 'note',
   token: 'token',
   createdAt: 'createdAt',
@@ -371,7 +375,9 @@ export const OrderStatusEventScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
   shopId: 'shopId',
+  fromStatus: 'fromStatus',
   status: 'status',
+  actor: 'actor',
   reason: 'reason',
   createdAt: 'createdAt'
 } as const

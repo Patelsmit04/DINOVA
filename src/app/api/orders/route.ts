@@ -243,7 +243,9 @@ export async function POST(request: Request) {
         data: {
           orderId: created.id,
           shopId: shop.id,
+          fromStatus: null,
           status: "PENDING",
+          actor: "CUSTOMER",
         },
       });
 

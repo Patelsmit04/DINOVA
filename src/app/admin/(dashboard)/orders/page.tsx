@@ -22,6 +22,11 @@ import {
   Check,
   Zap,
   ArrowUpDown,
+  Maximize2,
+  Minimize2,
+  Volume2,
+  VolumeX,
+  ArrowRight,
 } from "lucide-react";
 import { ManualOrderModal } from "@/components/admin/manual-order-modal";
 
@@ -105,6 +110,8 @@ export default function OrdersPage() {
   const [filterStatus, setFilterStatus] = useState("all");
   const [sortBy, setSortBy] = useState<"newestFirst" | "activeFirst">("newestFirst");
   const [kdsMode, setKdsMode] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const [updatingOrderIds, setUpdatingOrderIds] = useState<Record<string, boolean>>({});
 
@@ -164,6 +171,28 @@ export default function OrdersPage() {
   }, [fetchOrders]);
 
   useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", handleFsChange);
+    return () => document.removeEventListener("fullscreenchange", handleFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        setIsFullscreen(true);
+      } else {
+        await document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    } catch {
+      // Best-effort fallback
+    }
+  };
+
+  useEffect(() => {
     let eventSource: EventSource | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -218,7 +247,7 @@ export default function OrdersPage() {
 
   async function notifyNewOrder(orderNumber: number) {
     try {
-      if (typeof window === "undefined") return;
+      if (typeof window === "undefined" || !soundEnabled) return;
 
       // 1. Play crystal-clear two-tone kitchen bell chime
       try {
@@ -435,16 +464,47 @@ export default function OrdersPage() {
             <span>Create Manual Order</span>
           </button>
           <button
-            onClick={() => setKdsMode((v) => !v)}
+            onClick={() => {
+              setKdsMode((v) => !v);
+              if (!kdsMode) {
+                // Default to active kitchen view when opening KDS
+                setFilterStatus("active");
+              }
+            }}
             className={`inline-flex h-11 items-center gap-2 rounded-2xl border border-border/60 px-4 text-sm font-bold transition-all ${
               kdsMode
-                ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                ? "bg-primary text-primary-foreground border-primary shadow-md"
                 : "bg-card hover:bg-muted text-foreground"
             }`}
           >
             <ChefHat className="size-4" />
             <span>{kdsMode ? "Exit KDS" : "KDS Mode"}</span>
           </button>
+
+          {kdsMode && (
+            <>
+              <button
+                onClick={toggleFullscreen}
+                className="inline-flex h-11 items-center gap-1.5 rounded-2xl border border-border/60 bg-card px-3 text-xs font-bold hover:bg-muted transition-all"
+                title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+              >
+                {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+                <span className="hidden sm:inline">{isFullscreen ? "Windowed" : "Fullscreen"}</span>
+              </button>
+              <button
+                onClick={() => setSoundEnabled((v) => !v)}
+                className={`inline-flex h-11 items-center gap-1.5 rounded-2xl border px-3 text-xs font-bold transition-all ${
+                  soundEnabled
+                    ? "bg-amber-500/10 border-amber-500/30 text-amber-600"
+                    : "bg-muted text-muted-foreground border-border/60"
+                }`}
+                title={soundEnabled ? "Mute kitchen bell" : "Unmute kitchen bell"}
+              >
+                {soundEnabled ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+                <span className="hidden sm:inline">{soundEnabled ? "Sound ON" : "Muted"}</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -529,10 +589,17 @@ export default function OrdersPage() {
             const config = STATUS_CONFIG[order.status];
             const StatusIcon = config.icon;
             const items = parseItems(order.items);
-            const isExpanded = expandedId === order.id;
+            const isExpanded = kdsMode || expandedId === order.id;
             const nextStatuses = STATUS_FLOW[order.status] || [];
             const primaryNext = PRIMARY_NEXT_STATUS[order.status];
             const isUpdatingThisOrder = Boolean(updatingOrderIds[order.id]);
+
+            const elapsedMins = Math.floor((Date.now() - new Date(order.createdAt).getTime()) / 60000);
+            const timerColor = elapsedMins < 10
+              ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+              : elapsedMins < 20
+              ? "bg-amber-500/10 text-amber-600 border-amber-500/20"
+              : "bg-rose-500/15 text-rose-600 border-rose-500/30 animate-pulse font-bold";
 
             const isFirstResolvedOrder =
               filterStatus === "all" &&
@@ -573,6 +640,10 @@ export default function OrdersPage() {
                             Table {order.tableNumber}
                           </span>
                         )}
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-mono font-bold ${timerColor}`}>
+                          <Clock className="size-3" />
+                          <span>{elapsedMins < 1 ? "Just now" : `${elapsedMins}m`}</span>
+                        </span>
                         {order.customerName && (
                           <span className="text-sm text-muted-foreground truncate font-medium">· {order.customerName}</span>
                         )}
@@ -718,6 +789,32 @@ export default function OrdersPage() {
                             </div>
                           </div>
                         )}
+                      </div>
+                    )}
+
+                    {/* KDS Station Quick Bump */}
+                    {kdsMode && primaryNext && (
+                      <div className="pt-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleStatusUpdate(order.id, primaryNext.nextStatus);
+                          }}
+                          disabled={isUpdatingThisOrder}
+                          className={`w-full h-12 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all ${
+                            STATUS_CONFIG[primaryNext.nextStatus]?.color || "bg-primary text-white"
+                          } hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50`}
+                        >
+                          {isUpdatingThisOrder ? (
+                            <Loader2 className="size-4 animate-spin" />
+                          ) : (
+                            <>
+                              <span>BUMP TO {primaryNext.label}</span>
+                              <ArrowRight className="size-4" />
+                            </>
+                          )}
+                        </button>
                       </div>
                     )}
 

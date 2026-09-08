@@ -188,6 +188,15 @@ export default function ThermalPrintPage({ params }: { params: Promise<{ token: 
             <span>₹{subtotal.toFixed(2)}</span>
           </div>
           
+          {bill.consolidated?.discountAmount > 0 && (
+            <div className="flex justify-between font-medium">
+              <span>
+                Discount {bill.consolidated?.discountType === "PERCENTAGE" ? `(${bill.consolidated?.discountValue}%)` : ""}
+              </span>
+              <span>-₹{Number(bill.consolidated.discountAmount).toFixed(2)}</span>
+            </div>
+          )}
+
           {taxes.map((tax: any, i: number) => (
             <div key={i} className="flex justify-between text-[10px] text-slate-800">
               <span>{tax.name} ({tax.rate})</span>

@@ -15,6 +15,22 @@ export async function POST(request: Request) {
       );
     }
 
+    // Throttling: Enforce 60-second cooldown between requests per email
+    const oneMinuteAgo = new Date(Date.now() - 60 * 1000);
+    const recentOtp = await prisma.customerOtp.findFirst({
+      where: {
+        email,
+        createdAt: { gte: oneMinuteAgo },
+      },
+    });
+
+    if (recentOtp) {
+      return NextResponse.json(
+        { error: "Please wait 60 seconds before requesting another verification code." },
+        { status: 429 }
+      );
+    }
+
     // Generate a 6-digit random OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
