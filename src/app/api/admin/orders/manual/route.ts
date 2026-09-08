@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
+import { emitShopOrderEvent } from "@/lib/order-events";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function POST(request: Request) {
   try {
@@ -165,6 +169,16 @@ export async function POST(request: Request) {
       });
 
       return createdOrder;
+    });
+
+    emitShopOrderEvent(session.shopId, {
+      type: "order-created",
+      orderId: result.id,
+      orderNumber: result.orderNumber,
+      status: result.status,
+      tableNumber: result.tableNumber,
+      createdAt: result.createdAt,
+      grandTotal: result.grandTotal,
     });
 
     return NextResponse.json(result);

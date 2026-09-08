@@ -112,9 +112,10 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
     }
   }
 
+  const [retryAttempt, setRetryAttempt] = useState(0);
+
   useEffect(() => {
     let isMounted = true;
-
     let retryCount = 0;
 
     async function loadOrder(isPolling = false) {
@@ -127,12 +128,15 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
           },
         });
         if (!res.ok) {
-          if (!isPolling && retryCount < 2) {
+          if (!isPolling && retryCount < 4) {
             retryCount++;
-            setTimeout(() => loadOrder(false), 1200);
+            setRetryAttempt(retryCount);
+            setTimeout(() => {
+              if (isMounted) loadOrder(false);
+            }, 1200 * retryCount);
             return;
           }
-          if (isMounted) setLoading(false);
+          if (isMounted && !isPolling) setLoading(false);
           return;
         }
         const data: TrackOrder = await res.json();
@@ -158,7 +162,7 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
     // Initial fetch
     loadOrder(false);
 
-    // 3.5s Live auto-polling
+    // 3.5s Live auto-polling keeps trying even if initial request raced database commit
     const interval = setInterval(() => {
       loadOrder(true);
     }, 3500);
@@ -189,7 +193,9 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
       <div className="min-h-screen flex items-center justify-center bg-muted/20">
         <div className="text-center space-y-3">
           <Loader2 className="size-8 animate-spin text-primary mx-auto" />
-          <p className="text-xs text-muted-foreground font-medium">Connecting to live tracking...</p>
+          <p className="text-xs text-muted-foreground font-medium">
+            {retryAttempt > 0 ? `Locating your live order... (Attempt ${retryAttempt}/4)` : "Connecting to live tracking..."}
+          </p>
         </div>
       </div>
     );
@@ -198,10 +204,28 @@ export default function TrackPage({ params }: { params: Promise<{ token: string 
   if (!order) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 bg-muted/20 text-center">
-        <div className="max-w-sm rounded-2xl border bg-card p-6 space-y-2 shadow-sm">
-          <XCircle className="size-8 text-destructive mx-auto" />
-          <h2 className="font-bold text-base">Order Not Found</h2>
-          <p className="text-xs text-muted-foreground">This tracking link is invalid or expired.</p>
+        <div className="max-w-sm rounded-3xl border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
+          <div className="size-12 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
+            <XCircle className="size-6" />
+          </div>
+          <div>
+            <h2 className="font-bold text-base text-foreground">Order Not Found</h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              We couldn&apos;t locate this order yet. If it was placed just a moment ago, please tap Retry.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 pt-2">
+            <button
+              onClick={() => {
+                setLoading(true);
+                window.location.reload();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 transition-all shadow-sm active:scale-95"
+            >
+              <Radio className="size-4 animate-pulse" />
+              <span>Retry Tracking</span>
+            </button>
+          </div>
         </div>
       </div>
     );

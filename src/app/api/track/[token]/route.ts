@@ -14,10 +14,31 @@ export async function GET(
     return NextResponse.json({ error: "Missing or invalid tracking token" }, { status: 400 });
   }
 
-  const cleanToken = token.trim();
-  const orderNum = parseInt(cleanToken);
+  const cleanToken = decodeURIComponent(token).trim();
+  const isStrictNum = /^\d+$/.test(cleanToken);
+  const orderNum = isStrictNum ? parseInt(cleanToken, 10) : NaN;
 
-  const order = await prisma.order.findFirst({
+  const includeConfig = {
+    shop: {
+      select: {
+        businessName: true,
+        logoUrl: true,
+      },
+    },
+    statusEvents: {
+      orderBy: { createdAt: "asc" as const },
+    },
+    bill: {
+      select: {
+        token: true,
+        paymentStatus: true,
+        billNumber: true,
+      },
+    },
+  };
+
+  // 1. Direct Order resolution by trackingToken, id, orderNumber, or bill attributes
+  let order = await prisma.order.findFirst({
     where: {
       OR: [
         { trackingToken: cleanToken },
@@ -26,27 +47,36 @@ export async function GET(
         { bill: { token: cleanToken } },
         { bill: { id: cleanToken } },
         { bill: { billNumber: cleanToken } },
+        { bill: { billNumber: cleanToken.toUpperCase() } },
+        { bill: { billNumber: cleanToken.toLowerCase() } },
       ],
     },
     orderBy: { createdAt: "desc" },
-    include: {
-      shop: {
-        select: {
-          businessName: true,
-          logoUrl: true,
-        },
-      },
-      statusEvents: {
-        orderBy: { createdAt: "asc" },
-      },
-      bill: {
-        select: {
-          token: true,
-          paymentStatus: true,
-        },
-      },
-    },
+    include: includeConfig,
   });
+
+  // 2. Fallback: Check if cleanToken refers to a Table Number with active live order
+  if (!order) {
+    const rawDigits = cleanToken.replace(/[^0-9]/g, "");
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    order = await prisma.order.findFirst({
+      where: {
+        createdAt: { gte: oneDayAgo },
+        OR: [
+          { tableNumber: cleanToken },
+          ...(rawDigits
+            ? [
+                { tableNumber: rawDigits },
+                { tableNumber: `Table ${rawDigits}` },
+                { tableNumber: `table ${rawDigits}` },
+              ]
+            : []),
+        ],
+      },
+      orderBy: { createdAt: "desc" },
+      include: includeConfig,
+    });
+  }
 
   if (!order) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -54,8 +84,9 @@ export async function GET(
 
   return NextResponse.json(order, {
     headers: {
-      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
       Pragma: "no-cache",
+      Expires: "0",
     },
   });
 }

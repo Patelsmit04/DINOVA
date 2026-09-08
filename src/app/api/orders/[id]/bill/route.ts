@@ -4,6 +4,9 @@ import { getSession } from "@/lib/auth";
 import { sendWhatsAppMessage } from "@/lib/whatsapp";
 import { emitShopOrderEvent } from "@/lib/order-events";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -35,12 +38,24 @@ export async function POST(
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
-  if (!order.bill) {
-    // Should never happen with new session logic, but just in case
-    return NextResponse.json({ error: "Bill not linked to order" }, { status: 400 });
+  let billRecord = order.bill;
+  if (!billRecord) {
+    const existingCount = await prisma.bill.count({ where: { shopId: session.shopId } });
+    const billNumber = `DIN-${String(existingCount + 1).padStart(5, "0")}`;
+    billRecord = await prisma.bill.create({
+      data: {
+        shopId: session.shopId,
+        billNumber,
+        tableNumber: order.tableNumber,
+        paymentStatus: "UNPAID",
+      },
+    });
+    await prisma.order.update({
+      where: { id: order.id },
+      data: { billId: billRecord.id },
+    });
   }
 
-  const billRecord = order.bill;
   const billId = billRecord.id;
   const nextPaymentStatus = body.paymentStatus ? String(body.paymentStatus) : billRecord.paymentStatus;
   const nextPaymentMethod = body.paymentMethod ? String(body.paymentMethod) : billRecord.paymentMethod;

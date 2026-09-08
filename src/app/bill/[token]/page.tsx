@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { use } from "react";
-import { Download, Loader2, BellRing, Smartphone, Copy, Check, ExternalLink, Clock, RefreshCw, XCircle, CheckCircle2, Printer } from "lucide-react";
+import { Download, Loader2, BellRing, Smartphone, Copy, Check, ExternalLink, Clock, RefreshCw, XCircle, CheckCircle2, Printer, Receipt } from "lucide-react";
 import { toast } from "sonner";
 
 interface BillData {
@@ -58,6 +58,7 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
   const [sendingPayment, setSendingPayment] = useState(false);
   const [callingStaff, setCallingStaff] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   const fetchBill = useCallback(async (silent = false) => {
     try {
@@ -71,36 +72,47 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
       if (!res.ok) {
         if (!silent) {
           setFetchError(true);
-          setLoading(false);
         }
-        return;
+        return false;
       }
       const data = await res.json();
       setBill(data);
       setFetchError(false);
+      return true;
     } catch (e) {
       console.error(e);
       if (!silent) setFetchError(true);
+      return false;
     } finally {
       if (!silent) setLoading(false);
     }
   }, [token]);
 
   useEffect(() => {
-    fetchBill();
-  }, [fetchBill]);
+    let isMounted = true;
+    let attempts = 0;
 
-  // Auto-retry with backoff if first load fails (handles race condition or transient network blips)
-  useEffect(() => {
-    if (fetchError && !bill) {
-      const t1 = setTimeout(() => fetchBill(true), 1200);
-      const t2 = setTimeout(() => fetchBill(false), 3000);
-      return () => {
-        clearTimeout(t1);
-        clearTimeout(t2);
-      };
+    async function initialLoad() {
+      const success = await fetchBill(false);
+      if (!success && attempts < 4 && isMounted) {
+        attempts++;
+        setRetryCount(attempts);
+        setTimeout(initialLoad, 1200 * attempts);
+      }
     }
-  }, [fetchError, bill, fetchBill]);
+
+    initialLoad();
+
+    // Background keep-alive poll every 3.5s ensures bill loads when created
+    const pollInterval = setInterval(() => {
+      fetchBill(true);
+    }, 3500);
+
+    return () => {
+      isMounted = false;
+      clearInterval(pollInterval);
+    };
+  }, [fetchBill]);
 
   // Auto-poll bill status every 3s if pending verification
   useEffect(() => {
@@ -197,26 +209,46 @@ export default function BillPage({ params }: { params: Promise<{ token: string }
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      <div className="min-h-screen flex items-center justify-center bg-muted/20">
+        <div className="text-center space-y-3">
+          <Loader2 className="size-8 animate-spin text-primary mx-auto" />
+          <p className="text-xs text-muted-foreground font-medium">
+            {retryCount > 0 ? `Preparing your bill details... (Attempt ${retryCount}/4)` : "Loading bill invoice..."}
+          </p>
+        </div>
       </div>
     );
   }
 
   if (!bill) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-4 gap-3">
-        <XCircle className="size-8 text-muted-foreground/60" />
-        <p className="text-sm font-medium text-foreground">
-          {fetchError ? "Could not load bill. Please check your connection." : "Bill not found."}
-        </p>
-        <button
-          onClick={() => { setLoading(true); setFetchError(false); fetchBill(); }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors shadow-sm"
-        >
-          <RefreshCw className="size-3.5" />
-          Retry
-        </button>
+      <div className="min-h-screen flex items-center justify-center px-4 bg-muted/20 text-center">
+        <div className="max-w-sm rounded-3xl border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
+          <div className="size-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+            <Receipt className="size-6" />
+          </div>
+          <div>
+            <h2 className="font-bold text-base text-foreground">Bill Not Found Yet</h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              {fetchError
+                ? "We couldn't load your bill invoice just yet. If you recently placed an order, please tap Retry."
+                : "No active bill found for this token."}
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 pt-2">
+            <button
+              onClick={() => {
+                setLoading(true);
+                setFetchError(false);
+                fetchBill(false);
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 transition-all shadow-sm active:scale-95"
+            >
+              <RefreshCw className="size-3.5" />
+              <span>Retry Bill</span>
+            </button>
+          </div>
+        </div>
       </div>
     );
   }

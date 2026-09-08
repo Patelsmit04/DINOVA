@@ -19,7 +19,10 @@ interface ActiveBill {
 
 interface LiveTablesData {
   numberOfTables: number;
+  configuredNumberOfTables?: number;
+  extraTables?: string[];
   activeBills: ActiveBill[];
+  timestamp?: number;
 }
 
 export default function LiveTablesPage() {
@@ -79,8 +82,8 @@ export default function LiveTablesPage() {
   useEffect(() => {
     fetchLiveTables();
 
-    // 3.5s background polling ensures freshness even if SSE drops
-    const interval = setInterval(() => fetchLiveTables(true), 3500);
+    // 2.5s rapid background polling ensures real-time freshness regardless of network/SSE drops
+    const interval = setInterval(() => fetchLiveTables(true), 2500);
 
     const handleFocus = () => fetchLiveTables(true);
     const handleVisibilityChange = () => {
@@ -101,8 +104,10 @@ export default function LiveTablesPage() {
   useEffect(() => {
     let eventSource: EventSource | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let isCleanedUp = false;
 
     function connectSSE() {
+      if (isCleanedUp) return;
       if (eventSource) {
         try {
           eventSource.close();
@@ -129,8 +134,14 @@ export default function LiveTablesPage() {
       };
 
       eventSource.onerror = () => {
-        if (eventSource && eventSource.readyState === EventSource.CLOSED) {
-          reconnectTimer = setTimeout(connectSSE, 3000);
+        try {
+          eventSource?.close();
+        } catch {}
+        if (!isCleanedUp && !reconnectTimer) {
+          reconnectTimer = setTimeout(() => {
+            reconnectTimer = null;
+            connectSSE();
+          }, 2000);
         }
       };
     }
@@ -138,6 +149,7 @@ export default function LiveTablesPage() {
     connectSSE();
 
     return () => {
+      isCleanedUp = true;
       if (reconnectTimer) clearTimeout(reconnectTimer);
       if (eventSource) {
         try {
@@ -183,7 +195,12 @@ export default function LiveTablesPage() {
     return digits || val.trim().toLowerCase();
   }
 
-  const tablesArray = Array.from({ length: data.numberOfTables }, (_, i) => String(i + 1));
+  const numericCount = Math.max(data.numberOfTables || 0, 1);
+  const numericTablesArray = Array.from({ length: numericCount }, (_, i) => String(i + 1));
+  const extraTablesArray = (data.extraTables || []).filter(
+    (t) => !numericTablesArray.some((n) => normalizeTableNum(n) === normalizeTableNum(t))
+  );
+  const tablesArray = [...numericTablesArray, ...extraTablesArray];
 
   return (
     <div className="space-y-6 relative pb-20 lg:pb-0 min-h-[90vh]">

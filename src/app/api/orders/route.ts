@@ -7,6 +7,7 @@ import { sendWhatsAppMessage } from "@/lib/whatsapp";
 import { calculateBillTotals, OrderItemInput } from "@/lib/billing-calc";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   const session = await getSession();

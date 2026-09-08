@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable react-hooks/set-state-in-effect */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { toast } from "sonner";
 import {
   Loader2,
@@ -102,22 +102,37 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [filterStatus, setFilterStatus] = useState("active");
-  const [sortBy, setSortBy] = useState<"activeFirst" | "newestFirst">("activeFirst");
+  const [filterStatus, setFilterStatus] = useState("all");
+  const [sortBy, setSortBy] = useState<"newestFirst" | "activeFirst">("newestFirst");
   const [kdsMode, setKdsMode] = useState(false);
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const [updatingOrderIds, setUpdatingOrderIds] = useState<Record<string, boolean>>({});
+
+  const recentlyUpdatedRef = useRef<Record<string, { status: string; timestamp: number }>>({});
 
   const fetchOrders = useCallback(async () => {
     try {
       const res = await fetch(`/api/orders?_t=${Date.now()}`, {
         cache: "no-store",
-        headers: { "Pragma": "no-cache" },
+        headers: {
+          "Pragma": "no-cache",
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+        },
       });
       if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
       if (Array.isArray(data)) {
-        setOrders(data);
+        const now = Date.now();
+        setOrders(
+          data.map((serverOrder: Order) => {
+            const recent = recentlyUpdatedRef.current[serverOrder.id];
+            // Protect optimistic status for 6 seconds against any server read replica latency
+            if (recent && now - recent.timestamp < 6000) {
+              return { ...serverOrder, status: recent.status };
+            }
+            return serverOrder;
+          })
+        );
       }
     } catch {
       // Best-effort silent refresh
@@ -255,6 +270,7 @@ export default function OrdersPage() {
   async function handleStatusUpdate(id: string, status: string) {
     if (updatingOrderIds[id]) return;
     setUpdatingOrderIds((prev) => ({ ...prev, [id]: true }));
+    recentlyUpdatedRef.current[id] = { status, timestamp: Date.now() };
 
     // Optimistically update order status in place so it reflects immediately without jump
     const previousOrders = orders;
@@ -272,6 +288,7 @@ export default function OrdersPage() {
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: "Failed to update order" }));
         toast.error(data.error || `Failed to move order to ${status}`);
+        delete recentlyUpdatedRef.current[id];
         setOrders(previousOrders); // Rollback
         return;
       }
@@ -279,6 +296,7 @@ export default function OrdersPage() {
       fetchOrders();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to update order");
+      delete recentlyUpdatedRef.current[id];
       setOrders(previousOrders); // Rollback
     } finally {
       setUpdatingOrderIds((prev) => {
@@ -433,8 +451,8 @@ export default function OrdersPage() {
       {/* Filter Tabs */}
       <div className="flex gap-2 p-1.5 bg-card/80 border border-border/60 rounded-3xl shadow-sm overflow-x-auto no-scrollbar">
         {[
-          { id: "active", label: "Active Orders", count: activeOrdersCount, isSpecial: true },
           { id: "all", label: "All Orders", count: orders.length },
+          { id: "active", label: "Active Orders", count: activeOrdersCount, isSpecial: true },
           { id: "PENDING", label: "Pending", count: statusCounts["PENDING"] || 0 },
           { id: "ACCEPTED", label: "Accepted", count: statusCounts["ACCEPTED"] || 0 },
           { id: "PREPARING", label: "Preparing", count: statusCounts["PREPARING"] || 0 },
@@ -715,40 +733,36 @@ export default function OrdersPage() {
                         <Link2 className="size-4" />
                         <span>Track</span>
                       </button>
-                      {order.bill && (
-                        <>
-                          <button
-                            onClick={() => {
-                              const token = order.bill?.token || order.id;
-                              window.open(`/bill/${token}`, "_blank");
-                            }}
-                            className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
-                          >
-                            <ReceiptText className="size-4" />
-                            <span>View Bill</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              const token = order.bill?.token || order.id;
-                              window.open(`/api/bill/${token}/pdf`, "_blank");
-                            }}
-                            className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
-                          >
-                            <ReceiptText className="size-4" />
-                            <span>PDF</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              const token = order.bill?.token || order.id;
-                              window.open(`/bill/${token}/print`, "_blank");
-                            }}
-                            className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 active:scale-95 transition-all shadow-sm min-h-[44px]"
-                          >
-                            <Printer className="size-4" />
-                            <span>Print</span>
-                          </button>
-                        </>
-                      )}
+                      <button
+                        onClick={() => {
+                          const token = order.bill?.token || order.trackingToken || order.id;
+                          window.open(`/bill/${token}`, "_blank");
+                        }}
+                        className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
+                      >
+                        <ReceiptText className="size-4" />
+                        <span>View Bill</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          const token = order.bill?.token || order.trackingToken || order.id;
+                          window.open(`/api/bill/${token}/pdf`, "_blank");
+                        }}
+                        className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"
+                      >
+                        <ReceiptText className="size-4" />
+                        <span>PDF</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          const token = order.bill?.token || order.trackingToken || order.id;
+                          window.open(`/bill/${token}/print`, "_blank");
+                        }}
+                        className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 active:scale-95 transition-all shadow-sm min-h-[44px]"
+                      >
+                        <Printer className="size-4" />
+                        <span>Print</span>
+                      </button>
                       <button
                         onClick={() => notifyNewOrder(order.orderNumber)}
                         className="h-10 inline-flex items-center gap-1.5 rounded-xl px-4 text-xs font-semibold border border-border/60 bg-card hover:bg-muted active:scale-95 transition-all shadow-sm min-h-[44px]"

@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -49,22 +52,31 @@ export async function GET(request: Request) {
     const isPaid = activeBill.paymentStatus === "PAID";
     const grandTotal = activeBill.orders.reduce((sum, order) => sum + order.grandTotal, 0);
 
-    return NextResponse.json({
-      billToken: activeBill.token,
-      billNumber: activeBill.billNumber,
-      grandTotal,
-      paymentStatus: activeBill.paymentStatus,
-      isPaid,
-      orderCount: activeBill.orders.length,
-      orders: activeBill.orders.map((o) => ({
-        token: o.trackingToken,
+    return NextResponse.json(
+      {
         billToken: activeBill.token,
-        orderNumber: o.orderNumber,
-        date: o.createdAt,
-        items: JSON.parse(o.items || "[]"),
-        grandTotal: o.grandTotal,
-      })),
-    });
+        billNumber: activeBill.billNumber,
+        grandTotal,
+        paymentStatus: activeBill.paymentStatus,
+        isPaid,
+        orderCount: activeBill.orders.length,
+        orders: activeBill.orders.map((o) => ({
+          token: o.trackingToken,
+          billToken: activeBill.token,
+          orderNumber: o.orderNumber,
+          date: o.createdAt,
+          items: JSON.parse(o.items || "[]"),
+          grandTotal: o.grandTotal,
+        })),
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          Pragma: "no-cache",
+          Expires: "0",
+        },
+      }
+    );
   } catch (error) {
     console.error("Fetch session error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

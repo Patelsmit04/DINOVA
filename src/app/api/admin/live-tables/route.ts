@@ -103,10 +103,25 @@ export async function GET() {
 
     const uniqueBills = Array.from(tableMap.values());
 
+    // Automatically expand table grid if any active order/bill is on a higher table number
+    const activeNums = uniqueBills
+      .map((b) => parseInt(String(b.tableNumber).replace(/[^0-9]/g, ""), 10))
+      .filter((n) => !isNaN(n) && n > 0);
+    const maxActiveTable = activeNums.length > 0 ? Math.max(...activeNums) : 0;
+    const effectiveNumberOfTables = Math.max(shop.numberOfTables || 0, maxActiveTable);
+
+    // Also collect any non-numeric active tables (e.g. "Takeaway", "Patio", "Bar")
+    const nonNumericTables = uniqueBills
+      .map((b) => String(b.tableNumber || "").trim())
+      .filter((t) => t && !/^\d+$/.test(t.replace(/[^0-9]/g, "")) && !/^(table\s*\d+)$/i.test(t));
+
     return NextResponse.json(
       {
-        numberOfTables: shop.numberOfTables,
+        numberOfTables: effectiveNumberOfTables,
+        configuredNumberOfTables: shop.numberOfTables,
+        extraTables: Array.from(new Set(nonNumericTables)),
         activeBills: uniqueBills,
+        timestamp: Date.now(),
       },
       {
         headers: {

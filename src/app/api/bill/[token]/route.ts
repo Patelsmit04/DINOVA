@@ -16,7 +16,9 @@ export async function GET(
       return NextResponse.json({ error: "Invalid bill token" }, { status: 400 });
     }
 
-    const cleanToken = token.trim();
+    const cleanToken = decodeURIComponent(token).trim();
+    const isStrictNum = /^\d+$/.test(cleanToken);
+    const orderNum = isStrictNum ? parseInt(cleanToken, 10) : NaN;
 
     const shopSelect = {
       slug: true,
@@ -29,24 +31,38 @@ export async function GET(
       taxes: true,
     };
 
+    // 1. Direct Bill lookup across token, id, billNumber, or connected order
     let bill = await prisma.bill.findFirst({
       where: {
         OR: [
           { token: cleanToken },
           { id: cleanToken },
           { billNumber: cleanToken },
-          { orders: { some: { OR: [{ id: cleanToken }, { trackingToken: cleanToken }] } } },
+          { billNumber: cleanToken.toUpperCase() },
+          { billNumber: cleanToken.toLowerCase() },
+          {
+            orders: {
+              some: {
+                OR: [
+                  { id: cleanToken },
+                  { trackingToken: cleanToken },
+                  ...(isNaN(orderNum) ? [] : [{ orderNumber: orderNum }]),
+                ],
+              },
+            },
+          },
         ],
       },
       include: {
-        orders: true,
+        orders: {
+          orderBy: { createdAt: "asc" },
+        },
         shop: { select: shopSelect },
       },
     });
 
-    // Fallback: If not found directly on Bill, check if cleanToken matches an existing Order
+    // 2. Fallback: Lookup by Order identifier and retrieve or attach to its Bill
     if (!bill) {
-      const orderNum = parseInt(cleanToken);
       const matchingOrder = await prisma.order.findFirst({
         where: {
           OR: [
@@ -55,6 +71,7 @@ export async function GET(
             ...(isNaN(orderNum) ? [] : [{ orderNumber: orderNum }]),
           ],
         },
+        orderBy: { createdAt: "desc" },
       });
 
       if (matchingOrder) {
@@ -62,16 +79,22 @@ export async function GET(
           bill = await prisma.bill.findUnique({
             where: { id: matchingOrder.billId },
             include: {
-              orders: true,
+              orders: {
+                orderBy: { createdAt: "asc" },
+              },
               shop: { select: shopSelect },
             },
           });
-        } else {
-          // On-demand create a bill for this lone order so preview bill always succeeds
+        }
+
+        if (!bill) {
+          // On-demand create a bill for this order so preview bill always succeeds
+          const existingCount = await prisma.bill.count({ where: { shopId: matchingOrder.shopId } });
+          const billNumber = `DIN-${String(existingCount + 1).padStart(5, "0")}`;
           const newBill = await prisma.bill.create({
             data: {
               shopId: matchingOrder.shopId,
-              billNumber: `B-${matchingOrder.orderNumber}`,
+              billNumber,
               tableNumber: matchingOrder.tableNumber,
               paymentStatus: "UNPAID",
             },
@@ -83,12 +106,43 @@ export async function GET(
           bill = await prisma.bill.findUnique({
             where: { id: newBill.id },
             include: {
-              orders: true,
+              orders: {
+                orderBy: { createdAt: "asc" },
+              },
               shop: { select: shopSelect },
             },
           });
         }
       }
+    }
+
+    // 3. Fallback: Check if cleanToken refers to a Table Number with an open bill
+    if (!bill) {
+      const rawDigits = cleanToken.replace(/[^0-9]/g, "");
+      const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      bill = await prisma.bill.findFirst({
+        where: {
+          createdAt: { gte: oneDayAgo },
+          paymentStatus: { not: "PAID" },
+          OR: [
+            { tableNumber: cleanToken },
+            ...(rawDigits
+              ? [
+                  { tableNumber: rawDigits },
+                  { tableNumber: `Table ${rawDigits}` },
+                  { tableNumber: `table ${rawDigits}` },
+                ]
+              : []),
+          ],
+        },
+        orderBy: { createdAt: "desc" },
+        include: {
+          orders: {
+            orderBy: { createdAt: "asc" },
+          },
+          shop: { select: shopSelect },
+        },
+      });
     }
 
     if (!bill) {
@@ -109,8 +163,9 @@ export async function GET(
 
     return NextResponse.json(responseData, {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
         Pragma: "no-cache",
+        Expires: "0",
       },
     });
   } catch (error) {
