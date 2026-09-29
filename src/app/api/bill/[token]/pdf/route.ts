@@ -51,12 +51,15 @@ export async function GET(
             doc.image(logoPath, (595 - 60) / 2, 40, { width: 60 });
             doc.y = 110;
           }
-        } else if (bill.shop.logoUrl.startsWith("http")) {
-          const res = await fetch(bill.shop.logoUrl);
-          if (res.ok) {
-            const logoBuffer = Buffer.from(await res.arrayBuffer());
-            doc.image(logoBuffer, (595 - 60) / 2, 40, { width: 60 });
-            doc.y = 110;
+        } else if (bill.shop.logoUrl.startsWith("http://") || bill.shop.logoUrl.startsWith("https://")) {
+          if (isSafePublicImageUrl(bill.shop.logoUrl)) {
+            const res = await fetch(bill.shop.logoUrl, { signal: AbortSignal.timeout(3000) });
+            const contentType = res.headers.get("content-type") || "";
+            if (res.ok && contentType.startsWith("image/")) {
+              const logoBuffer = Buffer.from(await res.arrayBuffer());
+              doc.image(logoBuffer, (595 - 60) / 2, 40, { width: 60 });
+              doc.y = 110;
+            }
           }
         }
       } catch (e) {
@@ -168,7 +171,40 @@ export async function GET(
       // Finalize
       doc.end();
     });
-  } catch (error: any) {
-    return new NextResponse("Error: " + (error?.message || String(error)), { status: 500 });
+  } catch (error) {
+    console.error("PDF generation error:", error);
+    return new NextResponse("Failed to generate PDF invoice", { status: 500 });
+  }
+}
+
+function isSafePublicImageUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return false;
+    }
+    const host = parsed.hostname.toLowerCase();
+    // Block loopback, localhost, and link-local cloud metadata
+    if (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host === "169.254.169.254" ||
+      host.endsWith(".local") ||
+      host.endsWith(".internal")
+    ) {
+      return false;
+    }
+    // Block private RFC-1918 subnets
+    if (
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
   }
 }

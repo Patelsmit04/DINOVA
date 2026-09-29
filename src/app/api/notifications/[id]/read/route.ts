@@ -23,7 +23,7 @@ export async function PUT(
       return NextResponse.json({ success: true });
     }
 
-    const notification = await prisma.notification.update({
+    const result = await prisma.notification.updateMany({
       where: {
         id,
         shopId: session.shopId,
@@ -33,7 +33,11 @@ export async function PUT(
       },
     });
 
-    return NextResponse.json(notification);
+    if (result.count === 0) {
+      return NextResponse.json({ error: "Notification not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Update notification error:", error);
     return NextResponse.json({ error: "Internal error" }, { status: 500 });

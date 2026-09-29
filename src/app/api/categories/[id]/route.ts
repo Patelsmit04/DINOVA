@@ -9,9 +9,24 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const body = await request.json();
 
+  const data: { name?: string; sortOrder?: number; isVisible?: boolean } = {};
+  if (body.name !== undefined) {
+    const trimmed = String(body.name).trim();
+    if (!trimmed) return NextResponse.json({ error: "Category name cannot be empty" }, { status: 400 });
+    data.name = trimmed;
+  }
+  if (body.sortOrder !== undefined) {
+    const num = Number(body.sortOrder);
+    if (isNaN(num)) return NextResponse.json({ error: "Invalid sortOrder" }, { status: 400 });
+    data.sortOrder = num;
+  }
+  if (body.isVisible !== undefined) {
+    data.isVisible = Boolean(body.isVisible);
+  }
+
   const category = await prisma.category.updateMany({
     where: { id, shopId: session.shopId },
-    data: body,
+    data,
   });
 
   if (category.count === 0) return NextResponse.json({ error: "Not found" }, { status: 404 });

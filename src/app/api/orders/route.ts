@@ -43,14 +43,20 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { shopSlug, customerName, customerPhone, tableNumber, deliveryAddress, notes, items } = body;
+    const { shopSlug, shopId, customerName, customerPhone, tableNumber, deliveryAddress, notes, items, clientRequestId, billToken: clientBillToken } = body;
 
-    if (!shopSlug || !items || !Array.isArray(items) || items.length === 0) {
-      return NextResponse.json({ error: "Missing required fields or empty items" }, { status: 400 });
+    const identifier = shopSlug || shopId;
+    if (!identifier || !items || !Array.isArray(items) || items.length === 0) {
+      return NextResponse.json({ success: false, error: "Missing required fields or empty items" }, { status: 400 });
     }
 
-    const shop = await prisma.shop.findUnique({
-      where: { slug: shopSlug },
+    const shop = await prisma.shop.findFirst({
+      where: {
+        OR: [
+          { slug: identifier },
+          { id: identifier },
+        ],
+      },
       select: {
         id: true,
         businessName: true,
@@ -72,19 +78,19 @@ export async function POST(request: Request) {
     });
 
     if (!shop) {
-      return NextResponse.json({ error: "Shop not found" }, { status: 404 });
+      return NextResponse.json({ success: false, error: "Shop not found" }, { status: 404 });
     }
 
     if (shop.isSuspended) {
       return NextResponse.json(
-        { error: "Restaurant account is suspended" },
+        { success: false, error: "Restaurant account is suspended" },
         { status: 403 }
       );
     }
 
     if (!isSubscriptionUsable(shop.subscription)) {
       return NextResponse.json(
-        { error: "Subscription expired. Please renew to continue receiving orders." },
+        { success: false, error: "Subscription expired. Please renew to continue receiving orders." },
         { status: 402 }
       );
     }
@@ -105,6 +111,7 @@ export async function POST(request: Request) {
       if (monthlyCount >= planLimit.maxOrdersPerMonth) {
         return NextResponse.json(
           {
+            success: false,
             error: `Monthly order limit reached (${planLimit.maxOrdersPerMonth}). Upgrade your plan to continue.`,
           },
           { status: 403 }
@@ -149,15 +156,15 @@ export async function POST(request: Request) {
     const calculated = calculateBillTotals(verifiedItems, shop.taxes);
     const itemsJson = JSON.stringify(verifiedItems);
 
-    // Rapid duplicate submission guard (4 second window)
-    const fourSecondsAgo = new Date(Date.now() - 4000);
+    // Rapid duplicate submission guard (5 second window)
+    const fiveSecondsAgo = new Date(Date.now() - 5000);
     const recentDuplicate = await prisma.order.findFirst({
       where: {
         shopId: shop.id,
         tableNumber: tableNumber || null,
         customerPhone: customerPhone || null,
         items: itemsJson,
-        createdAt: { gte: fourSecondsAgo },
+        createdAt: { gte: fiveSecondsAgo },
       },
       include: {
         bill: { select: { token: true } },
@@ -167,10 +174,18 @@ export async function POST(request: Request) {
     if (recentDuplicate) {
       return NextResponse.json({
         success: true,
+        saved: true,
         orderId: recentDuplicate.id,
         orderNumber: recentDuplicate.orderNumber,
         trackingToken: recentDuplicate.trackingToken,
         billToken: recentDuplicate.bill?.token || null,
+        order: {
+          id: recentDuplicate.id,
+          orderNumber: recentDuplicate.orderNumber,
+          trackingToken: recentDuplicate.trackingToken,
+          subtotal: recentDuplicate.subtotal,
+          grandTotal: recentDuplicate.grandTotal,
+        },
         idempotent: true,
       });
     }
@@ -182,9 +197,22 @@ export async function POST(request: Request) {
         select: { orderNumber: true },
       });
 
-      // 1. Determine the Bill to attach to (consolidate table orders under same active bill within 2.5 hr window)
+      // 1. Determine the Bill to attach to
       let activeBill = null;
-      if (tableNumber) {
+
+      // 1a. If client passed explicit billToken from active dining session, verify and reuse
+      if (clientBillToken) {
+        activeBill = await tx.bill.findFirst({
+          where: {
+            shopId: shop.id,
+            token: clientBillToken,
+            paymentStatus: { not: "PAID" },
+          },
+        });
+      }
+
+      // 1b. If no explicit billToken, find active UNPAID bill for this table within 2.5 hr window
+      if (!activeBill && tableNumber) {
         const rawDigits = String(tableNumber).replace(/[^0-9]/g, "");
         const twoAndHalfHoursAgo = new Date(Date.now() - 2.5 * 60 * 60 * 1000);
         activeBill = await tx.bill.findFirst({
@@ -231,7 +259,7 @@ export async function POST(request: Request) {
           tableNumber: tableNumber || null,
           deliveryAddress: deliveryAddress || null,
           notes: notes || null,
-          items: JSON.stringify(verifiedItems),
+          items: itemsJson,
           subtotal: calculated.subtotal,
           taxBreakdown: calculated.taxBreakdown.length > 0 ? JSON.stringify(calculated.taxBreakdown) : null,
           grandTotal: calculated.grandTotal,
@@ -246,6 +274,7 @@ export async function POST(request: Request) {
           fromStatus: null,
           status: "PENDING",
           actor: "CUSTOMER",
+          reason: "Order placed by diner",
         },
       });
 
@@ -268,7 +297,7 @@ export async function POST(request: Request) {
     if (customerPhone) {
       const origin = new URL(request.url).origin;
       const trackingUrl = `${origin}/track/${order.trackingToken}`;
-      const msg = `\u{1F6D2} *Order Received \u2014 ${shop.businessName}*\n\nYour order #${order.orderNumber} has been received!\nTotal: ₹${order.grandTotal.toFixed(2)}\n\n\u{1F4CD} Track your order status live here:\n${trackingUrl}`;
+      const msg = `🛒 *Order Received — ${shop.businessName}*\n\nYour order #${order.orderNumber} has been received!\nTotal: ₹${order.grandTotal.toFixed(2)}\n\n📍 Track your order status live here:\n${trackingUrl}`;
       void sendWhatsAppMessage(customerPhone, msg);
     }
 
@@ -280,11 +309,18 @@ export async function POST(request: Request) {
         orderNumber: order.orderNumber,
         trackingToken: order.trackingToken,
         billToken,
+        order: {
+          id: order.id,
+          orderNumber: order.orderNumber,
+          trackingToken: order.trackingToken,
+          subtotal: order.subtotal,
+          grandTotal: order.grandTotal,
+        },
       },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Order creation error:", error);
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+    console.error("[Order Creation Error]:", error);
+    return NextResponse.json({ success: false, error: "Something went wrong creating order" }, { status: 500 });
   }
 }

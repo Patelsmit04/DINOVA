@@ -116,37 +116,8 @@ export async function GET(
       }
     }
 
-    // 3. Fallback: Check if cleanToken refers to a Table Number with an open bill
     if (!bill) {
-      const rawDigits = cleanToken.replace(/[^0-9]/g, "");
-      const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-      bill = await prisma.bill.findFirst({
-        where: {
-          createdAt: { gte: oneDayAgo },
-          paymentStatus: { not: "PAID" },
-          OR: [
-            { tableNumber: cleanToken },
-            ...(rawDigits
-              ? [
-                  { tableNumber: rawDigits },
-                  { tableNumber: `Table ${rawDigits}` },
-                  { tableNumber: `table ${rawDigits}` },
-                ]
-              : []),
-          ],
-        },
-        orderBy: { createdAt: "desc" },
-        include: {
-          orders: {
-            orderBy: { createdAt: "asc" },
-          },
-          shop: { select: shopSelect },
-        },
-      });
-    }
-
-    if (!bill) {
-      return NextResponse.json({ error: "Bill not found" }, { status: 404 });
+      return NextResponse.json({ success: false, error: "Bill not found" }, { status: 404 });
     }
 
     const discount = bill.discountValue && bill.discountType ? {

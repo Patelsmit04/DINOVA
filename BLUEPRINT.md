@@ -1,17 +1,17 @@
 # DINOVA — Complete System Architecture & Operational Blueprint
 
 > **System Designation**: Production-Grade Multi-Tenant Restaurant OS & Growth Intelligence Platform  
-> **Core Tech Stack**: Next.js 16 (App Router / Turbopack), React 19, TypeScript, Prisma ORM, SQLite/PostgreSQL, Tailwind CSS, Lucide Icons, Web Audio API, Server-Sent Events (SSE).
+> **Core Tech Stack**: Next.js 16 (App Router / Turbopack), React 19, TypeScript, Prisma ORM, SQLite / PostgreSQL, Tailwind CSS, Lucide Icons, Web Audio API, Server-Sent Events (SSE).
 
 ---
 
 ## 1. High-Level System Architecture & Operating Principles
 
-DINOVA is an end-to-end digital operating system for dining establishments, cafes, bars, and cloud kitchens. The platform unifies:
-1. **Zero-App Customer Experience**: Instant digital menu access via QR codes, live table dining sessions, WhatsApp and direct ordering, live visual order status tracking, and multi-rail UPI/digital bill settlement.
-2. **Real-Time Admin Operations**: Kitchen Display System (KDS), interactive floor plan and live table sync, instant menu catalog management, discount/tax engines, and thermal receipt generation.
-3. **AI Analyst Intelligence**: Autonomous sales analytics, cross-sell item pairing algorithms, price elasticity simulation, revenue run-rate forecasting, and natural language executive consulting powered by OpenRouter & Hugging Face.
-4. **Superadmin Multi-Tenant Governance**: Restaurant provisioning, subscription lifecycle management, usage enforcement, and platform-wide monitoring.
+DINOVA is a modern, full-stack digital operating system designed for dining establishments, cafes, bars, and cloud kitchens. The platform unifies:
+1. **Zero-App Customer Experience**: Instant digital menu access via QR codes, live table dining sessions, multi-round ordering, live visual order status tracking, and multi-rail UPI/digital bill settlement with 0% gateway commission.
+2. **Real-Time Admin Operations**: Kitchen Display System (KDS) with synthesized audio chimes, interactive floor plan and live table synchronization, instant menu catalog management with image pipelines, dynamic discount/tax engines, and hardware thermal receipt generation (80mm/58mm).
+3. **AI Analyst Intelligence**: Autonomous sales analytics, cross-sell item pairing algorithms (Apriori basket analysis), price elasticity simulation, revenue run-rate forecasting, and natural language executive consulting powered by OpenRouter & Hugging Face.
+4. **Superadmin Multi-Tenant Governance**: Restaurant tenant provisioning, subscription lifecycle management (Starter ₹149, Pro ₹249, Enterprise ₹299), usage quota enforcement, and disaster recovery backup/restore tools.
 
 ```mermaid
 graph TD
@@ -45,7 +45,7 @@ graph TD
 | Route | Page Name | Primary Purpose & Key Features |
 | :--- | :--- | :--- |
 | `/` | Landing Page | Brand showcase, live product demos, feature highlights, pricing plans, and call-to-action to register. |
-| `/welcome` | Merchant Welcome Guide | Multi-screen operational introduction explaining QR table catalog, live order management, analytics, and billing. |
+| `/welcome` | Merchant Visual Walkthrough | Ultra-premium 8-chapter interactive product showcase: live smartphone menu simulator, KDS workstation preview, UPI settlement card, thermal receipt toggle (80mm/58mm), 4-min onboarding checklist, interactive ROI savings calculator, transparent subscription tiers, and FAQ accordion. |
 | `/get-started` | Rapid Setup Wizard | Interactive 4-step setup checklist wizard (Shop Profile, First Category, First Product, QR Code & Launch). |
 | `/login` | Staff / Admin Sign In | Secure email & password authentication with "Remember Me" and password recovery. |
 | `/login/forgot-password` | Password Recovery | Reset link dispatch via email with secure token-based verification. |
@@ -58,9 +58,9 @@ graph TD
 ### 2.2 Customer Pages (Zero Install / PWA Ready)
 | Route | Page Name | Primary Purpose & Key Features |
 | :--- | :--- | :--- |
-| `/[slug]` or `/order/[slug]` | Digital Menu & Ordering | Responsive mobile-first menu, table detection (`?table=X`), search, veg/non-veg filter, cart drawer, checkout modal, customer notes, active bill session bar, repeat order button, call staff trigger. |
-| `/track/[token]` | Live Order Tracker | Real-time visual progress stepper (Pending → Accepted → Preparing → Ready → Served → Completed), live sound chimes on progress, direct invoice link, dynamic table info. |
-| `/bill/[token]` | Bill & Settlement | Itemized breakdown of all orders for the table, tax breakdown, discount details, UPI deep-links (GPay, PhonePe, Paytm, BHIM, CRED), copy UPI ID, payment confirmation request, staff alert. |
+| `/[slug]` or `/order/[slug]` | Digital Menu & Ordering | Responsive mobile-first menu, table detection (`?table=X`), search, veg/non-veg dietary filters, cart drawer, checkout modal, customer notes, active bill session bar, repeat order button, call staff trigger, and top-seller ranked badges (`#1`, `#2`, `#3`). |
+| `/track/[token]` | Live Order Tracker | Real-time visual progress stepper (Pending → Accepted → Preparing → Ready → Served → Completed), dual-tone Web Audio chimes on progress, direct invoice link, dynamic table info. |
+| `/bill/[token]` | Bill & Settlement | Itemized breakdown of all orders for the table, tax breakdown (CGST/SGST/VAT), discount details, UPI deep-links (GPay, PhonePe, Paytm, BHIM, CRED), copy UPI ID, payment confirmation request, staff alert. |
 | `/bill/[token]/print` | Clean Thermal Receipt | Monospaced, ink-efficient print layout formatted for 58mm and 80mm ESC/POS thermal printers. |
 
 ---
@@ -70,16 +70,16 @@ graph TD
 | :--- | :--- | :--- |
 | `/admin` | Executive Overview | Quick metric cards (Today's Revenue, Active Orders, Average Ticket, Active Tables), sales trend chart, and recent orders feed. |
 | `/admin/orders` | Live Orders & KDS | Operational command center: multi-tab filtering (All, Active, Pending, Preparing, Ready, Served, Completed, Cancelled), Newest First vs Active First sorting, mobile one-tap quick status advance, payment settlement (Cash/Card/Online/UPI approval), manual order modal, full-screen KDS mode, thermal print & PDF invoice triggers, audio chime test. |
-| `/admin/live-tables` | Floor Plan & Tables | Visual floor grid with real-time occupancy. Color states: Green (Occupied), Amber Pulsing (UPI Payment Verification Requested), Gray (Empty). Table inspection modal, itemized table summary, one-click payment settlement & table release. Dynamic auto-expansion for custom table numbers (e.g., Table 12, Takeaway, Patio). |
+| `/admin/live-tables` | Floor Plan & Tables | Visual floor grid with real-time occupancy. Color states: Emerald (Occupied), Amber Pulsing (UPI Payment Verification Requested), Gray (Empty). Table inspection modal, itemized table summary, one-click payment settlement & table release. Dynamic auto-expansion for custom table numbers (e.g., Table 12, Takeaway, Patio). |
 | `/admin/categories` | Menu Categories | Category hierarchy manager: add/edit categories, icon picker, description, drag/order, active/inactive visibility switch. |
-| `/admin/products` | Dish Catalog | Complete menu catalog: search, category filtering, stock availability toggle (`isAvailable`), add/edit modal with image upload (Base64 & Cloud), food type badge (VEG, NON_VEG, VEGAN, EGG, NA), authoritative price, description. Magic Import AI ingestion. |
+| `/admin/products` | Dish Catalog | Complete menu catalog: search, category filtering, stock availability toggle (`isAvailable`), add/edit modal with image upload (Base64 & Cloud), food type badge (`VEG`, `NON_VEG`, `VEGAN`, `EGG`, `NA`), authoritative price, description, and top-item ranking tags (`#1`, `#2`, `#3`). Magic Import AI ingestion. |
 | `/admin/ai-menu` | AI Menu Studio | Text-to-Menu prompt generation engine and visual menu OCR import. Automatically transforms photos or descriptions into structured categories and dishes. |
 | `/admin/taxes` | Tax & Charges Engine | GST/VAT/Service Charge configuration: fixed amount vs percentage rules, entire bill vs itemized application, active/inactive state. |
 | `/admin/qr` | QR Code Studio | Table-specific QR generator with high-res SVG/PNG export, print-ready table tent/standee templates, customizable restaurant logo in QR center. |
 | `/admin/ai-analyst` | DINOVA AI Analyst | Autonomous restaurant intelligence: executive KPI cards, natural language AI chat interface, pairing matrix (affinity analysis), pricing elasticity simulation, category profitability breakdown, 30-day revenue forecasting, dynamic targets tracker, monthly executive report generator. |
 | `/admin/analytics` | Sales & Growth Analytics | Historical performance charts: daily/weekly/monthly revenue, hourly order heatmaps, top-grossing items, average order size trends. |
 | `/admin/settings` | Restaurant Settings | Business identity (Name, Slug, Address, Phone, WhatsApp, Logo), floor configuration (Number of tables), UPI payment settings (VPA ID, Payment QR image), order delivery modes (Save to DB, WhatsApp dispatch), password change, security credentials. |
-| `/admin/billing` | Subscription & Billing | Active tier badge (Free Trial, Starter, Growth, Enterprise), monthly order quota usage meter, grace period countdown, Razorpay/Stripe checkout trigger, historical tax invoices. |
+| `/admin/billing` | Subscription & Billing | Active tier badge (Free Trial, Starter ₹149, Pro ₹249, Enterprise ₹299), monthly order quota usage meter, grace period countdown, Razorpay/Stripe checkout trigger, historical tax invoices. |
 | `/admin/tutorial` | Interactive Guide | Comprehensive in-app documentation with visual screenshots, workflow guides, operational best practices, and troubleshooting tips. |
 
 ---
@@ -93,7 +93,37 @@ graph TD
 
 ---
 
-## 3. End-to-End Customer Workflow
+## 3. Subscription & Commercial Model
+
+DINOVA operates on a flat, transparent monthly SaaS model with **0% commission** on restaurant food sales:
+
+```
++-----------------------------------------------------------------------------------------------------+
+| PLAN            | PRICE      | DEVICE / TABLE LIMITS (⚡)       | INCLUDED FEATURES (✓)               |
++-----------------------------------------------------------------------------------------------------+
+| Starter         | ₹149 / mo  | • Up to 10 Table QR Codes       | • Digital Menu & WhatsApp Orders    |
+|                 |            | • 1 Concurrent Device           | • KDS (Kitchen Display System)      |
+|                 |            |                                 | • Basic Product Insights            |
++-----------------+------------+---------------------------------+-------------------------------------+
+| Pro             | ₹249 / mo  | • Up to 25 Table QR Codes       | • Digital Menu & WhatsApp Orders    |
+|                 |            | • 2 Concurrent Devices          | • KDS (Kitchen Display System)      |
+|                 |            |                                 | • Advanced Sales & Revenue Analytics|
+|                 |            |                                 | • Custom Tax Configurations         |
++-----------------+------------+---------------------------------+-------------------------------------+
+| Enterprise      | ₹299 / mo  | • Unlimited Table QR Codes      | • Digital Menu & WhatsApp Orders    |
+| (MOST POPULAR)  |            | • 5 Concurrent Devices          | • KDS Mode & Live Table Map         |
+|                 |            |                                 | • Advanced Sales & Revenue Analytics|
+|                 |            |                                 | • Custom Tax Configurations         |
+|                 |            |                                 | • Priority 24/7 Support             |
++-----------------------------------------------------------------------------------------------------+
+```
+
+- **Free Trial**: 14-day full feature trial on all tiers without credit card lock.
+- **Direct Payouts**: 100% of diner UPI/card payments settle directly into the merchant's bank account with zero platform deduction.
+
+---
+
+## 4. End-to-End Customer Workflow
 
 ```mermaid
 sequenceDiagram
@@ -134,7 +164,7 @@ sequenceDiagram
 1. **Sticky Header**: Restaurant logo, business name, active table badge (`Table 4`), instant search bar, category quick-scroll pill navigation.
 2. **Food Type Filters**: Quick toggle filters for `All`, `Veg` (Green dot), `Non-Veg` (Red dot), `Egg` (Yellow dot), `Vegan`.
 3. **Dish Card**:
-   - High-res dish thumbnail with lazy loading.
+   - High-res dish thumbnail with lazy loading and top-seller badge (`#1`, `#2`, `#3`).
    - Title, authoritative price, category label.
    - Expandable description with allergen/spice info.
    - Interactive quantity controller: `+ Add` button transforms into `[-] [Quantity] [+]` counter with haptic feedback.
@@ -170,7 +200,7 @@ sequenceDiagram
 
 ---
 
-## 4. End-to-End Admin & Kitchen Workflow
+## 5. End-to-End Admin & Kitchen Workflow
 
 ```mermaid
 stateDiagram-v2
@@ -187,7 +217,7 @@ stateDiagram-v2
     CANCELLED --> [*]
 ```
 
-### 4.1 Live Orders Manager (`/admin/orders`)
+### 5.1 Live Orders Manager (`/admin/orders`)
 1. **Header Control Strip**:
    - **Total Orders Counter**: Displays current order volume.
    - **Sort Toggle**:
@@ -210,7 +240,7 @@ stateDiagram-v2
 
 ---
 
-### 4.2 Floor Plan & Live Tables (`/admin/live-tables`)
+### 5.2 Floor Plan & Live Tables (`/admin/live-tables`)
 1. **Header Strip**:
    - Real-time Floor Title and operational summary.
    - `Live Sync` pill with green pulsing beacon.
@@ -232,7 +262,7 @@ stateDiagram-v2
 
 ---
 
-### 4.3 Catalog & Menu Studio (`/admin/products` & `/admin/categories`)
+### 5.3 Catalog & Menu Studio (`/admin/products` & `/admin/categories`)
 1. **Category Management**:
    - Create, rename, reorder, or delete menu categories.
    - Custom emoji/icon mapping and active visibility toggles.
@@ -248,7 +278,7 @@ stateDiagram-v2
 
 ---
 
-## 5. DINOVA AI Analyst Subsystem
+## 6. DINOVA AI Analyst Subsystem
 
 The DINOVA AI Analyst is a production-grade restaurant analytics and strategic growth intelligence engine. It combines **deterministic statistical computation** with **speed-optimized LLM synthesis** (via OpenRouter and Hugging Face).
 
@@ -295,7 +325,7 @@ graph TD
 
 ---
 
-## 6. Real-Time Event & Synchronization Architecture
+## 7. Real-Time Event & Synchronization Architecture
 
 DINOVA guarantees zero noticeable lag between customer devices, kitchen screens, and cashier dashboards using a multi-tiered resilience pipeline:
 
@@ -323,7 +353,7 @@ DINOVA guarantees zero noticeable lag between customer devices, kitchen screens,
 
 ---
 
-## 7. Deterministic Financial & Billing Calculation Engine
+## 8. Deterministic Financial & Billing Calculation Engine
 
 All currency, tax, and discount computations are performed authoritatively on the server inside [src/lib/billing-calc.ts](file:///c:/Users/Smit%20Patel/DINOVA/src/lib/billing-calc.ts) to prevent client-side price tampering.
 
@@ -339,7 +369,27 @@ $$\text{Grand Total} = \text{Discounted Subtotal} + \sum \text{Tax Amounts}$$
 
 ---
 
-## 8. Database Schema & State Matrix
+## 9. Hardware & Receipt Printing Architecture
+
+DINOVA natively supports thermal receipt printers and standard document printers without requiring proprietary vendor drivers:
+
+1. **Standard 80mm ESC/POS Thermal Printers**:
+   - Formatted for kitchen KOT slips and customer checkout bills.
+   - Monospace table layout with bold header, item quantities, pricing columns, and tax breakdown.
+2. **Compact 58mm Thermal Printers**:
+   - Formatted for mobile Bluetooth belt printers and small countertop devices.
+   - Compact column width with auto-wrapping descriptions and clean cut lines.
+3. **Desktop A4 Document Printing**:
+   - Table QR standee sheets with high-resolution vector QR graphics and branding.
+   - Comprehensive tax invoices and monthly executive profit-and-loss reports.
+4. **Connection Protocols**:
+   - Direct USB Wired POS terminals.
+   - Bluetooth 5.0 pairing on Android/iOS tablets.
+   - Local WiFi network raw socket printing.
+
+---
+
+## 10. Database Schema & State Matrix
 
 ```mermaid
 erDiagram
@@ -366,7 +416,7 @@ erDiagram
 
 ---
 
-## 9. Micro-Interactions, Audio Cues & Operational Nuances
+## 11. Micro-Interactions, Audio Cues & Operational Nuances
 
 1. **Synthesized Web Audio Audio Alerts**:
    - Uses native browser `AudioContext` without requiring external MP3 files.
@@ -383,11 +433,11 @@ erDiagram
 
 ---
 
-## 10. Summary Blueprint Map
+## 12. Summary Blueprint Map
 
 | Subsystem | Primary User | Core Routes | Key Technology |
 | :--- | :--- | :--- | :--- |
-| **Storefront & Menu** | Diner / Customer | `/[slug]`, `/order/[slug]` | Next.js Client Components, LocalStorage Dining Sessions, Cart Engine |
+| **Storefront & Menu** | Diner / Customer | `/[slug]`, `/order/[slug]` | Next.js Client Components, LocalStorage Dining Sessions, Cart Engine, Top-3 Ranked Badges |
 | **Live Order Tracking** | Diner / Customer | `/track/[token]` | Server Auto-Polling, Web Audio API, Stepper Animation |
 | **Digital Invoice & UPI** | Diner / Customer | `/bill/[token]`, `/bill/[token]/print` | UPI Deep-Links, Dynamic QR Code, Thermal ESC/POS Print CSS |
 | **KDS & Kitchen Display** | Kitchen / Cook | `/admin/orders` | Fullscreen Grid Mode, Real-Time Audio Bells, One-Tap Status Advance |
@@ -395,3 +445,4 @@ erDiagram
 | **Menu & Catalog Studio**| Owner / Manager | `/admin/products`, `/admin/ai-menu` | Base64 Upload Pipeline, AI Text-to-Menu Generator, OCR Scanner |
 | **Sales & Growth AI** | Owner / Executive | `/admin/ai-analyst`, `/admin/analytics` | Apriori Pairing Math, Price Elasticity Models, OpenRouter / Hugging Face |
 | **Multi-Tenant Platform**| Superadmin | `/superadmin` | Tenant Impersonation, Global Quota Controls, Disaster Recovery |
+| **Merchant Walkthrough** | Prospect / Merchant| `/welcome`, `/get-started` | 8-Chapter Interactive Simulators, ROI Calculator, Plan Selection |

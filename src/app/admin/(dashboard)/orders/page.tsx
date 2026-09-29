@@ -116,8 +116,10 @@ export default function OrdersPage() {
   const [updatingOrderIds, setUpdatingOrderIds] = useState<Record<string, boolean>>({});
 
   const recentlyUpdatedRef = useRef<Record<string, { status: string; timestamp: number }>>({});
+  const requestSeqRef = useRef<number>(0);
 
   const fetchOrders = useCallback(async () => {
+    const currentSeq = ++requestSeqRef.current;
     try {
       const res = await fetch(`/api/orders?_t=${Date.now()}`, {
         cache: "no-store",
@@ -128,14 +130,31 @@ export default function OrdersPage() {
       });
       if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
+      
+      // Discard stale out-of-order responses
+      if (currentSeq < requestSeqRef.current) return;
+
       if (Array.isArray(data)) {
         const now = Date.now();
         setOrders(
           data.map((serverOrder: Order) => {
             const recent = recentlyUpdatedRef.current[serverOrder.id];
-            // Protect optimistic status for 6 seconds against any server read replica latency
-            if (recent && now - recent.timestamp < 6000) {
-              return { ...serverOrder, status: recent.status };
+            if (recent) {
+              const serverPriority = STATUS_PRIORITY[serverOrder.status] || 0;
+              const recentPriority = STATUS_PRIORITY[recent.status] || 0;
+              
+              // If server has caught up or moved ahead, clean up optimistic entry
+              if (serverOrder.status === recent.status || serverPriority >= recentPriority) {
+                delete recentlyUpdatedRef.current[serverOrder.id];
+                return serverOrder;
+              }
+
+              // Otherwise protect optimistic status for max 5 seconds
+              if (now - recent.timestamp < 5000) {
+                return { ...serverOrder, status: recent.status };
+              } else {
+                delete recentlyUpdatedRef.current[serverOrder.id];
+              }
             }
             return serverOrder;
           })
@@ -144,7 +163,9 @@ export default function OrdersPage() {
     } catch {
       // Best-effort silent refresh
     } finally {
-      setLoading(false);
+      if (currentSeq >= requestSeqRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 

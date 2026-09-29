@@ -29,20 +29,31 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     }
   }
 
+  let verifiedCategoryId: string | undefined;
+  if (body.categoryId !== undefined) {
+    const category = await prisma.category.findFirst({
+      where: { id: body.categoryId, shopId: session.shopId },
+    });
+    if (!category) {
+      return NextResponse.json({ error: "Category not found in your shop" }, { status: 404 });
+    }
+    verifiedCategoryId = category.id;
+  }
+
   const product = await prisma.product.updateMany({
     where: { id, shopId: session.shopId },
     data: {
       ...(body.name !== undefined && { name: String(body.name).trim() }),
-      ...(body.categoryId !== undefined && { categoryId: body.categoryId }),
+      ...(verifiedCategoryId !== undefined && { categoryId: verifiedCategoryId }),
       ...(body.description !== undefined && { description: body.description || null }),
       ...(parsedPrice !== undefined && { price: parsedPrice }),
       ...(body.unit !== undefined && { unit: body.unit || null }),
-      ...(body.foodType !== undefined && { foodType: body.foodType }),
-      ...(body.isAvailable !== undefined && { isAvailable: body.isAvailable }),
-      ...(body.isVisible !== undefined && { isVisible: body.isVisible }),
+      ...(body.foodType !== undefined && { foodType: ["VEG", "NON_VEG", "VEGAN", "EGG", "NA"].includes(body.foodType) ? body.foodType : "NA" }),
+      ...(body.isAvailable !== undefined && { isAvailable: Boolean(body.isAvailable) }),
+      ...(body.isVisible !== undefined && { isVisible: Boolean(body.isVisible) }),
       ...(parsedStock !== undefined && { stock: parsedStock }),
       ...(body.imageUrl !== undefined && { imageUrl: body.imageUrl || null }),
-      ...(body.sortOrder !== undefined && { sortOrder: body.sortOrder }),
+      ...(body.sortOrder !== undefined && { sortOrder: Number(body.sortOrder) || 0 }),
     },
   });
 

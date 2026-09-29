@@ -193,17 +193,18 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
 
   const activeBillToken = placedOrders[0]?.billToken;
 
-  // Fetch active session from server for device's placed order & reconcile status
+  // Fetch active session from server for table or device's placed order & reconcile status
   useEffect(() => {
-    if (!shop?.id || !activeBillToken) {
+    if (!shop?.id || (!activeBillToken && !activeTableNumber)) {
       setActiveSession(null);
       return;
     }
 
     async function fetchSession() {
       try {
+        const billParam = activeBillToken ? `&billToken=${encodeURIComponent(activeBillToken)}` : "";
         const tableParam = activeTableNumber ? `&tableNumber=${encodeURIComponent(activeTableNumber)}` : "";
-        const res = await fetch(`/api/orders/session?shopId=${shop!.id}&billToken=${encodeURIComponent(activeBillToken)}${tableParam}&_t=${Date.now()}`);
+        const res = await fetch(`/api/orders/session?shopId=${shop!.id}${billParam}${tableParam}&_t=${Date.now()}`);
         if (!res.ok) return;
         const data = await res.json();
         if (data.billToken) {
@@ -223,6 +224,15 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
               } catch {}
             }
           }
+        } else {
+          // No active bill exists for this table/session on server
+          if (activeBillToken) {
+            setActiveSession(null);
+            setPlacedOrders([]);
+            try {
+              localStorage.removeItem(historyKey);
+            } catch {}
+          }
         }
       } catch {
         // preserve existing state on network error
@@ -230,9 +240,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     }
 
     fetchSession();
-    const interval = setInterval(fetchSession, 5000);
+    const interval = setInterval(fetchSession, 4000);
     return () => clearInterval(interval);
-  }, [shop?.id, activeBillToken, historyKey]);
+  }, [shop?.id, activeBillToken, activeTableNumber, historyKey]);
 
   const runningBillTotal = useMemo(() => {
     if (activeSession && activeSession.grandTotal > 0) return activeSession.grandTotal;
@@ -468,6 +478,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           subtotal,
           taxBreakdown,
           grandTotal,
+          billToken: activeSession?.billToken || activeBillToken || null,
+          clientRequestId: `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
         }),
       });
 

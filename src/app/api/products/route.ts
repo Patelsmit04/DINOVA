@@ -30,15 +30,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Stock must be a non-negative number" }, { status: 400 });
   }
 
+  const category = await prisma.category.findFirst({
+    where: { id: body.categoryId, shopId: session.shopId },
+  });
+  if (!category) {
+    return NextResponse.json({ error: "Category not found in your shop" }, { status: 404 });
+  }
+
   const product = await prisma.product.create({
     data: {
       shopId: session.shopId,
-      categoryId: body.categoryId,
+      categoryId: category.id,
       name: String(body.name).trim(),
       description: body.description ? String(body.description) : null,
       price: parsedPrice,
       unit: body.unit ? String(body.unit) : null,
-      foodType: body.foodType || "NA",
+      foodType: ["VEG", "NON_VEG", "VEGAN", "EGG", "NA"].includes(body.foodType) ? body.foodType : "NA",
       isAvailable: body.isAvailable ?? true,
       isVisible: body.isVisible ?? true,
       stock: parsedStock,
